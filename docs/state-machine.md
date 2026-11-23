@@ -52,3 +52,9 @@
 - **滑点与失败记账**。用净输入额及创建或恢复时锚定的输入、输出储备按 V2 的 997/1000 公式计算 referenceOut，再以 slippageBps 折减为 amountOutMin。进入兑换前消耗 cycleId 并增加 executionAttempts。失败清零授权，保留本金与既有费用累计，下一周期可再尝试。成功时才从 remainingTokenIn 扣除毛额，将输出计入 claimableTokenOut，并按默认 10 bps 计提协议费。每笔 10 mUSDC 对应净输入 9.99 mUSDC、协议费 0.01 mUSDC。
 - **资金隔离**。终结即释放单策略锁，允许旧策略尚未提现时启动新策略。withdrawFunds 是用户唯一领款入口，仅限该策略 owner 在终结后调用。feeAdmin 仅能提取 accruedProtocolFees 中已计提的费用。
 - **恢复后的周期编号**。触发预算计数可在 RESUME 时归零；传给 Base 的 cycleId 须在同一 strategyId 内保持唯一，避免与已消费的周期冲突。可将预算计数与单调递增的周期编号分别保存。
+
+## 6. Task #03 市场风险与请求确认
+
+START/RESUME 的 StrategyControl 携带完整 StrategyConfig、锚定储备和控制日志坐标（坐标取自 LogRecord）。Guardian 同时启用 Cron100、Pair Swap 和 Pair Sync；版本边界以前或已消费的 Pair 日志不计数。前 N 条有效日志逐条判定，第 N+1 条以 EVENT_BUDGET_C2 请求 PAUSED_ERROR。Sync 优先检查双边绝对底线，再复用 RiskMath 的双边最小跌幅；Swap 中 token1 输入判卖压、token0 输入判买压。买压可仅发 WhaleActivityObserved。
+
+首次命中后 Guardian 保存原始请求并立即撤销三项动态订阅，永久保留 Control。owner 可按 riskRequestId 重发原载荷。Base 使用原始链、交易及日志序号生成幂等键，风险确认控制事件携带相同 ID；Guardian 的 RiskResolved 记录匹配确认或由较新 Base 状态取代。手动暂停、取消、恢复和终结均以 Base 状态为准。暂停期验收须覆盖一个真实后续 Cron100，分别记录在途回调和新增请求。参见 [Task #03 补充验收条款](task-03-acceptance-addendum.md)。

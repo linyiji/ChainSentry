@@ -53,7 +53,7 @@ abstract contract DcaFixture is Test {
         vault = new StrategyVault(address(proxy), address(guardian), pair, lasna, guardian.maxCronTriggers());
         usd.approve(address(vault), type(uint256).max);
         guardian.bindVaultAndActivateControl(address(vault));
-        c = StrategyConfig(10e6, 25e6, 2, 0, 1, 1, 2500, 100, 0, 2);
+        c = StrategyConfig(10e6, 25e6, 2, 0, 1, 1, 2500, 100, 0, 2, 1 ether, 1000e6, false, 20);
     }
 
     function tick(bytes32 id, uint256 version, uint256 cycle, uint256 source) internal {

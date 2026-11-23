@@ -27,7 +27,8 @@ enum RiskType {
     WHALE_BUY_B2,
     CRON_BUDGET_C2,
     REFERENCE_EXPIRED,
-    LOCAL_DEPTH_GUARD
+    LOCAL_DEPTH_GUARD,
+    EVENT_BUDGET_C2
 }
 
 struct SubscriptionSpec {
@@ -50,4 +51,8 @@ struct StrategyConfig {
     uint16 slippageBps;
     uint32 maxReferenceAge;
     uint16 maxConsecutiveFailures;
+    uint112 maxWhaleSellAmount;
+    uint112 maxWhaleBuyAmount;
+    bool pauseOnWhaleBuy;
+    uint32 maxMonitoredEvents;
 }

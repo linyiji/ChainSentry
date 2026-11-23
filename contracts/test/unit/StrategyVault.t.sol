@@ -155,11 +155,11 @@ contract StrategyVaultTest is DcaFixture {
     function testRiskAlertReplay() public {
         bytes32 id = vault.createAndActivateStrategy(c);
         vm.prank(address(proxy));
-        vault.onRiskAlert(address(guardian), id, 1, address(pair), RiskType.WHALE_SELL_B1, 2, 1, lasna, 22, 0);
+        vault.onRiskAlert(address(guardian), id, 1, address(pair), RiskType.WHALE_SELL_B1, 2, 1, baseChain, 22, 0);
         assertEq(uint8(vault.getStrategy(id).status), uint8(Status.PAUSED_RISK));
         vault.resumeStrategy(id);
         vm.prank(address(proxy));
-        vault.onRiskAlert(address(guardian), id, 3, address(pair), RiskType.WHALE_SELL_B1, 2, 1, lasna, 22, 0);
+        vault.onRiskAlert(address(guardian), id, 3, address(pair), RiskType.WHALE_SELL_B1, 2, 1, baseChain, 22, 0);
         assertEq(uint8(vault.getStrategy(id).status), uint8(Status.ACTIVE));
     }
 }

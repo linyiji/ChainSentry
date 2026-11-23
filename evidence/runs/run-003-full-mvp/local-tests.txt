@@ -1,0 +1,54 @@
+No files changed, compilation skipped
+
+Ran 2 tests for test/unit/RiskMath.t.sol:RiskMathTest
+[PASS] testAmountsAndRounding() (gas: 1846)
+[PASS] testBounds() (gas: 21102)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 359.96µs (163.17µs CPU time)
+
+Ran 10 tests for test/unit/StrategyVault.t.sol:StrategyVaultTest
+[PASS] testDepthAndResume() (gas: 1076693)
+[PASS] testExactQuarterDrain() (gas: 673318)
+[PASS] testFeeAdminAndCallbackRoles() (gas: 561497)
+[PASS] testFillAndSeparateClaims() (gas: 2148558)
+[PASS] testFloorDominatesAndResumeRechecks() (gas: 665902)
+[PASS] testReferenceExpiry() (gas: 577251)
+[PASS] testRiskAlertReplay() (gas: 682675)
+[PASS] testSlippageConsumesCycleAndPausesAfterTwo() (gas: 1017887)
+[PASS] testStaleAndDuplicate() (gas: 1188738)
+[PASS] testZeroReserves() (gas: 859541)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 3.14ms (5.45ms CPU time)
+
+Ran 9 tests for test/unit/GuardianReactive.t.sol:GuardianReactiveTest
+[PASS] testBudgetOnSafeEvent() (gas: 2532940)
+[PASS] testBudgetWinsOverMarket() (gas: 2533054)
+[PASS] testBuyPauseAndNthMarketPriority() (gas: 2248166)
+[PASS] testFloorWinsOverDrop() (gas: 2352215)
+[PASS] testResumeBoundaryAndDedup() (gas: 1723081)
+[PASS] testRetryAndDuplicateDelivery() (gas: 2870749)
+[PASS] testSellAndBuyDirection() (gas: 2565884)
+[PASS] testUserCancelSupersedesRequest() (gas: 2328432)
+[PASS] testUserPauseSupersedesRequest() (gas: 2331864)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 3.38ms (5.62ms CPU time)
+
+Ran 5 tests for test/spike/SpikeLoop.t.sol:SpikeLoopTest
+[PASS] testAuth() (gas: 568388)
+[PASS] testOwnerActivatesGuardianOnce() (gas: 1201222)
+[PASS] testReplay() (gas: 660021)
+[PASS] testSimulatedLoop() (gas: 598013)
+[PASS] testUnsubscribe() (gas: 95246)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 3.59ms (1.64ms CPU time)
+
+Ran 3 tests for test/integration/FullGuardianLifecycle.t.sol:FullGuardianLifecycleTest
+[PASS] testActiveVaultStopsDueCronBeforeRiskDelivery() (gas: 3652094)
+[PASS] testIdenticalCronPassesWithoutDrain() (gas: 2847420)
+[PASS] testRiskPauseStaleCronResumeCompleteWithdraw() (gas: 5672382)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 3.78ms (4.87ms CPU time)
+
+Ran 4 tests for test/integration/CronDcaLifecycle.t.sol:CronDcaLifecycleTest
+[PASS] testBudgetPauseAndRecovery() (gas: 4941581)
+[PASS] testCancelDeliveredBeforeStart() (gas: 599692)
+[PASS] testOutOfOrderControl() (gas: 3212088)
+[PASS] testTwoFillsAndUnsubscribe() (gas: 2740997)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 4.17ms (5.08ms CPU time)
+
+Ran 6 test suites in 5.99ms (18.43ms CPU time): 33 tests passed, 0 failed, 0 skipped (33 total tests)

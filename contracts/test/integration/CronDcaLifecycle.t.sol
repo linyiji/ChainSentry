@@ -3,50 +3,9 @@ pragma solidity ^0.8.29;
 import {DcaFixture, Vm, Status, StrategyVault, IReactive} from "../DcaFixture.sol";
 
 /// Simulated transport; the first Cron record uses a captured Lasna log.
-contract CronDcaLifecycleTest is DcaFixture {
-    function lastControl() internal returns (IReactive.LogRecord memory r) {
-        Vm.Log[] memory logs = vm.getRecordedLogs();
-        for (uint256 i = logs.length; i > 0; i--) {
-            Vm.Log memory entry = logs[i - 1];
-            if (entry.emitter != address(vault) || entry.topics[0] != StrategyVault.StrategyControl.selector) continue;
-            r.chainId = baseChain;
-            r.contractAddress = entry.emitter;
-            r.topic0 = uint256(entry.topics[0]);
-            r.topic1 = uint256(entry.topics[1]);
-            r.topic2 = uint256(entry.topics[2]);
-            r.data = entry.data;
-            return r;
-        }
-        revert("missing control");
-    }
+import {GuardianFixture} from "../GuardianFixture.sol";
 
-    function cron(uint256 sequence) internal {
-        string memory sample = vm.readFile("test/fixtures/lasna-cron100.json");
-        IReactive.LogRecord memory r;
-        r.chainId = lasna;
-        r.contractAddress = vm.parseJsonAddress(sample, ".address");
-        r.topic0 = uint256(vm.parseJsonBytes32(sample, ".topics[0]"));
-        r.topic1 = uint256(vm.parseJsonBytes32(sample, ".topics[1]")) + 100 * sequence;
-        r.blockNumber = r.topic1;
-        r.data = vm.parseJsonBytes(sample, ".data");
-        r.txHash = uint256(vm.parseJsonBytes32(sample, ".transactionHash")) + sequence;
-        r.logIndex = vm.parseUint(vm.parseJsonString(sample, ".logIndex"));
-        sys.deliver(guardian, r);
-    }
-
-    function start() internal returns (bytes32 id) {
-        vm.recordLogs();
-        id = vault.createAndActivateStrategy(c);
-        sys.deliver(guardian, lastControl());
-    }
-
-    function deliver() internal {
-        assertEq(sys.destination(), baseChain);
-        assertEq(sys.target(), address(vault));
-        assertEq(sys.sender(), address(guardian));
-        proxy.deliver(sys.target(), sys.sender(), sys.payload());
-    }
-
+contract CronDcaLifecycleTest is GuardianFixture {
     function testTwoFillsAndUnsubscribe() public {
         bytes32 controlFilter = sys.added();
         bytes32 id = start();

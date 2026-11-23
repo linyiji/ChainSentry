@@ -5,6 +5,8 @@ import {IReactive} from "omni/interfaces/IReactive.sol";
 
 // Simulated transport. reactive-test-lib at 2ff9b2a uses legacy Callback events and SERVICE_ADDR.
 contract MockOmniSystem {
+    mapping(bytes32 => bool) public subscribed;
+    uint256 public requests;
     bytes32 public added;
     bytes32 public removed;
     bytes public payload;
@@ -15,10 +17,13 @@ contract MockOmniSystem {
 
     function subscribe(uint256, address, uint256, uint256, uint256, uint256) external {
         added = keccak256(msg.data[4:]);
+        subscribed[added] = true;
     }
 
     function unsubscribe(uint256, address, uint256, uint256, uint256, uint256) external {
         removed = keccak256(msg.data[4:]);
+        require(subscribed[removed], "unknown subscription");
+        subscribed[removed] = false;
     }
 
     function deliver(IReactive receiver, IReactive.LogRecord calldata record) external {
@@ -26,6 +31,7 @@ contract MockOmniSystem {
     }
 
     function requestCallbackV_1_0(ISystemContract.CallbackConfiguration_V_1_0 calldata request) external {
+        ++requests;
         payload = request.payload;
         target = request.recipient;
         sender = msg.sender;

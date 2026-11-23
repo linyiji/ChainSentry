@@ -47,6 +47,7 @@ contract StrategyVault is AbstractCallback, ReentrancyGuard, Ownable {
     mapping(bytes32 => mapping(uint256 => bool)) public cycleExecuted;
     mapping(bytes32 => bool) public processedCallbacks;
     mapping(address => uint256) public accruedProtocolFees;
+    mapping(bytes32 => bytes32) private riskConfirmation;
     event FeeAdminChanged(address indexed admin);
     event StrategyControl(
         bytes32 indexed strategyId,
@@ -56,7 +57,9 @@ contract StrategyVault is AbstractCallback, ReentrancyGuard, Ownable {
         address indexed pair,
         uint112 baselineReserve0,
         uint112 baselineReserve1,
-        uint256 timestamp
+        uint256 timestamp,
+        StrategyConfig config,
+        bytes32 riskRequestId
     );
     event StrategyExecuted(bytes32 indexed id, uint256 cycle, uint256 net, uint256 fee, uint256 output);
     event StrategyExecutionFailed(bytes32 indexed id, uint256 cycle, bytes reason);
@@ -111,7 +114,9 @@ contract StrategyVault is AbstractCallback, ReentrancyGuard, Ownable {
             address(pair),
             s.baselineReserve0,
             s.baselineReserve1,
-            block.timestamp
+            block.timestamp,
+            s.config,
+            riskConfirmation[id]
         );
         // forge-lint: disable-end(reentrancy-events)
     }
@@ -129,7 +134,8 @@ contract StrategyVault is AbstractCallback, ReentrancyGuard, Ownable {
         require(
             c.amountPerExecution > 0 && c.maxTotalSpend >= c.amountPerExecution && c.maxExecutions > 0
                 && c.maxExecutions <= maxCronTriggers && c.slippageBps <= 1000 && c.maxReserveDropBps > 0
-                && c.maxReserveDropBps <= 10000 && c.maxConsecutiveFailures > 0,
+                && c.maxReserveDropBps <= 10000 && c.maxConsecutiveFailures > 0 && c.maxWhaleSellAmount > 0
+                && c.maxWhaleBuyAmount > 0 && c.maxMonitoredEvents > 0,
             "config"
         );
         id = keccak256(abi.encode(address(this), controlSeq, msg.sender));
@@ -215,15 +221,21 @@ contract StrategyVault is AbstractCallback, ReentrancyGuard, Ownable {
         uint256 txHash,
         uint256 index
     ) external nonReentrant onlyServiceProvider onlyCallbackSender(reactive_) {
-        require(pool == address(pair) && chain == reactiveChain && reason != RiskType.NONE, "source");
+        require(
+            pool == address(pair) && chain == (reason == RiskType.CRON_BUDGET_C2 ? reactiveChain : block.chainid)
+                && reason != RiskType.NONE,
+            "source"
+        );
         bytes32 key = keccak256(abi.encode(reactive_, chain, txHash, index, uint8(2)));
         if (!accept(id, version, key)) return;
+        riskConfirmation[id] = key;
         emit RiskAlert(id, reason, observed, threshold);
-        if (reason == RiskType.CRON_BUDGET_C2) {
+        if (reason == RiskType.CRON_BUDGET_C2 || reason == RiskType.EVENT_BUDGET_C2) {
             pause(id, strategies[id], Status.PAUSED_ERROR, Action.PAUSE_ERROR, reason);
         } else {
             pause(id, strategies[id], Status.PAUSED_RISK, Action.PAUSE_RISK, reason);
         }
+        delete riskConfirmation[id];
     }
 
     function onCronTick(
