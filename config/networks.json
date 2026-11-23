@@ -1,0 +1,19 @@
+{
+  "baseSepolia": {
+    "chainId": 84532,
+    "rpcEnv": "BASE_SEPOLIA_RPC_URL",
+    "explorerTxUrl": "https://sepolia.basescan.org/tx/",
+    "explorerAddressUrl": "https://sepolia.basescan.org/address/",
+    "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+    "defaultCallbackGasLimit": 500000
+  },
+  "reactiveLasna": {
+    "chainId": 5318007,
+    "rpcEnv": "LASNA_RPC_URL",
+    "explorerTxUrl": "https://lasna.reactscan.net/tx/",
+    "explorerAddressUrl": "https://lasna.reactscan.net/address/",
+    "systemContract": "0x8888888888888888888888888888888888888888",
+    "cronEmitter": "0x0000000000000000000000000000000000fffFfF",
+    "cron100Topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70"
+  }
+}
