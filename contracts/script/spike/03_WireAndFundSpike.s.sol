@@ -7,20 +7,21 @@ contract WireAndFundSpike is SpikeScript {
         if (block.chainid == baseChain()) {
             SpikeEndpointBase base = endpoint();
             address sender = address(reactive());
-            require(address(base._SERVICE_PROVIDER()) == proxy());
+            require(address(base._SERVICE_PROVIDER()) == proxy() && base._CALLBACK_SENDER() == sender);
             uint256 amount = vm.envUint("BASE_CALLBACK_FUND_WEI");
-            vm.startBroadcast();
-            base.bindReactiveSender(sender);
+            vm.broadcast();
             ICredit(payable(proxy())).depositTo{value: amount}(address(base));
-            vm.stopBroadcast();
         } else {
             require(block.chainid == lasnaChain());
             SpikeReactiveLasna guardian = reactive();
             require(address(guardian._SERVICE_PROVIDER()) == system());
             uint256 amount = vm.envUint("LASNA_FUND_AMOUNT_WEI");
-            vm.broadcast();
+            address target = address(endpoint());
+            vm.startBroadcast();
             (bool ok,) = address(guardian).call{value: amount}("");
             require(ok);
+            guardian.bindEndpointAndSubscribe(target);
+            vm.stopBroadcast();
         }
     }
 }

@@ -14,7 +14,7 @@ contract VerifySpikeDeployment is SpikeScript {
         SpikeReactiveLasna guardian = reactive();
         require(
             address(base).code.length > 0 && proxy().code.length > 0 && address(base._SERVICE_PROVIDER()) == proxy()
-                && base.reactiveSender() == address(guardian) && base._CALLBACK_SENDER() == address(guardian)
+                && base._CALLBACK_SENDER() == address(guardian)
         );
         report(proxy(), address(base));
         vm.createSelectFork("lasna");
@@ -32,6 +32,7 @@ contract VerifySpikeDeployment is SpikeScript {
     }
 
     function report(address provider, address payer) private view {
+        console2.log("chain", IForkChain(address(vm)).getChainId());
         console2.log("block", vm.getBlockNumber());
         console2.log("provider", provider);
         console2.log("payer", payer);

@@ -5,8 +5,8 @@ import {SpikeScript, SpikeEndpointBase, SpikeReactiveLasna, ICredit, console2} f
 contract DeploySpikeBase is SpikeScript {
     function run() external {
         require(block.chainid == baseChain());
-        address predicted = vm.envAddress("PREDICTED_REACTIVE");
+        address guardian = address(reactive());
         vm.broadcast();
-        new SpikeEndpointBase(proxy(), predicted);
+        new SpikeEndpointBase(proxy(), guardian);
     }
 }

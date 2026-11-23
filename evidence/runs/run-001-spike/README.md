@@ -1,6 +1,6 @@
 # Run 001 · Base Sepolia → Lasna → Base Sepolia
 
-状态：待签名广播。以下区块只用于基础设施预检。Base 区块 62575587 和 Lasna 区块 9055618 上分别核对了配置中 Callback Proxy 和 System Contract 的字节码。项目合约地址、交易、延迟、费用和项目账户债务均待实测。
+**本地测试通过。测试网验证待完成。** 以下区块只用于基础设施预检。Base 区块 62575587 和 Lasna 区块 9055618 上分别核对了配置中 Callback Proxy 和 System Contract 的字节码。项目合约地址、交易、延迟、费用和项目账户债务均待实测。
 
 | 项目 | 实盘记录 |
 |---|---|
@@ -11,6 +11,7 @@
 | Base PingTriggered · tx / block | 待填 |
 | Lasna PingForwarded · tx / block | 待填 |
 | Base PongRecorded · tx / block | 待填 |
+| Base pongCount · 前后区块 / 前值 / 后值 / 增量（应为 1） | 待填 |
 | 回调区块时间减发起区块时间（秒） | 待填 |
 | 各段 receipt 费用及单位，Base L1 data fee 单列 | 待填 |
 | 双链执行前后部署者、合约原生余额与服务储备 | 待填 |
@@ -18,9 +19,11 @@
 | Base proxy.debt(endpoint) · proxy / endpoint / block / wei | 待填 |
 | Lasna system.debt(reactive) · system / reactive / block / wei | 待填 |
 
+只有三段成功回执通过下方关联校验、计数增量为 1、两链归档的债务均为零，才将测试网标记为通过并进入 Task #02。
+
 ## 部署与触发
 
-从仓库根目录在 Bash 或 Zsh 运行。准备一个两条测试链上都有原生测试币的 Foundry keystore。下面以交互方式读取账户名。预计算 Lasna 地址至 Lasna 部署结束之间，该账户须保留相同的 Lasna nonce。新的运行使用新的证据目录。充值脚本每次成功执行都充值一次，中断后先检查广播回执。
+从仓库根目录在 Bash 或 Zsh 运行。准备一个两条测试链上都有原生测试币的 Foundry keystore。下面以交互方式读取账户名。先部署 Lasna Guardian，再部署 Base Endpoint。Base 充值通过 Proxy 的 depositTo(endpoint) 记入本次 Endpoint 的储备。最后由 Guardian owner 绑定 Endpoint 并启用订阅。新的运行使用新的证据目录。充值脚本每次成功执行都充值一次，中断后先检查广播回执。
 
 ```bash
 set -eu
@@ -31,7 +34,6 @@ set +a
 printf 'Foundry keystore account: '
 read -r ACCOUNT
 export DEPLOYER=$(cast wallet address --account "$ACCOUNT")
-export PREDICTED_REACTIVE=$(cast compute-address "$DEPLOYER" --nonce "$(cast nonce "$DEPLOYER" --block pending --rpc-url "$LASNA_RPC_URL")")
 cd contracts
 NET=../config/networks.json
 ADDRESSES=../evidence/deployments.json
@@ -48,13 +50,12 @@ record_address() {
 deployed() {
   jq -er '[.transactions[] | select(.transactionType=="CREATE" and .contractName==$name)] | if length==1 then .[0].contractAddress else error("unexpected CREATE count") end' --arg name "$2" "$1"
 }
-send_script 01_DeploySpikeBase base_sepolia
-BASE=$(deployed "broadcast/01_DeploySpikeBase.s.sol/$B/run-latest.json" SpikeEndpointBase)
-record_address .baseSepolia.endpoint "$BASE"
-send_script 02_DeploySpikeLasna lasna
-RC=$(deployed "broadcast/02_DeploySpikeLasna.s.sol/$L/run-latest.json" SpikeReactiveLasna)
-test "$(printf %s "$RC" | tr A-F a-f)" = "$(printf %s "$PREDICTED_REACTIVE" | tr A-F a-f)"
+send_script 01_DeploySpikeLasna lasna
+RC=$(deployed "broadcast/01_DeploySpikeLasna.s.sol/$L/run-latest.json" SpikeReactiveLasna)
 record_address .reactiveLasna.reactive "$RC"
+send_script 02_DeploySpikeBase base_sepolia
+BASE=$(deployed "broadcast/02_DeploySpikeBase.s.sol/$B/run-latest.json" SpikeEndpointBase)
+record_address .baseSepolia.endpoint "$BASE"
 cp "$ADDRESSES" "$RUN/deployments.json"
 git rev-parse HEAD > "$RUN/deploy-commit.txt"
 git diff HEAD -- ../config ../contracts > "$RUN/deploy-working-tree.patch"
@@ -92,20 +93,53 @@ FWD=$(jq -er '.[0].transactionHash' "$RUN/forwarded.json")
 PONG=$(jq -er '.[0].transactionHash' "$RUN/recorded.json")
 cast receipt "$FWD" --rpc-url "$LASNA_RPC_URL" --json > "$RUN/lasna.json"
 cast receipt "$PONG" --rpc-url "$BASE_SEPOLIA_RPC_URL" --json > "$RUN/callback.json"
-cast call "$BASE" 'pongReceived(bytes32,uint256)(bool)' "$RUN_ID" "$PING_NONCE" --rpc-url "$BASE_SEPOLIA_RPC_URL"
+AFTER=$(cast to-dec "$(jq -er .blockNumber "$RUN/callback.json")")
+BEFORE=$((BFROM-1))
+count_at() {
+  cast call "$BASE" 'pongCount()(uint256)' --block "$1" --rpc-url "$BASE_SEPOLIA_RPC_URL" | awk '{print $1}'
+}
+jq -n --argjson beforeBlock "$BEFORE" --argjson afterBlock "$AFTER" \
+  --arg before "$(count_at "$BEFORE")" --arg after "$(count_at "$AFTER")" \
+  '{beforeBlock:$beforeBlock,afterBlock:$afterBlock,before:$before,after:$after}' > "$RUN/count.json"
+test "$(cast call "$BASE" 'pongReceived(bytes32,uint256)(bool)' "$RUN_ID" "$PING_NONCE" --block "$AFTER" --rpc-url "$BASE_SEPOLIA_RPC_URL")" = true
 snapshot > "$RUN/after.txt"
 for leg in origin lasna callback; do
   rpc=$BASE_SEPOLIA_RPC_URL
   [ "$leg" != lasna ] || rpc=$LASNA_RPC_URL
   cast block "$(cast to-dec "$(jq -r .blockNumber "$RUN/$leg.json")")" --rpc-url "$rpc" --json > "$RUN/$leg-block.json"
 done
-python3 - "$RUN" <<'PY'
+python3 - "$RUN" "$BASE" "$RC" "$B" "$RUN_ID" "$PING_NONCE" <<'PY'
 import json, pathlib, sys
 folder = pathlib.Path(sys.argv[1])
 def load(name):
     return json.loads((folder / (name + ".json")).read_text())
 def number(value):
     return int(str(value), 0)
+import subprocess
+def cast(*args):
+    return subprocess.check_output(["cast", *args], text=True).strip().lower()
+base, guardian, chain, run_id, nonce = sys.argv[2:]
+def event(leg, emitter, signature):
+    receipt = load(leg)
+    assert number(receipt["status"]) == 1, leg
+    prefix = [cast("keccak", signature), run_id.lower(), cast("to-uint256", nonce)]
+    matches = [log for log in receipt["logs"] if log["address"].lower() == emitter.lower()
+               and [t.lower() for t in log["topics"][:3]] == prefix]
+    assert len(matches) == 1, (leg, len(matches))
+    return matches[0]
+ping = event("origin", base, "PingTriggered(bytes32,uint256,address,uint256)")
+forward = event("lasna", guardian, "PingForwarded(bytes32,uint256,uint256,uint256)")
+pong = event("callback", base, "PongRecorded(bytes32,uint256,bytes32,uint256,uint256)")
+tx = load("origin")["transactionHash"].lower()
+index = number(ping["logIndex"])
+assert forward["topics"][3].lower() == tx and number(forward["data"]) == index
+assert pong["data"].lower() == tx + f"{index:064x}"
+encoded = cast("abi-encode", "f(address,uint256,uint256,uint256,uint8)", guardian, chain, tx, str(index), "1")
+assert pong["topics"][3].lower() == cast("keccak", encoded)
+count = load("count")
+assert count["beforeBlock"] == number(ping["blockNumber"]) - 1
+assert count["afterBlock"] == number(pong["blockNumber"])
+assert int(count["after"]) - int(count["before"]) == 1, count
 for leg in ("origin", "lasna", "callback"):
     r = load(leg)
     print(leg, r["transactionHash"], number(r["blockNumber"]), "execution fee (wei)",

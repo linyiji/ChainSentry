@@ -21,11 +21,10 @@ contract SpikeLoopTest is Test {
         sys = MockOmniSystem(vm.parseJsonAddress(cfg, ".reactiveLasna.systemContract"));
         vm.etch(address(sys), type(MockOmniSystem).runtimeCode);
         proxy = new MockCallbackProxy();
-        address predicted = vm.computeCreateAddress(address(this), vm.getNonce(address(this)) + 1);
-        base = new SpikeEndpointBase(address(proxy), predicted);
         gasLimit = abi.decode(vm.parseJson(cfg, ".baseSepolia.defaultCallbackGasLimit"), (uint64));
-        guardian = new SpikeReactiveLasna(block.chainid, address(base), gasLimit);
-        base.bindReactiveSender(address(guardian));
+        guardian = new SpikeReactiveLasna(block.chainid, gasLimit);
+        base = new SpikeEndpointBase(address(proxy), address(guardian));
+        guardian.bindEndpointAndSubscribe(address(base));
     }
 
     function forward() internal {
@@ -81,6 +80,22 @@ contract SpikeLoopTest is Test {
         vm.expectPartialRevert(AbstractCallback.CallbackNotAuthorized.selector);
         proxy.deliver(address(base), address(this), payload);
         assertEq(base.pongCount(), 0);
+    }
+
+    function testOwnerActivatesGuardianOnce() public {
+        SpikeReactiveLasna fresh = new SpikeReactiveLasna(block.chainid, gasLimit);
+        assertFalse(fresh.subscribed());
+        vm.expectRevert(bytes("subscription unavailable"));
+        fresh.subscribePing();
+        vm.prank(address(proxy));
+        vm.expectRevert();
+        fresh.bindEndpointAndSubscribe(address(base));
+        fresh.bindEndpointAndSubscribe(address(base));
+        fresh.unsubscribePing();
+        vm.expectRevert(bytes("invalid endpoint binding"));
+        fresh.bindEndpointAndSubscribe(address(proxy));
+        fresh.subscribePing();
+        assertTrue(fresh.subscribed());
     }
 
     function testUnsubscribe() public {

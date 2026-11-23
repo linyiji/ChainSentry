@@ -6,7 +6,7 @@ contract TriggerSpikePing is SpikeScript {
     function run() external {
         require(block.chainid == baseChain());
         SpikeEndpointBase base = endpoint();
-        require(base.reactiveSender() == address(reactive()));
+        require(base._CALLBACK_SENDER() == address(reactive()));
         bytes32 id = vm.envBytes32("RUN_ID");
         uint256 nonce = vm.envUint("PING_NONCE");
         vm.broadcast();

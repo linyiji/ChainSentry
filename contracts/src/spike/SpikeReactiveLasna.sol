@@ -21,17 +21,22 @@ contract SpikeReactiveLasna is AbstractReactive, Ownable {
         bytes32 indexed runId, uint256 indexed nonce, uint256 indexed sourceTxHash, uint256 sourceLogIndex
     );
 
-    constructor(uint256 chain, address endpoint, uint64 gas_) payable Ownable(msg.sender) {
-        require(chain != 0 && endpoint != address(0) && gas_ != 0, "invalid config");
+    constructor(uint256 chain, uint64 gas_) payable Ownable(msg.sender) {
+        require(chain != 0 && gas_ != 0, "invalid config");
         gasLimit = gas_;
         filter = Filter(
             chain,
-            endpoint,
+            address(0),
             uint256(SpikeEndpointBase.PingTriggered.selector),
             REACTIVE_IGNORE,
             REACTIVE_IGNORE,
             REACTIVE_IGNORE
         );
+    }
+
+    function bindEndpointAndSubscribe(address endpoint) external onlyOwner {
+        require(endpoint != address(0) && filter.emitter == address(0), "invalid endpoint binding");
+        filter.emitter = endpoint;
         subscribePing();
     }
 
@@ -41,7 +46,7 @@ contract SpikeReactiveLasna is AbstractReactive, Ownable {
 
     function subscribePing() public onlyOwner {
         Filter memory f = filter;
-        require(!subscribed, "already subscribed");
+        require(f.emitter != address(0) && !subscribed, "subscription unavailable");
         subscribed = true;
         SYSTEM.subscribe(f.chain, f.emitter, f.t0, f.t1, f.t2, f.t3);
     }

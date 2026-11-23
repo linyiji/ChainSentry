@@ -5,13 +5,8 @@ import {SpikeScript, SpikeEndpointBase, SpikeReactiveLasna, ICredit, console2} f
 contract DeploySpikeLasna is SpikeScript {
     function run() external {
         require(block.chainid == lasnaChain() && system().code.length > 0);
-        address owner = vm.envAddress("DEPLOYER");
-        require(
-            vm.computeCreateAddress(owner, vm.getNonce(owner)) == vm.envAddress("PREDICTED_REACTIVE"),
-            "Lasna nonce changed"
-        );
-        vm.broadcast(owner);
-        SpikeReactiveLasna guardian = new SpikeReactiveLasna(baseChain(), address(endpoint()), gasLimit());
+        vm.broadcast();
+        SpikeReactiveLasna guardian = new SpikeReactiveLasna(baseChain(), gasLimit());
         require(address(guardian._SERVICE_PROVIDER()) == system());
     }
 }

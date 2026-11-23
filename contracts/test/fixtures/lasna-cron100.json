@@ -1,0 +1,15 @@
+{
+  "address": "0x0000000000000000000000000000000000ffffff",
+  "topics": [
+    "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70",
+    "0x00000000000000000000000000000000000000000000000000000000008a2f00"
+  ],
+  "data": "0x",
+  "blockNumber": "0x8a2f00",
+  "transactionHash": "0xb9f6a658cc61d598de33e982ccb40e334ff69e9a135185e084225b0340077ac2",
+  "transactionIndex": "0x0",
+  "blockHash": "0xc9a182ecda9653883317eaf87d8c05338c3ab50a17342fe998ee5253b2df8b31",
+  "blockTimestamp": "0x0",
+  "logIndex": "0x2",
+  "removed": false
+}

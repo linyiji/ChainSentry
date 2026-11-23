@@ -12,8 +12,8 @@ This file is the binding engineering specification for all coding agents (Codex 
 - **NEVER hardcode network addresses** across contracts, scripts, tests, or frontend. All addresses and chain IDs must reference `config/networks.json` (static infra) and `evidence/deployments.json` (deployed project contracts).
 - **SDK**: Use `Reactive-Network/reactive-lib-omni` pinned to an exact commit hash in `contracts/foundry.toml` / git submodules.
 - **Critical Address Separation (Do NOT confuse these)**:
-  - `lasna.systemContract`: Reactive Omni System Contract (`0x8888888888888888888888888888888888888888` — verify against live Lasna RPC / Reactive MCP during Task #01).
-  - `lasna.cronEmitter`: Cron Event Emitter (`0x0000000000000000000000000000000000fffFfF` — distinct from `systemContract`; note that Cron log `data` is empty `0x`).
+  - `reactiveLasna.systemContract`: Reactive Omni System Contract (`0x8888888888888888888888888888888888888888` — verify against live Lasna RPC / Reactive MCP during Task #01).
+  - `reactiveLasna.cronEmitter`: Cron Event Emitter (`0x0000000000000000000000000000000000fffFfF` — distinct from `systemContract`).
   - `baseSepolia.callbackProxy`: Base Sepolia Omni Callback Proxy (`0x476F44b11F5C942c58f4c8E3d0300E5710743585`).
 
 ## 3. Dual-Chain Ownership & Async Invariants (Non-Negotiable)
@@ -34,7 +34,7 @@ This file is the binding engineering specification for all coding agents (Codex 
 5. **Fee & Security Guardrails**:
    - Protocol fee: `10 bps` (0.10%) deducted from `amountPerExecution`, accrued to `accruedProtocolFees[tokenIn]` ONLY when the DEX swap succeeds. Zero fee on revert, slip failure, pause, or cancel/refund.
    - Hardcode `uint256 public constant MAX_PROTOCOL_FEE_BPS = 50;`.
-   - `react()` MUST use `onlySystem`.
+   - `react()` MUST use `onlySystem` and the pinned SDK's `LogRecord.contractAddress`. Identify Cron100 by chain, emitter and topic0. When the payload is unnecessary, leave it undecoded. Preserve observed encoding in `contracts/test/fixtures/lasna-cron100.json`.
    - Base callback receivers MUST enforce `onlyServiceProvider` + `onlyCallbackSender` + `nonReentrant` + idempotency key `callbackId = keccak256(abi.encode(reactive_, sourceChainId_, sourceTxHash_, sourceLogIndex_, actionType))` with `address(0)` placeholder in the first callback payload argument.
    - External DEX swaps MUST be wrapped in `try/catch` so execution failures increment failure counters and enter `PAUSED_ERROR` at threshold without rolling back audit state.
 
@@ -55,3 +55,10 @@ This file is the binding engineering specification for all coding agents (Codex 
   - Store active addresses in `evidence/deployments.json` (consumed by `frontend/`).
   - Archive every live testnet run under `evidence/runs/{run-id}/` containing: deployment commit/addresses, Origin Tx, Lasna Reactive Tx, Base Callback Tx, before/after token & gas balances, observed block numbers, and `debt == 0` verification (explicitly naming queried contract and block number).
 - **Secrets Hygiene**: Never hardcode or commit private keys or API keys. Read from `.env` or Foundry keystore (`--account`).
+
+
+## Task #01 and Task #02 deployment and acceptance
+
+Deploy the Lasna Guardian with subscriptions disabled. Deploy the Base Endpoint (Task #01) or Vault (Task #02) with the configured callback proxy and the deployed Guardian as the immutable callback sender. Credit the Base contract directly or use the proxy's `depositTo(baseContract)` and verify its reserves. The Guardian owner then binds that Base address and activates the relevant subscriptions.
+
+Record local and testnet acceptance separately. Start Task #02 after a verified Task #01 testnet run. Require three successful receipts matching the deployed emitters, runId, nonce and origin chain/transaction/log index, a Base pongCount increase of exactly one, and zero debt at identified blocks for both provider/payer pairs.
