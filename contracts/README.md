@@ -18,7 +18,7 @@ From the repository root, initialize dependencies and run the pinned compiler wi
 git submodule update --init --recursive
 (cd contracts && forge build --sizes && forge test --fuzz-seed 0x4001)
 (cd contracts && forge test --match-path 'test/v3/*.t.sol' --fuzz-seed 0x4001)
-python3 scripts/run004-sealed.py | diff - docs/run-004b/frozen-digests.txt
+python3 scripts/run004-sealed.py --portable | diff - docs/run-004b/portable-digests.txt
 ```
 
 The digest covers historical Run 004, frozen sources, exported vectors and compiler objects including ABI and link references. The root gitlinks pin Forge Std, OpenZeppelin and the Omni SDK. [Submodule origins](../.gitmodules) · [Compiler configuration](foundry.toml)

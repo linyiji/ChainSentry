@@ -10,9 +10,11 @@ Use Node 22 or later from the repository root. The existing Desktop runtime on t
 (cd contracts && forge build --offline && forge test --offline --fuzz-seed 0x4001)
 node contracts/script/v2/lean-run.mjs --run004b-rounds --archive-simulated
 node contracts/script/v2/lean-run.mjs --run004-rounds
-python3 scripts/run004-sealed.py | diff - docs/run-004b/frozen-digests.txt
+python3 scripts/run004-sealed.py --portable | diff - docs/run-004b/portable-digests.txt
 node frontend/scripts/frozen-inputs.mjs --check
 ```
+
+The portable digest verifies exact creation and runtime bytecode, link references, immutable patch groups, ABI, sealed sources and the historical archive. The [original build-session digest](frozen-digests.txt) also includes compiler-assigned source and AST IDs, which can differ between compilations.
 
 The Primary Guardian reads `baseSepolia.primaryGuardianCallbackGasLimit` (750,000 per ticket). The Sentinel uses `defaultCallbackGasLimit` (500,000). The original public deployment can be reproduced with `DeployCrossChainSentinel.lasnaLegacy004()`. The legacy Anvil fixture retains its original local allowance. [Deployment entry points](../../contracts/script/v22/DeployCrossChainSentinel.s.sol)
 
