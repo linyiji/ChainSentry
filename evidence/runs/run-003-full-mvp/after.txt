@@ -1,0 +1,16 @@
+No files changed, compilation skipped
+Script ran successfully.
+Gas used: 918660
+
+== Logs ==
+  controlled pool reserves 75017482501 37491287000149351024
+  chain/block 84532 62650274
+  provider 0x476F44b11F5C942c58f4c8E3d0300E5710743585
+  payer 0xd9A4A9826384B8366c5599FECF2BAda30B98bDBe
+  balance/reserves 0 4994321261000000
+  debt 0
+  chain/block 5318007 9069642
+  provider 0x8888888888888888888888888888888888888888
+  payer 0x08aA546Db7C206061f430426a5c08B0a99dD03Dd
+  balance/reserves 5790300000000000 43800600000000000
+  debt 0

@@ -1,0 +1,13 @@
+{
+  "baseSepolia": {
+    "endpoint": "0x3c120b65e5cd6cdbeb9ddcb0741665f0b6a1fea6",
+    "testPair": "0x86a484b2cf895e7e7ab9a0bbeb52551ac75d135e",
+    "mockUSDC": "0x39817778c761021C5FFeaC3BEd8c5FECB43Ce77f",
+    "mockWETH": "0x08aA546Db7C206061f430426a5c08B0a99dD03Dd",
+    "strategyVault": "0xd9a4a9826384b8366c5599fecf2bada30b98bdbe"
+  },
+  "reactiveLasna": {
+    "reactive": "0xdae6d3b4cff63d448f6f0eef34b2741ef351e3e0",
+    "strategyGuardian": "0x08aa546db7c206061f430426a5c08b0a99dd03dd"
+  }
+}

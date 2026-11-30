@@ -1,0 +1,36 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  reserves 100009990000 49995020480961590082
+  mUSDC raw units per mWETH 2000399020
+  LP total / actor 2236067977499789 559016994374947
+  reserves 75007492501 37496265360721198152
+  mUSDC raw units per mWETH 2000399020
+  LP total / actor 1677050983124842 0
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 84532
+
+Estimated max fee per gas: 0.011 gwei
+Estimated base fee per gas: 0.005 gwei
+Estimated max priority fee per gas: 0.001 gwei
+
+Estimated total gas used for script: 147910
+
+Estimated amount required: 0.00000162701 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: contracts/broadcast/06_SimulateShock.s.sol/84532/run-latest.json
+
+Sensitive values saved to: contracts/cache/06_SimulateShock.s.sol/84532/run-latest.json
+

@@ -1,0 +1,47 @@
+{
+  "dataSource": "ONCHAIN_LIVE",
+  "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+  "reportedOpeningNonce": {
+    "1301": 1,
+    "84532": 28,
+    "5318007": 12
+  },
+  "snapshot": [
+    {
+      "chainId": 1301,
+      "block": 69020322,
+      "blockHash": "0x600dcb58cecd785e9d191379e70b919c40d5c3aa5b0adf9a06922570aaa03b71",
+      "address": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+      "nativeBalanceWei": "22000000000000000",
+      "nonce": 1
+    },
+    {
+      "chainId": 84532,
+      "block": 64756544,
+      "blockHash": "0x30b70439ed5cedf817658bf85337f2635fc0bf4ab39f3c97a0218dffdd8e32f6",
+      "address": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+      "nativeBalanceWei": "56949333900925531",
+      "nonce": 29
+    },
+    {
+      "chainId": 5318007,
+      "block": 9461128,
+      "blockHash": "0xcaa7392158b5c189d34b672b153c45d1e21e8d86e00d7013af5f0df8dc7878d7",
+      "address": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+      "nativeBalanceWei": "1997391919994973919",
+      "nonce": 12
+    }
+  ],
+  "boundaryTransaction": {
+    "chainId": 84532,
+    "nonce": 28,
+    "txHash": "0x0b15bef5acaa01864116e83feb65a3994c8c92f8ad878fba1c82576fa13e5156",
+    "to": "0x5bf39bd507e8a3c5f6514a4f660c5a7de6fcd330",
+    "valueWei": "22000000000000000",
+    "blockNumber": 64753316,
+    "relativeToOpening": "before pinned preflight block",
+    "transactionType": "0x7e",
+    "mintWei": "22000000000000000",
+    "interpretation": "Base deposit transaction included before this Run 004 opening balance. Excluded from run fees."
+  }
+}

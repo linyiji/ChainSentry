@@ -1,0 +1,137 @@
+{
+  "runId": "run-004b",
+  "sentinel": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+  "primaryGuardian": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "dataSource": "SIMULATED",
+  "router": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+  "vault": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+  "strategies": [
+    {
+      "id": "1",
+      "version": 1,
+      "status": 6,
+      "claimTx": "0xefb83689a32744273bf9afab4293f7a4aa5eee579e3e7fd47330862a715dc585",
+      "claimedInputRaw": "120000000",
+      "claimedOutputRaw": "0",
+      "idleShares": "0",
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0"
+    },
+    {
+      "id": "2",
+      "version": 1,
+      "status": 6,
+      "claimTx": "0x7ad718b5e7df352559ca2e36f9dfcfd3fda47e1b649b233acf1400800c81af14",
+      "claimedInputRaw": "100000000",
+      "claimedOutputRaw": "9958044859424986",
+      "idleShares": "0",
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0"
+    },
+    {
+      "id": "3",
+      "version": 1,
+      "status": 6,
+      "claimTx": "0x85754563918861c887d63f3b07c0fd17aab8faf395dcaeb02765b82d61c87108",
+      "claimedInputRaw": "110000000",
+      "claimedOutputRaw": "4977532900900798",
+      "idleShares": "0",
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0"
+    }
+  ],
+  "filters": [
+    {
+      "target": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+      "kind": 0,
+      "active": false
+    },
+    {
+      "target": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+      "kind": 1,
+      "active": false
+    },
+    {
+      "target": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+      "kind": 2,
+      "active": false
+    },
+    {
+      "target": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+      "kind": 4,
+      "active": true
+    },
+    {
+      "shard": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "topic": "12779816039653418130147443943508909043197515211396019578577781669352630368977",
+      "chain": 1301,
+      "target": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "count": "0"
+    },
+    {
+      "target": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
+      "kind": 3,
+      "active": false
+    },
+    {
+      "shard": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "topic": "51206324771424355583515410327260531549166003787500767541859106906481956992358",
+      "chain": 84532,
+      "target": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
+      "count": "0"
+    },
+    {
+      "shard": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "topic": "12779816039653418130147443943508909043197515211396019578577781669352630368977",
+      "chain": 84532,
+      "target": "0x3aa5ebb10dc797cac828524e59a333d0a371443c",
+      "count": "0"
+    },
+    {
+      "shard": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "topic": "33851862328158374749942246081062571496148345427151087970514972892715329330717",
+      "chain": 84532,
+      "target": "0xc6e7df5e7b4f2a278906862b61205850344d4e7d",
+      "count": "0"
+    }
+  ],
+  "filterBlock": "595",
+  "payers": [
+    {
+      "chainId": 84532,
+      "blockNumber": "510",
+      "payer": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "nativeBalance": "0",
+      "reserves": "0",
+      "debt": "0",
+      "target": "0",
+      "value": "0",
+      "command": null
+    },
+    {
+      "chainId": 5318007,
+      "blockNumber": "595",
+      "payer": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "nativeBalance": "0",
+      "reserves": "0",
+      "debt": "0",
+      "target": "0",
+      "value": "0",
+      "command": null
+    },
+    {
+      "chainId": 5318007,
+      "blockNumber": "595",
+      "payer": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "nativeBalance": "0",
+      "reserves": "0",
+      "debt": "0",
+      "target": "0",
+      "value": "0",
+      "command": null
+    }
+  ]
+}

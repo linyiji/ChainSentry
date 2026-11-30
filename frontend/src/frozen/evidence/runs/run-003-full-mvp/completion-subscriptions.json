@@ -1,0 +1,119 @@
+{
+  "tool": "list_subscriptions",
+  "network": "lasna",
+  "verdict": "OK_SUBSCRIBED",
+  "confidence": "proven",
+  "summary": "1 active subscription(s).",
+  "findings": [
+    {
+      "stage": "subscription",
+      "verdict": "OK_SUBSCRIBED",
+      "confidence": "proven",
+      "summary": "1 filter(s) include this contract: 1 active, 0 inactive.",
+      "evidence": [
+        {
+          "kind": "rnk_getFilters",
+          "ref": "0x5d5c04ea0b2666cddca52c6d3ec44725",
+          "note": "active: {\"chain\":\"Base Sepolia (84532)\",\"contract\":\"0xd9A4A9826384B8366c5599FECF2BAda30B98bDBe\",\"topic0\":\"0xa9175241f844529e38609be3f1911aad61413e0650cfc8cf15c801a77028f09b\",\"topic1\":\"any\",\"topic2\":\"any\",\"topic3\":\"any\"}"
+        }
+      ]
+    }
+  ],
+  "fix": [],
+  "limits": [],
+  "data": {
+    "filtersVersion": 12733,
+    "totalFilters": 7576,
+    "subscriptions": [
+      {
+        "filterId": "0x5d5c04ea0b2666cddca52c6d3ec44725",
+        "active": true,
+        "chain": "Base Sepolia (84532)",
+        "contract": "0xd9A4A9826384B8366c5599FECF2BAda30B98bDBe",
+        "topic0": "0xa9175241f844529e38609be3f1911aad61413e0650cfc8cf15c801a77028f09b",
+        "topic1": "any",
+        "topic2": "any",
+        "topic3": "any"
+      }
+    ],
+    "subscriptionsTotal": 1,
+    "subscriptionsTruncated": false,
+    "history": [
+      {
+        "kind": "Unsubscribe",
+        "block": 9069602,
+        "tx": "0xfae5924fc777c53f3fafe1363eb1e90f2bc82a336a4b4c9c4b66cd5db222b86d",
+        "filterId": "0xf74c7d802fb5750b736ed794c8068a0a"
+      },
+      {
+        "kind": "Unsubscribe",
+        "block": 9069602,
+        "tx": "0xfae5924fc777c53f3fafe1363eb1e90f2bc82a336a4b4c9c4b66cd5db222b86d",
+        "filterId": "0x1dc757fe8a8cd4eaf11694115b9f6913"
+      },
+      {
+        "kind": "Unsubscribe",
+        "block": 9069602,
+        "tx": "0xfae5924fc777c53f3fafe1363eb1e90f2bc82a336a4b4c9c4b66cd5db222b86d",
+        "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9069571,
+        "tx": "0xeadf8ac2856c9bd28ced5fed94c66a66161e9734498ac845c2dc3b909050bed3",
+        "filterId": "0xf74c7d802fb5750b736ed794c8068a0a"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9069571,
+        "tx": "0xeadf8ac2856c9bd28ced5fed94c66a66161e9734498ac845c2dc3b909050bed3",
+        "filterId": "0x1dc757fe8a8cd4eaf11694115b9f6913"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9069571,
+        "tx": "0xeadf8ac2856c9bd28ced5fed94c66a66161e9734498ac845c2dc3b909050bed3",
+        "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c"
+      },
+      {
+        "kind": "Unsubscribe",
+        "block": 9069402,
+        "tx": "0xc422ad49c89189dc007721b513a6cb0b4176396e50141ac731230abbfbb0cfe2",
+        "filterId": "0xf74c7d802fb5750b736ed794c8068a0a"
+      },
+      {
+        "kind": "Unsubscribe",
+        "block": 9069402,
+        "tx": "0xc422ad49c89189dc007721b513a6cb0b4176396e50141ac731230abbfbb0cfe2",
+        "filterId": "0x1dc757fe8a8cd4eaf11694115b9f6913"
+      },
+      {
+        "kind": "Unsubscribe",
+        "block": 9069402,
+        "tx": "0xc422ad49c89189dc007721b513a6cb0b4176396e50141ac731230abbfbb0cfe2",
+        "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9068205,
+        "tx": "0x531abdab97f3861848feda79d1366795a8091c836ece6673b0fdc09cc3bccede",
+        "filterId": "0xf74c7d802fb5750b736ed794c8068a0a"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9068205,
+        "tx": "0x531abdab97f3861848feda79d1366795a8091c836ece6673b0fdc09cc3bccede",
+        "filterId": "0x1dc757fe8a8cd4eaf11694115b9f6913"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9068205,
+        "tx": "0x531abdab97f3861848feda79d1366795a8091c836ece6673b0fdc09cc3bccede",
+        "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c"
+      }
+    ],
+    "historyTotal": 12,
+    "historyTruncated": false,
+    "rpcRequests": 2
+  }
+}

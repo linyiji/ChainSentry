@@ -1,0 +1,8 @@
+{
+  "baseSepolia": {
+    "endpoint": "0x3c120b65e5cd6cdbeb9ddcb0741665f0b6a1fea6"
+  },
+  "reactiveLasna": {
+    "reactive": "0xdae6d3b4cff63d448f6f0eef34b2741ef351e3e0"
+  }
+}

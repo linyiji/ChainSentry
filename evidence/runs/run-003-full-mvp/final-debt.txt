@@ -1,0 +1,17 @@
+=== Run 003 Final Settlement & Zero-Debt Verification ===
+sell-cancel.json status: 0x1
+sell-withdraw.json status: 0x1
+
+[Base Sepolia (84532)]
+Observed Block: 62654057
+Callback Proxy: 0x476F44b11F5C942c58f4c8E3d0300E5710743585
+StrategyVault:  0xd9a4a9826384b8366c5599fecf2bada30b98bdbe
+Proxy.debt(Vault):     0
+Proxy.reserves(Vault): 4989754153400000 [4.989e15]
+
+[Reactive Lasna (5318007)]
+Observed Block: 9070353
+System Contract: 0x8888888888888888888888888888888888888888
+Guardian:        0x08aa546db7c206061f430426a5c08b0a99dd03dd
+System.debt(Guardian):     9890900000000000 [9.89e15]
+System.reserves(Guardian): 0

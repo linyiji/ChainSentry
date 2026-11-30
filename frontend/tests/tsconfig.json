@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "isolatedModules": false,
+    "incremental": false,
+    "noEmit": false,
+    "outDir": "../.test-build",
+    "rootDir": ".."
+  },
+  "include": ["../src/app/prototype/Forensics.tsx","../src/app/prototype/model.ts","../src/app/prototype/publication.ts","../src/lib/ai-assist.ts","../src/components/product/*.tsx","../src/components/workstation/BuilderView.tsx","../src/components/workstation/ChainSentryWorkstation.tsx","../src/components/workstation/Run004Evidence.tsx","../src/lib/ledger.ts","../src/lib/initial-data.ts","../src/lib/workstation-live.ts","../src/core/**/*.ts"]
+}

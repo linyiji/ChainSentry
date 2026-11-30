@@ -1,0 +1,356 @@
+{
+  "schema": "4.1",
+  "dataSource": "SIMULATED",
+  "deployment": null,
+  "compiler": "0.8.29",
+  "evm": "cancun",
+  "optimizerRuns": 200,
+  "policyDomain": "StrategyGuardian.V2.1",
+  "interfaces": [
+    "IYieldAdapter",
+    "IDexAdapter",
+    "ISafeStrategyModule",
+    "ISignalAdapter",
+    "IBatchExecutor"
+  ],
+  "policyVectors": "policy-vectors.json",
+  "status": {
+    "NONE": 0,
+    "ACTIVE": 1,
+    "PAUSED_USER": 2,
+    "PAUSED_RISK": 3,
+    "PAUSED_EXECUTION_ERROR": 4,
+    "COMPLETED_CLAIMABLE": 5,
+    "CANCELLED": 6
+  },
+  "reason": {
+    "NONE": 0,
+    "LOCAL_DEPTH_GUARD": 1,
+    "WHALE_SELL": 2,
+    "WHALE_BUY": 3,
+    "NET_PRESSURE": 4,
+    "SLIPPAGE_SOFT_SKIP": 5,
+    "GAS_SPIKE_DEFERRED": 6,
+    "IMPACT_LIMIT": 7,
+    "COVERAGE_GAP": 8,
+    "EVENT_BUDGET": 9,
+    "CRON_BUDGET": 10,
+    "DUST": 11,
+    "ADAPTER_FAILURE": 12,
+    "STALE": 13,
+    "NOT_DUE": 14,
+    "HOT_SHORTFALL": 15,
+    "REFERENCE_EXPIRED": 16,
+    "CAPACITY": 17
+  },
+  "runtime": {
+    "StrategyVaultV2": {
+      "abi": "StrategyVaultV2.abi.json",
+      "runtimeBytes": 24408,
+      "linkedLibraries": {
+        "src/v2/types/ExecutionControlLib.sol": {
+          "ExecutionControlLib": [
+            {
+              "start": 7033,
+              "length": 20
+            },
+            {
+              "start": 14959,
+              "length": 20
+            },
+            {
+              "start": 16247,
+              "length": 20
+            }
+          ]
+        },
+        "src/v2/types/StrategyTypesV2.sol": {
+          "PolicyStore": [
+            {
+              "start": 7796,
+              "length": 20
+            }
+          ]
+        },
+        "src/v2/yield/YieldBuckets.sol": {
+          "BucketAccounting": [
+            {
+              "start": 9921,
+              "length": 20
+            },
+            {
+              "start": 11872,
+              "length": 20
+            },
+            {
+              "start": 13254,
+              "length": 20
+            },
+            {
+              "start": 15687,
+              "length": 20
+            }
+          ]
+        }
+      },
+      "events": {
+        "DcaExecuted": "0x1f57167f97bcb52e023e342a04b7eca203b4b2bb43d5f287af2a302d4494576b",
+        "DcaSkipped": "0xb8c96979a8f2b3d5961336e4df6ce2a83611c26e30643d305b16721a4282e47f",
+        "FundsClaimed": "0x9992b27a00e12660c7e4c8624bac7d8bc89e31484af7653fe3064194f35d0a8d",
+        "OwnershipTransferred": "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+        "RawYieldSharesClaimed": "0x8484481c1bcac219b67440b27c09af252cd7ea0657162effaa60080de1355f49",
+        "RedemptionDeferred": "0x3b51abe38a471f03060778d80b32f9a6f8fa336c9f4302e36597c6289c2e93c2",
+        "StrategyControl": "0x64c4d33f326d757a41c8c4c14ab95951170b46e35386baa86feb124735466359",
+        "StrategyCreated": "0xad90b6f3c2c8f97af019ba62db762bccb1a49b22411cb6ea67d6aff18a2c1b48",
+        "StrategyResumed": "0x879ffa5236d14ce8c1233a4ca5338f79907f1c00d4410d40c0833e30b48efe62",
+        "ToppedUp": "0xfe9a6e7b2babaab18f2db25566637e5d28bd70961f61871bc2caba8b44cb975a",
+        "YieldDeposited": "0x5e5cc5edd2d62adb06b8af5869702ede5ccbe0360f2d2958e47f065adc78c67b",
+        "YieldRedeemed": "0xe9b865749a2b695aacff2ecd4c7dd8ad502631b15f8ccb9fad05a1e744bfda89"
+      },
+      "functions": {
+        "MAX_PROTOCOL_FEE_BPS": "0x6d947e4b",
+        "NUM_SLOTS": "0x062fd1ae",
+        "accruedProtocolFees": "0xa641fc85",
+        "activationFeeWei": "0x0ad6c12a",
+        "activeCount": "0x4331ed1f",
+        "approvedYield": "0x7a6c9651",
+        "beneficiary": "0xb6f75b8a",
+        "budgetStop": "0xaf5e36c6",
+        "cancelStrategy": "0xffc24bf5",
+        "claimFees": "0x062df178",
+        "claimRawYieldShares": "0xc9f81184",
+        "computePolicyHash": "0x3405feeb",
+        "configureActivationFee": "0x9f805066",
+        "configureDex": "0xf8cf2b5f",
+        "configurePartner": "0xb5a786ff",
+        "configureYield": "0x28a69071",
+        "continueRecall": "0x0aecabaf",
+        "createStrategy": "0xafe3f64f",
+        "dexFor": "0x3af07800",
+        "executeTick": "0xc2beb8aa",
+        "getClaimableBalances": "0xe804e325",
+        "getOwnerStrategies": "0x2b6e86de",
+        "getOwnerStrategiesPage": "0x48ac2fc4",
+        "getProtocolLimits": "0xb8da9c09",
+        "getRecallProgress": "0xdf81de41",
+        "getStrategyParams": "0x0c014fe6",
+        "getVaultHealthSnapshot": "0x4446f847",
+        "nextId": "0x61b8ce8c",
+        "owner": "0x8da5cb5b",
+        "partnerAccruedFees": "0x81657804",
+        "pauseStrategy": "0x8a524fa7",
+        "poolCount": "0x8e7d7d23",
+        "recallIdleYield": "0x0ef7c80c",
+        "registry": "0x7b103999",
+        "renounceOwnership": "0x715018a6",
+        "resumeStrategy": "0xe2bff5e6",
+        "shareBps": "0xa64645d1",
+        "slotCount": "0xdd5bc96f",
+        "smallThreshold": "0x19a1d194",
+        "swapAtomic": "0x5708b89f",
+        "syncControl": "0xb8af3670",
+        "topUpStrategy": "0x4a256ac6",
+        "totalClaimableOut": "0x3f06bf2e",
+        "totalEscrowedTokenIn": "0xe628801b",
+        "totalPartnerFees": "0xd074396a",
+        "transferOwnership": "0xf2fde38b",
+        "withdrawFunds": "0x155dd5ee",
+        "yieldManager": "0x80b7af18",
+        "yieldRecalled": "0xf1f084eb"
+      }
+    },
+    "PoolRiskRegistry": {
+      "abi": "PoolRiskRegistry.abi.json",
+      "runtimeBytes": 10754,
+      "linkedLibraries": {
+        "src/v2/types/ExecutionControlLib.sol": {
+          "ExecutionControlLib": [
+            {
+              "start": 1834,
+              "length": 20
+            }
+          ]
+        }
+      },
+      "events": {
+        "CronTicketApplied": "0x1d00d40c104fde419f67ca60f9914f831eba3d4d479f50be36f2924af0521a35",
+        "OwnershipTransferred": "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+        "PoolRiskApplied": "0x63e19361f8372302fddb7c10d4e99a278bf2b61a38cccf38e27dbe103e52f742",
+        "SlotTicketDeferred": "0x123e0ac9d83c5742aaa2430be55c8c8b40906db55ef37f15f7dd44684a7c6dc9",
+        "YieldRecallApplied": "0x28d436b244ac780df9d7bc3a420abbd4435ec54545360003e0f7fa79572da94c",
+        "YieldRecallPage": "0xeb449cacfb3e45bef06e3faef629e7adfdb6edc0b366459220eba26467e663e4"
+      },
+      "functions": {
+        "HISTORY": "0xadf54cce",
+        "_CALLBACK_SENDER": "0x1dc18e11",
+        "_SERVICE_PROVIDER": "0x257658ea",
+        "applied": "0x43e55908",
+        "bindVault": "0x95febcc1",
+        "getPoolRisk": "0xa2bca82b",
+        "getRiskSince": "0xff004d1c",
+        "lastAppliedAt": "0xab9f2bc3",
+        "latestEpoch": "0x537390ef",
+        "onBudgetStop": "0x4f03299e",
+        "onCronTick": "0xe37030d4",
+        "onPoolRisk": "0x98030575",
+        "onSlotTick": "0x8b6a4053",
+        "onYieldRecall": "0xe1a7c3d5",
+        "onYieldRecallPage": "0x962c5328",
+        "owner": "0x8da5cb5b",
+        "pay": "0xc290d691",
+        "recallPage": "0x4dd8f599",
+        "recallPagesLeft": "0x8d53a59e",
+        "renounceOwnership": "0x715018a6",
+        "strategyRisk": "0x7be63e99",
+        "tank": "0xb7f01bfc",
+        "transferOwnership": "0xf2fde38b",
+        "vault": "0xfbfa77cf"
+      }
+    },
+    "PoolGuardianReactiveV2": {
+      "abi": "PoolGuardianReactiveV2.abi.json",
+      "runtimeBytes": 17542,
+      "linkedLibraries": {},
+      "events": {
+        "Callback": "0x8dd725fa9d6cd150017ab9e60318d40616439424e2fade9c1c58854950917dfc",
+        "Dispatch": "0x39f36db78f263c2be585d6cbb4d35c1efe69e0668c97399d541781594200c0f6",
+        "MonitorExpired": "0x30caa2a2ac40444cde6d02d0de981d99b441dd9650c53ecec07fe7cebe55f45a",
+        "OwnershipTransferred": "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+        "PoolRiskDispatched": "0x00edb7ac8c927e4d30a57878c714bf3057f419fe9a24dacf3731afa2a22eab6d",
+        "PoolSubscriptionUpdated": "0xe20636a1e027a3d5250aef95bf759ec0e9c2555ac857580b5d1bde660efb5c13",
+        "SourceObserved": "0xc29e211a26d744e8d3fce5ea04d3fcf832f35f3210b02968971b2c0012076b06",
+        "StrategyControlRejected": "0x4fbced4beb7be7702ff455317d42b69d5bdaef9e70186365e101c24cc19453e4",
+        "YieldRecallRequested": "0x4cd429db0200174220b81ee3876a1e8cc1afdb5465905ca0e166b989beddc1ad"
+      },
+      "functions": {
+        "_SERVICE_PROVIDER": "0x257658ea",
+        "activeCountByPool": "0x14fab477",
+        "activePools": "0x52f72fe6",
+        "baseChain": "0x07042656",
+        "bind": "0xd1ec9f14",
+        "callbackGas": "0xa10132ad",
+        "cycle": "0x6190c9d5",
+        "getPoolMonitorSnapshot": "0x0ea1bce4",
+        "getSubscriptionFilter": "0x9ab30b83",
+        "installed": "0xd77a21a0",
+        "lastAppliedControlSeq": "0xca9e3f91",
+        "lastRecallPage": "0xf5c8e660",
+        "members": "0x5daf08ca",
+        "owner": "0x8da5cb5b",
+        "pay": "0xc290d691",
+        "pendingPayloadHash": "0x028cb1a9",
+        "react": "0x0d152c2c",
+        "recallPassOpen": "0x3e38f7e3",
+        "recallPasses": "0x9817eab2",
+        "recallRequested": "0x4ec7c15e",
+        "registry": "0x7b103999",
+        "renounceOwnership": "0x715018a6",
+        "requestGas": "0xbf617b2a",
+        "retry": "0x53ba9e79",
+        "transferOwnership": "0xf2fde38b",
+        "vault": "0xfbfa77cf",
+        "yieldRefs": "0xf1f65d18"
+      }
+    },
+    "IdleYieldManager": {
+      "abi": "IdleYieldManager.abi.json",
+      "runtimeBytes": 3783,
+      "linkedLibraries": {},
+      "events": {},
+      "functions": {
+        "deliver": "0x9bbedbbc",
+        "invest": "0x653ac422",
+        "redeem": "0x020a60cd",
+        "vault": "0xfbfa77cf"
+      }
+    },
+    "MockERC4626YieldVault": {
+      "abi": "MockERC4626YieldVault.abi.json",
+      "runtimeBytes": 5217,
+      "linkedLibraries": {},
+      "events": {
+        "Approval": "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925",
+        "Deposit": "0xdcbc1c05240f31ff3ad067ef1ee35ce4997762752e3a095284754544f4c709d7",
+        "OwnershipTransferred": "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+        "Transfer": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "UtilizationUpdated": "0x7135c0b3f67027fa462f613f07eee90376e3b1008afc5e30871412e664e7b566",
+        "Withdraw": "0xfbde797d201c681b91056529119e0b02407c7bb96a4a2c75c01fc9667232c8db"
+      },
+      "functions": {
+        "allowance": "0xdd62ed3e",
+        "approve": "0x095ea7b3",
+        "asset": "0x38d52e0f",
+        "balanceOf": "0x70a08231",
+        "configureLiquidity": "0x02b14b65",
+        "convertToAssets": "0x07a2d13a",
+        "convertToShares": "0xc6e6f592",
+        "decimals": "0x313ce567",
+        "deposit": "0x6e553f65",
+        "liquidAssets": "0xe492cdce",
+        "maxDeposit": "0x402d267d",
+        "maxMint": "0xc63d75b6",
+        "maxRedeem": "0xd905777e",
+        "maxWithdraw": "0xce96cb77",
+        "mint": "0x94bf804d",
+        "name": "0x06fdde03",
+        "owner": "0x8da5cb5b",
+        "previewDeposit": "0xef8b30f7",
+        "previewMint": "0xb3d7f6b9",
+        "previewRedeem": "0x4cdad506",
+        "previewWithdraw": "0x0a28a477",
+        "redeem": "0xba087652",
+        "redemptionOffline": "0xe740897f",
+        "renounceOwnership": "0x715018a6",
+        "symbol": "0x95d89b41",
+        "totalAssets": "0x01e1d114",
+        "totalSupply": "0x18160ddd",
+        "transfer": "0xa9059cbb",
+        "transferFrom": "0x23b872dd",
+        "transferOwnership": "0xf2fde38b",
+        "withdraw": "0xb460af94"
+      }
+    },
+    "UniswapV2Adapter": {
+      "abi": "UniswapV2Adapter.abi.json",
+      "runtimeBytes": 1947,
+      "linkedLibraries": {},
+      "events": {},
+      "functions": {
+        "pair": "0xa8aa1b31",
+        "quoteExactIn": "0xcc71d38d",
+        "swapExactIn": "0x5376019b"
+      }
+    },
+    "ExecutionControlLib": {
+      "abi": "ExecutionControlLib.abi.json",
+      "runtimeBytes": 3662,
+      "linkedLibraries": {},
+      "events": {},
+      "functions": {
+        "depth": "0x18dab705",
+        "quote": "0x9cd35834",
+        "risk": "0x2e13e614",
+        "validate": "0x9e8b30e9"
+      }
+    },
+    "BucketAccounting": {
+      "abi": "BucketAccounting.abi.json",
+      "runtimeBytes": 2768,
+      "linkedLibraries": {},
+      "events": {
+        "RawYieldSharesClaimed": "0x8484481c1bcac219b67440b27c09af252cd7ea0657162effaa60080de1355f49",
+        "RedemptionDeferred": "0x3b51abe38a471f03060778d80b32f9a6f8fa336c9f4302e36597c6289c2e93c2",
+        "YieldDeposited": "0x5e5cc5edd2d62adb06b8af5869702ede5ccbe0360f2d2958e47f065adc78c67b",
+        "YieldRedeemed": "0xe9b865749a2b695aacff2ecd4c7dd8ad502631b15f8ccb9fad05a1e744bfda89"
+      },
+      "functions": {}
+    },
+    "PolicyStore": {
+      "abi": "PolicyStore.abi.json",
+      "runtimeBytes": 1723,
+      "linkedLibraries": {},
+      "events": {},
+      "functions": {}
+    }
+  }
+}

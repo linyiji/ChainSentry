@@ -1,0 +1,557 @@
+[
+  {
+    "type": "function",
+    "name": "depth",
+    "inputs": [
+      {
+        "name": "c",
+        "type": "tuple",
+        "internalType": "struct StrategyConfig",
+        "components": [
+          {
+            "name": "amountPerExecution",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "maxTotalSpend",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "maxExecutions",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "minInterval",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "minReserve0Floor",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "minReserve1Floor",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "maxReserveDropBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "slippageBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "maxReferenceAge",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "maxConsecutiveFailures",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "maxWhaleSellAmount",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "maxWhaleBuyAmount",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "pauseOnWhaleBuy",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "maxMonitoredEvents",
+            "type": "uint32",
+            "internalType": "uint32"
+          }
+        ]
+      },
+      {
+        "name": "a",
+        "type": "uint112",
+        "internalType": "uint112"
+      },
+      {
+        "name": "b",
+        "type": "uint112",
+        "internalType": "uint112"
+      },
+      {
+        "name": "x",
+        "type": "uint112",
+        "internalType": "uint112"
+      },
+      {
+        "name": "y",
+        "type": "uint112",
+        "internalType": "uint112"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "quote",
+    "inputs": [
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "x",
+        "type": "uint112",
+        "internalType": "uint112"
+      },
+      {
+        "name": "y",
+        "type": "uint112",
+        "internalType": "uint112"
+      },
+      {
+        "name": "anchor0",
+        "type": "uint112",
+        "internalType": "uint112"
+      },
+      {
+        "name": "anchor1",
+        "type": "uint112",
+        "internalType": "uint112"
+      },
+      {
+        "name": "impact",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "slippage",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "feeBps",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "Reason",
+        "internalType": "enum Reason"
+      },
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "risk",
+    "inputs": [
+      {
+        "name": "c",
+        "type": "tuple",
+        "internalType": "struct StrategyConfig",
+        "components": [
+          {
+            "name": "amountPerExecution",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "maxTotalSpend",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "maxExecutions",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "minInterval",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "minReserve0Floor",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "minReserve1Floor",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "maxReserveDropBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "slippageBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "maxReferenceAge",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "maxConsecutiveFailures",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "maxWhaleSellAmount",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "maxWhaleBuyAmount",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "pauseOnWhaleBuy",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "maxMonitoredEvents",
+            "type": "uint32",
+            "internalType": "uint32"
+          }
+        ]
+      },
+      {
+        "name": "a",
+        "type": "uint112",
+        "internalType": "uint112"
+      },
+      {
+        "name": "b",
+        "type": "uint112",
+        "internalType": "uint112"
+      },
+      {
+        "name": "netLimit",
+        "type": "uint112",
+        "internalType": "uint112"
+      },
+      {
+        "name": "o",
+        "type": "tuple",
+        "internalType": "struct Observation",
+        "components": [
+          {
+            "name": "epoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "generation",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "sourceBlock",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "sourceIndex",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "sourceTx",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "sourceBlockHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "reserve0",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "reserve1",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "sell",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "buy",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "netSell",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "windowStart",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "windowStartIndex",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "gap",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ]
+      },
+      {
+        "name": "start",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "startIndex",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "Reason",
+        "internalType": "enum Reason"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "validate",
+    "inputs": [
+      {
+        "name": "p",
+        "type": "tuple",
+        "internalType": "struct StrategyParams",
+        "components": [
+          {
+            "name": "rules",
+            "type": "tuple",
+            "internalType": "struct StrategyConfig",
+            "components": [
+              {
+                "name": "amountPerExecution",
+                "type": "uint112",
+                "internalType": "uint112"
+              },
+              {
+                "name": "maxTotalSpend",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "maxExecutions",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "minInterval",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "minReserve0Floor",
+                "type": "uint112",
+                "internalType": "uint112"
+              },
+              {
+                "name": "minReserve1Floor",
+                "type": "uint112",
+                "internalType": "uint112"
+              },
+              {
+                "name": "maxReserveDropBps",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "slippageBps",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "maxReferenceAge",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "maxConsecutiveFailures",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "maxWhaleSellAmount",
+                "type": "uint112",
+                "internalType": "uint112"
+              },
+              {
+                "name": "maxWhaleBuyAmount",
+                "type": "uint112",
+                "internalType": "uint112"
+              },
+              {
+                "name": "pauseOnWhaleBuy",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "maxMonitoredEvents",
+                "type": "uint32",
+                "internalType": "uint32"
+              }
+            ]
+          },
+          {
+            "name": "tokenIn",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "tokenOut",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "rollingWindowBlocks",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "maxPoolImpactBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "effectiveFeeBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "limitsVersion",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "pair",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "adapter",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "yieldAdapter",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "hotBufferSlices",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "yieldPerformanceFeeBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "maxNetSellRaw",
+            "type": "uint112",
+            "internalType": "uint112"
+          },
+          {
+            "name": "maxGasPriceWei",
+            "type": "uint96",
+            "internalType": "uint96"
+          },
+          {
+            "name": "maxCronTriggers",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "partnerId",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "partnerShareBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          }
+        ]
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "minOrder",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "maxAge",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "maxTriggers",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "pure"
+  }
+]

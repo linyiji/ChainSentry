@@ -1,0 +1,13 @@
+{
+  "title": "24 小时合成压力场景（24h Synthetic Stress Scenario）",
+  "source_type": "synthetic",
+  "hours": 24, "initial_usdc": 100000, "initial_weth": 50,
+  "budget_usdc": 2400, "order_usdc": 100,
+  "protocol_bps": 10, "dex_bps": 30, "pause_drop": 0.20, "whale_sell_weth": 3,
+  "review_quiet_hours": 3,
+  "events": [
+    {"hour": 7, "remove_fraction": 0.28},
+    {"hour": 8, "sell_weth": 3}, {"hour": 9, "sell_weth": 4},
+    {"hour": 10, "sell_weth": 5}, {"hour": 11, "sell_weth": 5}
+  ]
+}

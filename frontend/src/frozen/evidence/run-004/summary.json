@@ -1,0 +1,351 @@
+{
+  "dataSource": "ONCHAIN_LIVE",
+  "replay": {
+    "dataSource": "SIMULATED",
+    "txHash": "0xd6cf6722cb0bf277267881240b8182410111c56b6da76c6ed9821e6e0132c876",
+    "rows": [
+      {
+        "gasLimit": 500000,
+        "gasUsed": 385999,
+        "callbackFailure": true,
+        "dcaExecuted": false
+      },
+      {
+        "gasLimit": 600000,
+        "gasUsed": 405761,
+        "callbackFailure": false,
+        "dcaExecuted": true
+      },
+      {
+        "gasLimit": 750000,
+        "gasUsed": 405761,
+        "callbackFailure": false,
+        "dcaExecuted": true
+      },
+      {
+        "gasLimit": 900000,
+        "gasUsed": 405761,
+        "callbackFailure": false,
+        "dcaExecuted": true
+      }
+    ]
+  },
+  "settlement": {
+    "transactionCount": 155,
+    "walletCount": 4,
+    "reconciledWallets": 4,
+    "residualsWei": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "claimedMUSDC": "360",
+    "claimsSource": "docs/run-004/BENCHMARK.md",
+    "heads": {
+      "1301": {
+        "number": "69031107",
+        "hash": "0xdc0ffdfcbe1ab4b6b6a515fcc30dada88dce7a5c44239706a86488fcbaaebc8f",
+        "timestamp": "1795883535"
+      },
+      "84532": {
+        "number": "64809840",
+        "hash": "0x71c387cc95feec5a22fce545e33bd4fa5d300ef8d1f2317be5943c335eb497af",
+        "timestamp": "1795883836"
+      },
+      "5318007": {
+        "number": "9470946",
+        "hash": "0x3b4c536fb2aae3ae60d5f207e7d30c7cd0255bf9a23c6f18838ce68a254d91bf",
+        "timestamp": "1795885132"
+      }
+    },
+    "chains": [
+      {
+        "chainId": 1301,
+        "currency": "ETH",
+        "deployFeeWei": "697853530212",
+        "closingBlock": 69031107,
+        "netServiceWei": "0"
+      },
+      {
+        "chainId": 84532,
+        "currency": "ETH",
+        "deployFeeWei": "102853354216355",
+        "closingBlock": 64809840,
+        "netServiceWei": "23209263000000"
+      },
+      {
+        "chainId": 5318007,
+        "currency": "lREACT",
+        "deployFeeWei": "739447500000000000",
+        "closingBlock": 9470961,
+        "netServiceWei": "1670308400000000000"
+      }
+    ]
+  },
+  "terminal": {
+    "payers": [
+      {
+        "payer": "0x71F83556b969cac3fD7092cA847dc389E2391B72",
+        "chainId": 84532,
+        "debt": "0",
+        "blockNumber": "64809840"
+      },
+      {
+        "payer": "0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5",
+        "chainId": 5318007,
+        "debt": "0",
+        "blockNumber": "9470946"
+      },
+      {
+        "payer": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+        "chainId": 5318007,
+        "debt": "0",
+        "blockNumber": "9470946"
+      }
+    ],
+    "dynamicFilters": 8,
+    "clearedFilters": 8,
+    "controlActive": true,
+    "filterBlock": "9470946"
+  },
+  "accounting": [
+    "链 84532 · 0x476F44b11F5C942c58f4c8E3d0300E5710743585 / 0x71F83556b969cac3fD7092cA847dc389E2391B72 · debt == 0 @ 64809840",
+    "链 5318007 · 0x8888888888888888888888888888888888888888 / 0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5 · debt == 0 @ 9470946",
+    "链 5318007 · 0x8888888888888888888888888888888888888888 / 0xAe1E00AC039a96727682f7829B1f4087017469E7 · debt == 0 @ 9470946",
+    "动态过滤器已清零 8/8 @ 9470946",
+    "永久 Control 监听保留",
+    "Branch C Owner 收盘 nonce 5",
+    "链 1301 · 0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330 · 期初 22000000000000000 → 期末 21999257032849973 · 手续费 742967150027 wei",
+    "链 84532 · 0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330 · 期初 56949333900925531 → 期末 41629616062556126 · 手续费 119717838369405 wei",
+    "链 84532 · 0x24D71F623f70ab27a064BdefC578FbA2B2d08106 · 期初 0 → 期末 2993341724854449 · 手续费 6658275145551 wei",
+    "链 5318007 · 0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330 · 期初 1997391919994973919 → 期末 221014719992008188 · 手续费 1046377200002965731 wei",
+    "0x71F83556b969cac3fD7092cA847dc389E2391B72 · 押金本金 200000000000000 · 留存净额度 176790737000000 wei",
+    "0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5 · 押金本金 1600000000000000000 · 留存净额度 167696900000000000 wei",
+    "0xAe1E00AC039a96727682f7829B1f4087017469E7 · 押金本金 330000000000000000 · 留存净额度 91994700000000000 wei",
+    "drain-01 · 三跳边际成本 · 链 1301 · 45113619815 wei",
+    "drain-01 · 三跳边际成本 · 链 84532 · 1970410200000 wei",
+    "drain-01 · 三跳边际成本 · 链 5318007 · 21317700000000000 wei",
+    "recall-01 · 尝试成本 · 链 1301 · 0 wei",
+    "recall-01 · 尝试成本 · 链 84532 · 7457401706934 wei",
+    "recall-01 · 尝试成本 · 链 5318007 · 96641900000000000 wei",
+    "recover-01 · 尝试成本 · 链 1301 · 0 wei",
+    "recover-01 · 尝试成本 · 链 84532 · 11862304942935 wei",
+    "recover-01 · 尝试成本 · 链 5318007 · 131635000000061774 wei"
+  ],
+  "sentinel": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+  "status": "PARTIAL_LIVE",
+  "vault": "0xcc3A84D51125617aDA7e9683a22e29aA9c69513B",
+  "router": "0x71F83556b969cac3fD7092cA847dc389E2391B72",
+  "primaryGuardian": "0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5",
+  "rounds": [
+    {
+      "strategyId": "1",
+      "beforeState": "ACTIVE",
+      "hotBeforeRaw": "120000000",
+      "hotAfterRaw": "120000000",
+      "reserveDropBps": "2200",
+      "label": "drain-01",
+      "branch": "A",
+      "complete": true,
+      "hops": [
+        {
+          "chainId": 1301,
+          "txHash": "0x49dc9cc3db46db5980826dca957a492390da3eefff8bbe481f835cad5a708049",
+          "block": "69024036",
+          "logIndex": 0,
+          "url": "https://unichain-sepolia.blockscout.com/tx/0x49dc9cc3db46db5980826dca957a492390da3eefff8bbe481f835cad5a708049"
+        },
+        {
+          "chainId": 5318007,
+          "txHash": "0xa4e6ca563fbb95a3db6f4da4872ca34c7356166cd11d7edac6f3306573d423ce",
+          "block": "9462970",
+          "logIndex": 3,
+          "url": "https://lasna.reactscan.net/tx/0xa4e6ca563fbb95a3db6f4da4872ca34c7356166cd11d7edac6f3306573d423ce"
+        },
+        {
+          "chainId": 84532,
+          "txHash": "0x952a1fdc81e942de63cf20cd6cd2746c711a82a3aac484a18eaa472798f8b37a",
+          "block": "64772984",
+          "logIndex": 2,
+          "url": "https://sepolia.basescan.org/tx/0x952a1fdc81e942de63cf20cd6cd2746c711a82a3aac484a18eaa472798f8b37a"
+        }
+      ],
+      "state": "PAUSED_RISK",
+      "spentDeltaRaw": "0",
+      "failedTickets": [],
+      "blockSeconds": 1,
+      "observerMs": -640
+    },
+    {
+      "strategyId": "2",
+      "beforeState": "ACTIVE",
+      "hotBeforeRaw": "20000000",
+      "hotAfterRaw": "120000000",
+      "label": "recall-01",
+      "branch": "B",
+      "complete": false,
+      "hops": [
+        {
+          "chainId": 84532,
+          "txHash": "0x83c0f75f321d4e654a9ba4a9ccf163e21ee69c2d6212886ffaba123f7435fe14",
+          "block": "64774249",
+          "logIndex": 4,
+          "timestamp": 1795876718,
+          "url": "https://sepolia.basescan.org/tx/0x83c0f75f321d4e654a9ba4a9ccf163e21ee69c2d6212886ffaba123f7435fe14"
+        },
+        {
+          "chainId": 5318007,
+          "txHash": "0x54678f407cd23a67fde1ee460d5378826af4dfed0c16224f65092342045e9ef6",
+          "block": "9463207",
+          "logIndex": 8,
+          "timestamp": 1795876718,
+          "url": "https://lasna.reactscan.net/tx/0x54678f407cd23a67fde1ee460d5378826af4dfed0c16224f65092342045e9ef6"
+        },
+        {
+          "chainId": 84532,
+          "txHash": "0x1673fb63afb7b3b21d8b1242f48955bf464c76f2b994850c636514762774c195",
+          "block": "64774256",
+          "logIndex": 11,
+          "timestamp": 1795876720,
+          "url": "https://sepolia.basescan.org/tx/0x1673fb63afb7b3b21d8b1242f48955bf464c76f2b994850c636514762774c195"
+        }
+      ],
+      "state": "ACTIVE",
+      "netRedeemedRaw": "100000000",
+      "sameVersionFillObserved": false,
+      "failedTickets": [
+        {
+          "cycle": 34,
+          "txHash": "0xd6cf6722cb0bf277267881240b8182410111c56b6da76c6ed9821e6e0132c876",
+          "block": 64790570,
+          "gasUsed": 385999,
+          "url": "https://sepolia.basescan.org/tx/0xd6cf6722cb0bf277267881240b8182410111c56b6da76c6ed9821e6e0132c876"
+        },
+        {
+          "cycle": 66,
+          "txHash": "0xc38a5842998be22497c7b53d4e7bc9c42c2159ea1b8e60f8f7243fc314058051",
+          "block": 64807919,
+          "gasUsed": 385999,
+          "url": "https://sepolia.basescan.org/tx/0xc38a5842998be22497c7b53d4e7bc9c42c2159ea1b8e60f8f7243fc314058051"
+        }
+      ],
+      "blockSeconds": 2,
+      "observerMs": 0
+    },
+    {
+      "strategyId": "3",
+      "beforeState": "ACTIVE",
+      "hotBeforeRaw": "120000000",
+      "hotAfterRaw": "120000000",
+      "label": "recover-01",
+      "branch": "C",
+      "complete": false,
+      "hops": [
+        {
+          "chainId": 84532,
+          "txHash": "0x278c745d1fa5332c33990e91b961d40b842b877ae399fe37a40ef6c6513a1612",
+          "block": "64792304",
+          "logIndex": 5,
+          "timestamp": 1795880329,
+          "url": "https://sepolia.basescan.org/tx/0x278c745d1fa5332c33990e91b961d40b842b877ae399fe37a40ef6c6513a1612"
+        },
+        {
+          "chainId": 5318007,
+          "txHash": "0xefe0b647ee2978a6236e7e6316a51f277b5a5e31df0a54b2e2e4b509a2bc107f",
+          "block": "9466525",
+          "logIndex": 2,
+          "timestamp": 1795880329,
+          "url": "https://lasna.reactscan.net/tx/0xefe0b647ee2978a6236e7e6316a51f277b5a5e31df0a54b2e2e4b509a2bc107f"
+        },
+        {
+          "chainId": 84532,
+          "txHash": "0xa2d3ebd9e9496803dbeaf115d90425ec5e9da6f3b7900c9c8e0bdd880f61a662",
+          "block": "64792310",
+          "logIndex": 0,
+          "timestamp": 1795880330,
+          "url": "https://sepolia.basescan.org/tx/0xa2d3ebd9e9496803dbeaf115d90425ec5e9da6f3b7900c9c8e0bdd880f61a662"
+        }
+      ],
+      "state": "ACTIVE",
+      "softSkipBudgetReached": false,
+      "failedTickets": [
+        {
+          "cycle": 67,
+          "txHash": "0x1a660f50a034fe0929df3091269f27389d037a84c21f94f4fd96909b537a8e12",
+          "block": 64808469,
+          "gasUsed": 385999,
+          "url": "https://sepolia.basescan.org/tx/0x1a660f50a034fe0929df3091269f27389d037a84c21f94f4fd96909b537a8e12"
+        }
+      ],
+      "events": [
+        {
+          "name": "LocalRiskCleared",
+          "url": "https://sepolia.basescan.org/tx/0xa2d3ebd9e9496803dbeaf115d90425ec5e9da6f3b7900c9c8e0bdd880f61a662"
+        },
+        {
+          "name": "ExternalTickSkipped",
+          "cycle": "35",
+          "url": "https://sepolia.basescan.org/tx/0x7883ad5b642a55cb76b38bd164e135c6d62f3a87bd3971cf955864e82ba44b41"
+        }
+      ],
+      "nonce": [
+        3,
+        3
+      ],
+      "refs": [
+        "1",
+        "1"
+      ],
+      "blockSeconds": 1,
+      "observerMs": 0
+    }
+  ],
+  "branches": [
+    {
+      "branch": "A",
+      "attempted": 1,
+      "completed": 1,
+      "blockSeconds": [
+        1,
+        1,
+        1
+      ],
+      "observerMs": [
+        -640,
+        -640,
+        -640
+      ]
+    },
+    {
+      "branch": "B",
+      "attempted": 1,
+      "completed": 0,
+      "blockSeconds": [
+        null,
+        null,
+        null
+      ],
+      "observerMs": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "branch": "C",
+      "attempted": 1,
+      "completed": 0,
+      "blockSeconds": [
+        null,
+        null,
+        null
+      ],
+      "observerMs": [
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

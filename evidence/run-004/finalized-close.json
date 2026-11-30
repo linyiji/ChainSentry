@@ -1,0 +1,230 @@
+{
+  "dataSource": "ONCHAIN_LIVE",
+  "blockTag": "finalized",
+  "checkedVia": "canonical network endpoints",
+  "heads": {
+    "1301": {
+      "number": "69031107",
+      "hash": "0xdc0ffdfcbe1ab4b6b6a515fcc30dada88dce7a5c44239706a86488fcbaaebc8f",
+      "timestamp": "1795883535"
+    },
+    "84532": {
+      "number": "64809840",
+      "hash": "0x71c387cc95feec5a22fce545e33bd4fa5d300ef8d1f2317be5943c335eb497af",
+      "timestamp": "1795883836"
+    },
+    "5318007": {
+      "number": "9470946",
+      "hash": "0x3b4c536fb2aae3ae60d5f207e7d30c7cd0255bf9a23c6f18838ce68a254d91bf",
+      "timestamp": "1795885132"
+    }
+  },
+  "strategies": [
+    {
+      "strategyId": "1",
+      "version": 1,
+      "owner": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+      "status": 6,
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0",
+      "idleShares": "0",
+      "spent": "0",
+      "block": "64809840"
+    },
+    {
+      "strategyId": "2",
+      "version": 1,
+      "owner": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+      "status": 6,
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0",
+      "idleShares": "0",
+      "spent": "0",
+      "block": "64809840"
+    },
+    {
+      "strategyId": "3",
+      "version": 1,
+      "owner": "0x24D71F623f70ab27a064BdefC578FbA2B2d08106",
+      "status": 6,
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0",
+      "idleShares": "0",
+      "spent": "0",
+      "block": "64809840"
+    }
+  ],
+  "branchCOwnerClosingNonce": 5,
+  "filterBlock": "9470946",
+  "filters": [
+    {
+      "kind": 0,
+      "target": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "active": false,
+      "hash": "0x1eae552be983fe6bbcb09b4bfe11fc6202f1e5a1d277c2c0ef7582ac7a9f9937",
+      "spec": {
+        "chainId": "5318007",
+        "target": "0x0000000000000000000000000000000000fffFfF",
+        "topic0": "81687026723368950295968645572109777186011412223297325237245675239524690574448",
+        "topic1": "75252825407537882320072764775003078858136410358653934749800413598252374627245",
+        "topic2": "75252825407537882320072764775003078858136410358653934749800413598252374627245",
+        "topic3": "75252825407537882320072764775003078858136410358653934749800413598252374627245"
+      }
+    },
+    {
+      "kind": 1,
+      "target": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "active": false,
+      "hash": "0x6f9632d5277ca20ab932f4d9c8b6439506ebd25b23564d7501744a5b0499d620",
+      "spec": {
+        "chainId": "84532",
+        "target": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+        "topic0": "12779816039653418130147443943508909043197515211396019578577781669352630368977",
+        "topic1": "75252825407537882320072764775003078858136410358653934749800413598252374627245",
+        "topic2": "75252825407537882320072764775003078858136410358653934749800413598252374627245",
+        "topic3": "75252825407537882320072764775003078858136410358653934749800413598252374627245"
+      }
+    },
+    {
+      "kind": 2,
+      "target": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "active": false,
+      "hash": "0x66c6e004a2dbd1de2acf422c1d4927390c57d8959012b107efbd61438ea7cbff",
+      "spec": {
+        "chainId": "84532",
+        "target": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+        "topic0": "97492587597809768260878645486617631645481691101407825574583615073533464008738",
+        "topic1": "75252825407537882320072764775003078858136410358653934749800413598252374627245",
+        "topic2": "75252825407537882320072764775003078858136410358653934749800413598252374627245",
+        "topic3": "75252825407537882320072764775003078858136410358653934749800413598252374627245"
+      }
+    },
+    {
+      "kind": 4,
+      "target": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "active": true,
+      "hash": "0x913aedbb12e35b7ba6754193762a56ff31400371257f1fdb58a6766c622e5ba3",
+      "spec": {
+        "chainId": "84532",
+        "target": "0xcc3A84D51125617aDA7e9683a22e29aA9c69513B",
+        "topic0": "45579044855289658367165675516819050339993187173259280974921715093135079924569",
+        "topic1": "75252825407537882320072764775003078858136410358653934749800413598252374627245",
+        "topic2": "75252825407537882320072764775003078858136410358653934749800413598252374627245",
+        "topic3": "75252825407537882320072764775003078858136410358653934749800413598252374627245"
+      }
+    },
+    {
+      "shard": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+      "topic": "12779816039653418130147443943508909043197515211396019578577781669352630368977",
+      "chain": 1301,
+      "target": "0x68ccf9636d3e88fe25084a62bad47c3f6fc1b918",
+      "count": "0"
+    },
+    {
+      "kind": 3,
+      "target": "0x2344DD4A55d8Feb5e50D57E719a87bb7B81C1B1A",
+      "active": false,
+      "hash": "0x065fc6cdea24416c1e506cece03656a98ad256cbc1f9f18878776e928435c532",
+      "spec": {
+        "chainId": "84532",
+        "target": "0x2344DD4A55d8Feb5e50D57E719a87bb7B81C1B1A",
+        "topic0": "51206324771424355583515410327260531549166003787500767541859106906481956992358",
+        "topic1": "75252825407537882320072764775003078858136410358653934749800413598252374627245",
+        "topic2": "75252825407537882320072764775003078858136410358653934749800413598252374627245",
+        "topic3": "75252825407537882320072764775003078858136410358653934749800413598252374627245"
+      }
+    },
+    {
+      "shard": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+      "topic": "51206324771424355583515410327260531549166003787500767541859106906481956992358",
+      "chain": 84532,
+      "target": "0x2344DD4A55d8Feb5e50D57E719a87bb7B81C1B1A",
+      "count": "0"
+    },
+    {
+      "shard": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+      "topic": "33851862328158374749942246081062571496148345427151087970514972892715329330717",
+      "chain": 84532,
+      "target": "0x575746A3cE36a90eD6bB7f4BFB82458cacB022B3",
+      "count": "0"
+    },
+    {
+      "shard": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+      "topic": "12779816039653418130147443943508909043197515211396019578577781669352630368977",
+      "chain": 84532,
+      "target": "0xa1a627ef306F96cf812dE5B00e1bb2Bfd6D1AeD2",
+      "count": "0"
+    }
+  ],
+  "payers": [
+    {
+      "chainId": 84532,
+      "blockNumber": "64809840",
+      "payer": "0x71F83556b969cac3fD7092cA847dc389E2391B72",
+      "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "nativeBalance": "0",
+      "reserves": "176790737000000",
+      "debt": "0",
+      "target": "0",
+      "value": "0",
+      "command": null,
+      "terminalObservationBlock": "64808658",
+      "netCreditChangeSinceTerminalWei": "0"
+    },
+    {
+      "chainId": 5318007,
+      "blockNumber": "9470946",
+      "payer": "0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "nativeBalance": "0",
+      "reserves": "167696900000000000",
+      "debt": "0",
+      "target": "0",
+      "value": "0",
+      "command": null,
+      "terminalObservationBlock": "9469675",
+      "netCreditChangeSinceTerminalWei": "0"
+    },
+    {
+      "chainId": 5318007,
+      "blockNumber": "9470946",
+      "payer": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "nativeBalance": "0",
+      "reserves": "91994700000000000",
+      "debt": "0",
+      "target": "0",
+      "value": "0",
+      "command": null,
+      "terminalObservationBlock": "9469675",
+      "netCreditChangeSinceTerminalWei": "0"
+    }
+  ],
+  "originPayers": [
+    {
+      "chainId": 1301,
+      "blockNumber": "69031107",
+      "payer": "0x68ccf9636d3e88fe25084a62bad47c3f6fc1b918",
+      "provider": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+      "nativeBalance": "0",
+      "reserves": "0",
+      "debt": "0",
+      "target": "0",
+      "value": "0",
+      "command": null
+    },
+    {
+      "chainId": 1301,
+      "blockNumber": "69031107",
+      "payer": "0x3c120b65e5cd6cdbeb9ddcb0741665f0b6a1fea6",
+      "provider": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+      "nativeBalance": "0",
+      "reserves": "0",
+      "debt": "0",
+      "target": "0",
+      "value": "0",
+      "command": null
+    }
+  ],
+  "originRole": "Controlled event sources. The three operating payers are on Base and Lasna."
+}

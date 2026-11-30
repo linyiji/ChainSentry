@@ -1,11 +1,20 @@
 {
+  "ethereumSepolia": {
+    "chainId": 11155111,
+    "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+    "rpcEnv": "ETHEREUM_SEPOLIA_RPC_URL",
+    "liveOrigin": true
+  },
   "baseSepolia": {
     "chainId": 84532,
     "rpcEnv": "BASE_SEPOLIA_RPC_URL",
     "explorerTxUrl": "https://sepolia.basescan.org/tx/",
     "explorerAddressUrl": "https://sepolia.basescan.org/address/",
     "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
-    "defaultCallbackGasLimit": 500000
+    "defaultCallbackGasLimit": 500000,
+    "primaryGuardianCallbackGasLimit": 750000,
+    "permit2": {"address": "0x000000000022D473030F116dDEE9F6B43aC78BA3", "codeHash": "0xdcde65555316946c298e4c60c6213eb5c3aeab4354d1f3fac5427236bcbb9ebe", "block": 65213392, "blockHash": "0x11efba9edc6908255598dcd3bb7b0812f056d5f6b14956d2a4fd736d14438bb1"},
+    "liveOrigin": true
   },
   "reactiveLasna": {
     "chainId": 5318007,
@@ -15,5 +24,11 @@
     "systemContract": "0x8888888888888888888888888888888888888888",
     "cronEmitter": "0x0000000000000000000000000000000000fffFfF",
     "cron100Topic0": "0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70"
+  },
+  "unichainSepolia": {
+    "chainId": 1301,
+    "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+    "rpcEnv": "UNICHAIN_SEPOLIA_RPC_URL",
+    "liveOrigin": true
   }
 }

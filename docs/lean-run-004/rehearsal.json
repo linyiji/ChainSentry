@@ -1,0 +1,337 @@
+{
+  "dataSource": "SIMULATED",
+  "freeService": false,
+  "firstStartCap": "OUT_OF_GAS",
+  "transport": "two local Anvil nodes; injected Cron and mock Omni dispatch; excludes provider billing",
+  "transactions": [
+    {
+      "chain": "lasna",
+      "group": "deploy",
+      "step": "PoolGuardianReactiveV2",
+      "gas": "4007721",
+      "bytes": 18546
+    },
+    {
+      "chain": "base",
+      "group": "deploy",
+      "step": "ExecutionControlLib",
+      "gas": "845115",
+      "bytes": 3714
+    },
+    {
+      "chain": "base",
+      "group": "deploy",
+      "step": "PolicyStore",
+      "gas": "425534",
+      "bytes": 1775
+    },
+    {
+      "chain": "base",
+      "group": "deploy",
+      "step": "BucketAccounting",
+      "gas": "652016",
+      "bytes": 2820
+    },
+    {
+      "chain": "base",
+      "group": "deploy",
+      "step": "PoolRiskRegistry",
+      "gas": "2428897",
+      "bytes": 11207
+    },
+    {
+      "chain": "base",
+      "group": "deploy",
+      "step": "StrategyVaultV2",
+      "gas": "6250391",
+      "bytes": 28740
+    },
+    {
+      "chain": "base",
+      "group": "deploy",
+      "step": "MockERC20",
+      "gas": "520814",
+      "bytes": 2834
+    },
+    {
+      "chain": "base",
+      "group": "deploy",
+      "step": "MockERC20",
+      "gas": "520814",
+      "bytes": 2834
+    },
+    {
+      "chain": "base",
+      "group": "deploy",
+      "step": "TestAMMPair",
+      "gas": "1280298",
+      "bytes": 6193
+    },
+    {
+      "chain": "base",
+      "group": "deploy",
+      "step": "UniswapV2Adapter",
+      "gas": "497257",
+      "bytes": 2141
+    },
+    {
+      "chain": "base",
+      "group": "deploy",
+      "step": "MockERC4626YieldVault",
+      "gas": "1291013",
+      "bytes": 6288
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "bindVault",
+      "gas": "48965",
+      "bytes": 36
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "configureDex",
+      "gas": "49601",
+      "bytes": 36
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "configureYield",
+      "gas": "46439",
+      "bytes": 68
+    },
+    {
+      "chain": "lasna",
+      "group": "owner",
+      "step": "bind",
+      "gas": "276593",
+      "bytes": 68
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "mint",
+      "gas": "68403",
+      "bytes": 68
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "mint",
+      "gas": "68427",
+      "bytes": 68
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "approve",
+      "gas": "46342",
+      "bytes": 68
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "approve",
+      "gas": "46378",
+      "bytes": 68
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "addLiquidity",
+      "gas": "160612",
+      "bytes": 68
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "approve",
+      "gas": "46330",
+      "bytes": 68
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "createStrategy",
+      "gas": "957356",
+      "bytes": 996
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "StrategyControl",
+      "gas": "1289071",
+      "bytes": 1028
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "createStrategy",
+      "gas": "590254",
+      "bytes": 996
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "StrategyControl",
+      "gas": "253396",
+      "bytes": 1028
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "configureLiquidity",
+      "gas": "29960",
+      "bytes": 100
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "UtilizationUpdated",
+      "gas": "631692",
+      "bytes": 484
+    },
+    {
+      "chain": "base",
+      "group": "callback",
+      "step": "UtilizationUpdated",
+      "gas": "184424",
+      "bytes": 100
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "YieldRecallPage",
+      "gas": "106412",
+      "bytes": 516
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "removeLiquidity",
+      "gas": "111885",
+      "bytes": 36
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "Sync",
+      "gas": "452425",
+      "bytes": 516
+    },
+    {
+      "chain": "base",
+      "group": "callback",
+      "step": "Sync",
+      "gas": "249899",
+      "bytes": 548
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "Cron1",
+      "gas": "277987",
+      "bytes": 452
+    },
+    {
+      "chain": "base",
+      "group": "callback",
+      "step": "Cron1",
+      "gas": "155180",
+      "bytes": 388
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "StrategyControl",
+      "gas": "88745",
+      "bytes": 1028
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "Cron2",
+      "gas": "207471",
+      "bytes": 452
+    },
+    {
+      "chain": "base",
+      "group": "callback",
+      "step": "Cron2",
+      "gas": "394622",
+      "bytes": 388
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "Sync",
+      "gas": "310813",
+      "bytes": 516
+    },
+    {
+      "chain": "base",
+      "group": "callback",
+      "step": "Sync",
+      "gas": "215687",
+      "bytes": 548
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "Swap",
+      "gas": "491801",
+      "bytes": 580
+    },
+    {
+      "chain": "base",
+      "group": "callback",
+      "step": "Swap",
+      "gas": "255427",
+      "bytes": 548
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "cancelStrategy",
+      "gas": "59600",
+      "bytes": 36
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "StrategyControl",
+      "gas": "40328",
+      "bytes": 1028
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "withdrawFunds",
+      "gas": "67400",
+      "bytes": 36
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "cancelStrategy",
+      "gas": "60123",
+      "bytes": 36
+    },
+    {
+      "chain": "lasna",
+      "group": "react",
+      "step": "StrategyControl",
+      "gas": "154232",
+      "bytes": 1028
+    },
+    {
+      "chain": "base",
+      "group": "owner",
+      "step": "withdrawFunds",
+      "gas": "77287",
+      "bytes": 36
+    }
+  ]
+}

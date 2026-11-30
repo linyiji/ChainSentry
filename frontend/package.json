@@ -1,0 +1,27 @@
+{
+  "name": "guardian-workbench",
+  "private": true,
+  "scripts": {
+    "sync-abis": "node scripts/sync.mjs && node scripts/frozen-inputs.mjs",
+    "dev": "next dev",
+    "lint": "eslint src scripts",
+    "build": "next build --webpack",
+    "start": "next start",
+    "test": "tsc -p tests/tsconfig.json && node --test tests/*.test.cjs"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "viem": "^2.38.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.0.0"
+  }
+}

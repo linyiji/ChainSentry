@@ -1,157 +1,22 @@
-# Run 001 · Base Sepolia → Lasna → Base Sepolia
+# Run 001 · Spike 测试网验证通过
 
-**本地测试通过。测试网验证待完成。** 以下区块只用于基础设施预检。Base 区块 62575587 和 Lasna 区块 9055618 上分别核对了配置中 Callback Proxy 和 System Contract 的字节码。项目合约地址、交易、延迟、费用和项目账户债务均待实测。
+部署提交 `43a7c183b60bcb7d21bbb7adb45ee750c9e19891`，Omni SDK `3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8`。Lasna 接线交易见 wiring-lasna.json。Foundry 本地 Cancun 分叉通过 04 验证。
 
-| 项目 | 实盘记录 |
-|---|---|
-| 项目部署 commit / 部署清单 | 待填 / deployments.json |
-| reactive-lib-omni | 3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8 |
-| Base endpoint / Lasna reactive | 待填 |
-| runId / nonce / origin logIndex | 待填 |
-| Base PingTriggered · tx / block | 待填 |
-| Lasna PingForwarded · tx / block | 待填 |
-| Base PongRecorded · tx / block | 待填 |
-| Base pongCount · 前后区块 / 前值 / 后值 / 增量（应为 1） | 待填 |
-| 回调区块时间减发起区块时间（秒） | 待填 |
-| 各段 receipt 费用及单位，Base L1 data fee 单列 | 待填 |
-| 双链执行前后部署者、合约原生余额与服务储备 | 待填 |
-| ERC-20 余额变化 | 本 Spike 不涉及 ERC-20 |
-| Base proxy.debt(endpoint) · proxy / endpoint / block / wei | 待填 |
-| Lasna system.debt(reactive) · system / reactive / block / wei | 待填 |
+runId `0x21ac0ec1785c94e94144413d2354bb2767cde3c7a52c5a33dcb6c37557c69afd`，nonce 1，Base 源日志索引 9。已核对两个后续事件、源交易坐标及 callbackId。Base 区块 62616750 至 62616758 的 pongCount 从 0 到 1，增量 1。端到端区块时间差 1 秒。
 
-只有三段成功回执通过下方关联校验、计数增量为 1、两链归档的债务均为零，才将测试网标记为通过并进入 Task #02。
+| 阶段 | 交易 | 区块 | 执行费用（原生币最小单位） | L1 数据费（如有） |
+|---|---|---:|---:|---:|
+| Origin | [0xe052c3da8ec18ed8f9258ea732bf743522c50b592b4e5369d6031205b320ccc8](https://sepolia.basescan.org/tx/0xe052c3da8ec18ed8f9258ea732bf743522c50b592b4e5369d6031205b320ccc8) | 62616751 | 145518000000 | 94 |
+| Lasna | [0x9827b33cc2c23d8341c410b1301d6475b77a0151fb6461013511f3cc3360aacf](https://lasna.reactscan.net/tx/0x9827b33cc2c23d8341c410b1301d6475b77a0151fb6461013511f3cc3360aacf) | 9063329 | RPC 未返回有效 gas 价格 | 0 |
+| Callback | [0x2d97bfebaf318a2b5b72f0bab2611c319744a03f656cbf8d572fee899299cecc](https://sepolia.basescan.org/tx/0x2d97bfebaf318a2b5b72f0bab2611c319744a03f656cbf8d572fee899299cecc) | 62616758 | 809688000000 | 211 |
 
-## 部署与触发
+| 链及观察点 | 区块 | 查询合约 | 计费对象 | debt | reserves | 合约原生余额 | 部署者原生余额 |
+|---|---:|---|---|---:|---:|---:|---:|
+| Base Sepolia · 前 | 62616261 | 0x476F44b11F5C942c58f4c8E3d0300E5710743585 | 0x3c120b65e5cd6cdbeb9ddcb0741665f0b6a1fea6 | 0 | 5000000000000000 | 0 | 20090659341236328 |
+| Base Sepolia · 后 | 62617296 | 0x476F44b11F5C942c58f4c8E3d0300E5710743585 | 0x3c120b65e5cd6cdbeb9ddcb0741665f0b6a1fea6 | 0 | 4998952679000000 | 0 | 20090513823236234 |
+| Lasna · 前 | 9063239 | 0x8888888888888888888888888888888888888888 | 0xdae6d3b4cff63d448f6f0eef34b2741ef351e3e0 | 0 | 0 | 100000000000000000 | 596576519997465765 |
+| Lasna · 后 | 9063438 | 0x8888888888888888888888888888888888888888 | 0xdae6d3b4cff63d448f6f0eef34b2741ef351e3e0 | 0 | 0 | 85885900000000000 | 596576519997465765 |
 
-从仓库根目录在 Bash 或 Zsh 运行。准备一个两条测试链上都有原生测试币的 Foundry keystore。下面以交互方式读取账户名。先部署 Lasna Guardian，再部署 Base Endpoint。Base 充值通过 Proxy 的 depositTo(endpoint) 记入本次 Endpoint 的储备。最后由 Guardian owner 绑定 Endpoint 并启用订阅。新的运行使用新的证据目录。充值脚本每次成功执行都充值一次，中断后先检查广播回执。
+余额单位均为各链原生币的最小单位。本次未转移 ERC-20。
 
-```bash
-set -eu
-set -a
-source .env.example
-[ ! -f .env ] || source .env
-set +a
-printf 'Foundry keystore account: '
-read -r ACCOUNT
-export DEPLOYER=$(cast wallet address --account "$ACCOUNT")
-cd contracts
-NET=../config/networks.json
-ADDRESSES=../evidence/deployments.json
-RUN=../evidence/runs/run-001-spike
-B=$(jq -r .baseSepolia.chainId "$NET")
-L=$(jq -r .reactiveLasna.chainId "$NET")
-send_script() {
-  forge script "script/spike/$1.s.sol" --rpc-url "$2" --sender "$DEPLOYER" --account "$ACCOUNT" --broadcast
-}
-record_address() {
-  jq --arg a "$2" "$1 = \$a" "$ADDRESSES" > "$ADDRESSES.tmp"
-  mv "$ADDRESSES.tmp" "$ADDRESSES"
-}
-deployed() {
-  jq -er '[.transactions[] | select(.transactionType=="CREATE" and .contractName==$name)] | if length==1 then .[0].contractAddress else error("unexpected CREATE count") end' --arg name "$2" "$1"
-}
-send_script 01_DeploySpikeLasna lasna
-RC=$(deployed "broadcast/01_DeploySpikeLasna.s.sol/$L/run-latest.json" SpikeReactiveLasna)
-record_address .reactiveLasna.reactive "$RC"
-send_script 02_DeploySpikeBase base_sepolia
-BASE=$(deployed "broadcast/02_DeploySpikeBase.s.sol/$B/run-latest.json" SpikeEndpointBase)
-record_address .baseSepolia.endpoint "$BASE"
-cp "$ADDRESSES" "$RUN/deployments.json"
-git rev-parse HEAD > "$RUN/deploy-commit.txt"
-git diff HEAD -- ../config ../contracts > "$RUN/deploy-working-tree.patch"
-send_script 03_WireAndFundSpike base_sepolia
-send_script 03_WireAndFundSpike lasna
-snapshot() {
-  forge script script/spike/04_VerifySpikeDeployment.s.sol
-  for rpc in "$BASE_SEPOLIA_RPC_URL" "$LASNA_RPC_URL"; do
-    block=$(cast block-number --rpc-url "$rpc")
-    echo "deployer $DEPLOYER chain $(cast chain-id --rpc-url "$rpc") block $block"
-    cast balance "$DEPLOYER" --block "$block" --rpc-url "$rpc"
-  done
-}
-snapshot > "$RUN/before.txt"
-export RUN_ID=$(cast keccak "run-001-spike-$(date +%s)")
-export PING_NONCE=1
-LFROM=$(cast block-number --rpc-url "$LASNA_RPC_URL")
-send_script 05_TriggerSpikePing base_sepolia
-ORIGIN=$(jq -er '.receipts[0].transactionHash' "broadcast/05_TriggerSpikePing.s.sol/$B/run-latest.json")
-cast receipt "$ORIGIN" --rpc-url "$BASE_SEPOLIA_RPC_URL" --json > "$RUN/origin.json"
-BFROM=$(cast to-dec "$(jq -r .blockNumber "$RUN/origin.json")")
-```
-
-## 提取三段证据
-
-在同一 shell 中执行。投递是异步的，空结果可稍后重跑。公共 RPC 限制区块跨度时，将查询分成较小区间。两个事件均按 runId 和 nonce 匹配，Lasna 事件还按 origin tx hash 匹配。核对两条后续事件的数据与原始 Ping 的 logIndex。
-
-```bash
-TOPIC_NONCE=$(cast to-uint256 "$PING_NONCE")
-cast logs --json --rpc-url "$LASNA_RPC_URL" --address "$RC" --from-block "$LFROM" --to-block latest \
-  "$(cast keccak 'PingForwarded(bytes32,uint256,uint256,uint256)')" "$RUN_ID" "$TOPIC_NONCE" "$ORIGIN" > "$RUN/forwarded.json"
-cast logs --json --rpc-url "$BASE_SEPOLIA_RPC_URL" --address "$BASE" --from-block "$BFROM" --to-block latest \
-  "$(cast keccak 'PongRecorded(bytes32,uint256,bytes32,uint256,uint256)')" "$RUN_ID" "$TOPIC_NONCE" > "$RUN/recorded.json"
-FWD=$(jq -er '.[0].transactionHash' "$RUN/forwarded.json")
-PONG=$(jq -er '.[0].transactionHash' "$RUN/recorded.json")
-cast receipt "$FWD" --rpc-url "$LASNA_RPC_URL" --json > "$RUN/lasna.json"
-cast receipt "$PONG" --rpc-url "$BASE_SEPOLIA_RPC_URL" --json > "$RUN/callback.json"
-AFTER=$(cast to-dec "$(jq -er .blockNumber "$RUN/callback.json")")
-BEFORE=$((BFROM-1))
-count_at() {
-  cast call "$BASE" 'pongCount()(uint256)' --block "$1" --rpc-url "$BASE_SEPOLIA_RPC_URL" | awk '{print $1}'
-}
-jq -n --argjson beforeBlock "$BEFORE" --argjson afterBlock "$AFTER" \
-  --arg before "$(count_at "$BEFORE")" --arg after "$(count_at "$AFTER")" \
-  '{beforeBlock:$beforeBlock,afterBlock:$afterBlock,before:$before,after:$after}' > "$RUN/count.json"
-test "$(cast call "$BASE" 'pongReceived(bytes32,uint256)(bool)' "$RUN_ID" "$PING_NONCE" --block "$AFTER" --rpc-url "$BASE_SEPOLIA_RPC_URL")" = true
-snapshot > "$RUN/after.txt"
-for leg in origin lasna callback; do
-  rpc=$BASE_SEPOLIA_RPC_URL
-  [ "$leg" != lasna ] || rpc=$LASNA_RPC_URL
-  cast block "$(cast to-dec "$(jq -r .blockNumber "$RUN/$leg.json")")" --rpc-url "$rpc" --json > "$RUN/$leg-block.json"
-done
-python3 - "$RUN" "$BASE" "$RC" "$B" "$RUN_ID" "$PING_NONCE" <<'PY'
-import json, pathlib, sys
-folder = pathlib.Path(sys.argv[1])
-def load(name):
-    return json.loads((folder / (name + ".json")).read_text())
-def number(value):
-    return int(str(value), 0)
-import subprocess
-def cast(*args):
-    return subprocess.check_output(["cast", *args], text=True).strip().lower()
-base, guardian, chain, run_id, nonce = sys.argv[2:]
-def event(leg, emitter, signature):
-    receipt = load(leg)
-    assert number(receipt["status"]) == 1, leg
-    prefix = [cast("keccak", signature), run_id.lower(), cast("to-uint256", nonce)]
-    matches = [log for log in receipt["logs"] if log["address"].lower() == emitter.lower()
-               and [t.lower() for t in log["topics"][:3]] == prefix]
-    assert len(matches) == 1, (leg, len(matches))
-    return matches[0]
-ping = event("origin", base, "PingTriggered(bytes32,uint256,address,uint256)")
-forward = event("lasna", guardian, "PingForwarded(bytes32,uint256,uint256,uint256)")
-pong = event("callback", base, "PongRecorded(bytes32,uint256,bytes32,uint256,uint256)")
-tx = load("origin")["transactionHash"].lower()
-index = number(ping["logIndex"])
-assert forward["topics"][3].lower() == tx and number(forward["data"]) == index
-assert pong["data"].lower() == tx + f"{index:064x}"
-encoded = cast("abi-encode", "f(address,uint256,uint256,uint256,uint8)", guardian, chain, tx, str(index), "1")
-assert pong["topics"][3].lower() == cast("keccak", encoded)
-count = load("count")
-assert count["beforeBlock"] == number(ping["blockNumber"]) - 1
-assert count["afterBlock"] == number(pong["blockNumber"])
-assert int(count["after"]) - int(count["before"]) == 1, count
-for leg in ("origin", "lasna", "callback"):
-    r = load(leg)
-    print(leg, r["transactionHash"], number(r["blockNumber"]), "execution fee (wei)",
-          number(r["gasUsed"]) * number(r["effectiveGasPrice"]), "L1 fee (wei)", number(r.get("l1Fee") or 0))
-print("latency (seconds)", number(load("callback-block")["timestamp"]) - number(load("origin-block")["timestamp"]))
-PY
-```
-
-每个 snapshot 的 provider、payer、block、debt 对应同一个合约侧的观察。将最终结果填入表中。保存真实回执后可单独验证退订，并用相同过滤条件恢复订阅。
-
-```bash
-cast send "$RC" 'unsubscribePing()' --rpc-url "$LASNA_RPC_URL" --account "$ACCOUNT"
-cast call "$RC" 'subscribed()(bool)' --rpc-url "$LASNA_RPC_URL"
-cast send "$RC" 'subscribePing()' --rpc-url "$LASNA_RPC_URL" --account "$ACCOUNT"
-```
+Lasna 的 react 回执未提供 effectiveGasPrice。按相邻区块读数，Guardian 原生余额在区块 9063328 为 0.1 lREACT，9063329 为 0.0858859 lREACT，当块实际净支出 0.0141141 lREACT。Base Endpoint 在 Proxy 下的储备减少了 1,047,321,000,000 wei。表内 Base 交易费用取自各自回执。

@@ -1,0 +1,116 @@
+{
+  "dataSource": "ONCHAIN_LIVE",
+  "router": "0x71F83556b969cac3fD7092cA847dc389E2391B72",
+  "vault": "0xcc3A84D51125617aDA7e9683a22e29aA9c69513B",
+  "strategies": [
+    {
+      "id": "1",
+      "version": 1,
+      "status": 6
+    },
+    {
+      "id": "2",
+      "version": 1,
+      "status": 6
+    },
+    {
+      "id": "3",
+      "version": 1,
+      "status": 6
+    }
+  ],
+  "filters": [
+    {
+      "target": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "kind": 0,
+      "active": false
+    },
+    {
+      "target": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "kind": 1,
+      "active": false
+    },
+    {
+      "target": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "kind": 2,
+      "active": false
+    },
+    {
+      "target": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "kind": 4,
+      "active": true
+    },
+    {
+      "shard": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+      "topic": "12779816039653418130147443943508909043197515211396019578577781669352630368977",
+      "chain": 1301,
+      "target": "0x68ccf9636d3e88fe25084a62bad47c3f6fc1b918",
+      "count": "0"
+    },
+    {
+      "target": "0x2344DD4A55d8Feb5e50D57E719a87bb7B81C1B1A",
+      "kind": 3,
+      "active": false
+    },
+    {
+      "shard": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+      "topic": "51206324771424355583515410327260531549166003787500767541859106906481956992358",
+      "chain": 84532,
+      "target": "0x2344DD4A55d8Feb5e50D57E719a87bb7B81C1B1A",
+      "count": "0"
+    },
+    {
+      "shard": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+      "topic": "33851862328158374749942246081062571496148345427151087970514972892715329330717",
+      "chain": 84532,
+      "target": "0x575746A3cE36a90eD6bB7f4BFB82458cacB022B3",
+      "count": "0"
+    },
+    {
+      "shard": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+      "topic": "12779816039653418130147443943508909043197515211396019578577781669352630368977",
+      "chain": 84532,
+      "target": "0xa1a627ef306F96cf812dE5B00e1bb2Bfd6D1AeD2",
+      "count": "0"
+    }
+  ],
+  "filterBlock": "9469638",
+  "payers": [
+    {
+      "chainId": 84532,
+      "blockNumber": "64808658",
+      "payer": "0x71F83556b969cac3fD7092cA847dc389E2391B72",
+      "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "nativeBalance": "0",
+      "reserves": "176790737000000",
+      "debt": "0",
+      "target": "100000000000000",
+      "value": "0",
+      "command": null
+    },
+    {
+      "chainId": 5318007,
+      "blockNumber": "9469675",
+      "payer": "0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "nativeBalance": "0",
+      "reserves": "167696900000000000",
+      "debt": "0",
+      "target": "150000000000000000",
+      "value": "0",
+      "command": null
+    },
+    {
+      "chainId": 5318007,
+      "blockNumber": "9469675",
+      "payer": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "nativeBalance": "0",
+      "reserves": "91994700000000000",
+      "debt": "0",
+      "target": "150000000000000000",
+      "value": "58005300000000000",
+      "command": "cast send 0x8888888888888888888888888888888888888888 'depositTo(address)' 0xAe1E00AC039a96727682f7829B1f4087017469E7 --value 58005300000000000 --chain 5318007 --rpc-url \"$REACTIVE_LASNA_RPC\" --account \"$OPERATOR_ACCOUNT\""
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "block": 9288117,
+  "dataSource": "SIMULATED",
+  "chainId": 5318007,
+  "cases": {
+    "freeSystem": {
+      "cap": {
+        "gasLimit": 927380,
+        "result": null,
+        "error": {
+          "code": -32003,
+          "message": "out of gas"
+        }
+      },
+      "relaxed": {
+        "gasLimit": 2000000,
+        "result": "0x",
+        "error": null
+      },
+      "estimate": {
+        "gasLimit": 2000000,
+        "result": "0x125880",
+        "error": null
+      }
+    },
+    "realSystem": {
+      "cap": {
+        "gasLimit": 927380,
+        "result": null,
+        "error": {
+          "code": -32003,
+          "message": "out of gas"
+        }
+      },
+      "relaxed": {
+        "gasLimit": 2000000,
+        "result": "0x",
+        "error": null
+      },
+      "estimate": {
+        "gasLimit": 2000000,
+        "result": "0x12bfc4",
+        "error": null
+      }
+    }
+  }
+}

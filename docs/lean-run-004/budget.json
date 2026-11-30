@@ -1,0 +1,27 @@
+{
+  "unit": "native token per chain",
+  "source": "ESTIMATED",
+  "archivedBaseDeployment": "0.000034068191735293",
+  "deployGasEstimate": 4040696,
+  "depositGasEstimates": {
+    "base/v2Deposit": 52066,
+    "lasna/v2Deposit": 51972,
+    "lasna/v1Deposit": 57747
+  },
+  "fees": {
+    "lasna/deploy": "0.452557952",
+    "base/deploy": "0.000088272894",
+    "base/owner": "0.000015212172",
+    "lasna/owner": "0.030978416",
+    "lasna/react": "0.616489776",
+    "base/callback": "0.0000127725774",
+    "base/v2Deposit": "3.12396E-7",
+    "lasna/v2Deposit": "0.005820864",
+    "lasna/v1Deposit": "0.006467664",
+    "base/L1Bound": "0.000953691194101524"
+  },
+  "proxyConditionalReserve": "0.000042768",
+  "baseWallet": "0.001100256656101524",
+  "lasnaWalletHypothetical": "1.132314672",
+  "firstStartCap": "OUT_OF_GAS"
+}

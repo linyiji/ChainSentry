@@ -1,0 +1,74 @@
+[
+  {
+    "chainId": 1301,
+    "provider": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+    "errors": [],
+    "wallets": [
+      {
+        "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+        "balanceWei": "0",
+        "targetWei": "20000000000000000",
+        "shortfallWei": "20000000000000000"
+      }
+    ],
+    "latest": "69005945",
+    "finalized": "69004362",
+    "balanceBlock": {
+      "number": "69004362",
+      "hash": "0x7f5985f83d077991a3fc1c5531aba6d784e6c6a768ca9eb0798712d4eb169d7f",
+      "timestamp": "1795856790"
+    },
+    "codeBytes": 218,
+    "historicalBlock": "69003338",
+    "historicalDebt": "0",
+    "ready": false
+  },
+  {
+    "chainId": 84532,
+    "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+    "errors": [],
+    "wallets": [
+      {
+        "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+        "balanceWei": "24949333900925531",
+        "targetWei": "50000000000000000",
+        "shortfallWei": "25050666099074469"
+      }
+    ],
+    "latest": "64682528",
+    "finalized": "64677961",
+    "balanceBlock": {
+      "number": "64677961",
+      "hash": "0x6a1296be0147ac4c5554c33f3356b5945aa18bf9dca167ce2f81cbebe3a7238b",
+      "timestamp": "1795857461"
+    },
+    "codeBytes": 218,
+    "historicalBlock": "64676937",
+    "historicalDebt": "0",
+    "ready": false
+  },
+  {
+    "chainId": 5318007,
+    "provider": "0x8888888888888888888888888888888888888888",
+    "errors": [],
+    "wallets": [
+      {
+        "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+        "balanceWei": "947391919994973919",
+        "targetWei": "500000000000000000",
+        "shortfallWei": "0"
+      }
+    ],
+    "latest": "9446278",
+    "finalized": "9446276",
+    "balanceBlock": {
+      "number": "9446276",
+      "hash": "0x485b13a7f7fa6154686eabb80af53fcf811f0aa781fecc220bfadf5a6e602fa8",
+      "timestamp": "1795858373"
+    },
+    "codeBytes": 239,
+    "historicalBlock": "9445252",
+    "historicalDebt": "0",
+    "ready": true
+  }
+]

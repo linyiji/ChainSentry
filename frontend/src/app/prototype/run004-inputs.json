@@ -1,0 +1,205 @@
+[
+  {
+    "id": "1",
+    "policy": {
+      "rules": {
+        "amountPerExecution": "10000000",
+        "maxTotalSpend": "120000000",
+        "maxExecutions": 12,
+        "minInterval": 0,
+        "minReserve0Floor": "1",
+        "minReserve1Floor": "1",
+        "maxReserveDropBps": 2000,
+        "slippageBps": 100,
+        "maxReferenceAge": 10000,
+        "maxConsecutiveFailures": 3,
+        "maxWhaleSellAmount": "1000000000000000000",
+        "maxWhaleBuyAmount": "1000000000000000000",
+        "pauseOnWhaleBuy": false,
+        "maxMonitoredEvents": 100
+      },
+      "tokenIn": "0xC53F47d06790Db7Fae345f8F742F8bC5cabABc5a",
+      "tokenOut": "0xAf5E064807c0091Ee776135d1E20F235E97F0293",
+      "rollingWindowBlocks": 40,
+      "maxPoolImpactBps": 100,
+      "effectiveFeeBps": 10,
+      "limitsVersion": 1,
+      "pair": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "adapter": "0xEF6e84CeEEc976Dfc0Ccfcc5aCA1159c17Af5508",
+      "yieldAdapter": "0x0000000000000000000000000000000000000000",
+      "hotBufferSlices": 0,
+      "yieldPerformanceFeeBps": 0,
+      "maxNetSellRaw": "2000000000000000000",
+      "maxGasPriceWei": "1000000000",
+      "maxCronTriggers": 50,
+      "partnerId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "partnerShareBps": 0
+    },
+    "amount": "120000000",
+    "sources": [
+      {
+        "originChainId": "1301",
+        "sourceContract": "0x68Ccf9636d3E88fe25084A62BaD47C3F6Fc1B918",
+        "sourceKind": 0,
+        "guardAction": 2,
+        "threshold": "2000",
+        "reference0": "1000000",
+        "reference1": "1000000000000000000",
+        "vesting": false,
+        "startAfterBlock": "69022492"
+      }
+    ],
+    "create": {
+      "txHash": "0xde62e84e28b0e3ac99289a618ab18beb8815ea84aba10843ebe2cdc1e706071d",
+      "chainId": 84532,
+      "blockNumber": 64771690,
+      "blockHash": "0x01d8de654f424070792f4413f5c141d6437d7e88d11f86397ef0850a3dc3b26d"
+    },
+    "bind": {
+      "txHash": "0xe0bc51be7a0f03b43490b0f89da00ea7337a1f58573df5d7b7ca70f8d44bde90",
+      "chainId": 84532,
+      "blockNumber": 64771714,
+      "blockHash": "0x4c8c2c512d6271f8597302907602adab46396e3884d0bc8583a09db421f164f2"
+    },
+    "softSkipPerHour": 3
+  },
+  {
+    "id": "2",
+    "policy": {
+      "rules": {
+        "amountPerExecution": "10000000",
+        "maxTotalSpend": "120000000",
+        "maxExecutions": 12,
+        "minInterval": 0,
+        "minReserve0Floor": "1",
+        "minReserve1Floor": "1",
+        "maxReserveDropBps": 2000,
+        "slippageBps": 100,
+        "maxReferenceAge": 10000,
+        "maxConsecutiveFailures": 3,
+        "maxWhaleSellAmount": "1000000000000000000",
+        "maxWhaleBuyAmount": "1000000000000000000",
+        "pauseOnWhaleBuy": false,
+        "maxMonitoredEvents": 100
+      },
+      "tokenIn": "0xC53F47d06790Db7Fae345f8F742F8bC5cabABc5a",
+      "tokenOut": "0xAf5E064807c0091Ee776135d1E20F235E97F0293",
+      "rollingWindowBlocks": 40,
+      "maxPoolImpactBps": 100,
+      "effectiveFeeBps": 10,
+      "limitsVersion": 1,
+      "pair": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "adapter": "0xEF6e84CeEEc976Dfc0Ccfcc5aCA1159c17Af5508",
+      "yieldAdapter": "0x2344DD4A55d8Feb5e50D57E719a87bb7B81C1B1A",
+      "hotBufferSlices": 2,
+      "yieldPerformanceFeeBps": 1000,
+      "maxNetSellRaw": "2000000000000000000",
+      "maxGasPriceWei": "1000000000",
+      "maxCronTriggers": 50,
+      "partnerId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "partnerShareBps": 0
+    },
+    "amount": "120000000",
+    "sources": [
+      {
+        "originChainId": "84532",
+        "sourceContract": "0x2344DD4A55d8Feb5e50D57E719a87bb7B81C1B1A",
+        "sourceKind": 4,
+        "guardAction": 1,
+        "threshold": "10000",
+        "reference0": "0",
+        "reference1": "0",
+        "vesting": false,
+        "startAfterBlock": "64765748"
+      }
+    ],
+    "create": {
+      "txHash": "0xd52ae3290cb47c86627b5d3d272fcd0893a9cd73e69c6ad213aa7821af9de760",
+      "chainId": 84532,
+      "blockNumber": 64773302,
+      "blockHash": "0xada6c58a2b54caf7fe4395f8358ab5c2d6984f78649682cd4180d6bbfd5ba009"
+    },
+    "bind": {
+      "txHash": "0xf25df13fc8b9500863d307c140fd3b868b2c7fb8598ecf06d6605712d140651d",
+      "chainId": 84532,
+      "blockNumber": 64773345,
+      "blockHash": "0xfa469d13c4a94e25a0844e411baef84f23e69d8f69008fb3c3d0d24a38da20fa"
+    },
+    "softSkipPerHour": 3
+  },
+  {
+    "id": "3",
+    "policy": {
+      "rules": {
+        "amountPerExecution": "10000000",
+        "maxTotalSpend": "120000000",
+        "maxExecutions": 12,
+        "minInterval": 0,
+        "minReserve0Floor": "1",
+        "minReserve1Floor": "1",
+        "maxReserveDropBps": 2000,
+        "slippageBps": 100,
+        "maxReferenceAge": 10000,
+        "maxConsecutiveFailures": 3,
+        "maxWhaleSellAmount": "1000000000000000000",
+        "maxWhaleBuyAmount": "1000000000000000000",
+        "pauseOnWhaleBuy": false,
+        "maxMonitoredEvents": 100
+      },
+      "tokenIn": "0xC53F47d06790Db7Fae345f8F742F8bC5cabABc5a",
+      "tokenOut": "0xAf5E064807c0091Ee776135d1E20F235E97F0293",
+      "rollingWindowBlocks": 40,
+      "maxPoolImpactBps": 100,
+      "effectiveFeeBps": 10,
+      "limitsVersion": 1,
+      "pair": "0xA505dA533353cEE8675E11A36d390D6ce335a337",
+      "adapter": "0xEF6e84CeEEc976Dfc0Ccfcc5aCA1159c17Af5508",
+      "yieldAdapter": "0x0000000000000000000000000000000000000000",
+      "hotBufferSlices": 0,
+      "yieldPerformanceFeeBps": 0,
+      "maxNetSellRaw": "2000000000000000000",
+      "maxGasPriceWei": "1000000000",
+      "maxCronTriggers": 50,
+      "partnerId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "partnerShareBps": 0
+    },
+    "amount": "120000000",
+    "sources": [
+      {
+        "originChainId": "84532",
+        "sourceContract": "0x575746A3cE36a90eD6bB7f4BFB82458cacB022B3",
+        "sourceKind": 3,
+        "guardAction": 1,
+        "threshold": "1",
+        "reference0": "0",
+        "reference1": "0",
+        "vesting": true,
+        "startAfterBlock": "64773571"
+      },
+      {
+        "originChainId": "84532",
+        "sourceContract": "0xa1a627ef306F96cf812dE5B00e1bb2Bfd6D1AeD2",
+        "sourceKind": 0,
+        "guardAction": 2,
+        "threshold": "2000",
+        "reference0": "1000000",
+        "reference1": "1000000000000000000",
+        "vesting": false,
+        "startAfterBlock": "64773571"
+      }
+    ],
+    "create": {
+      "txHash": "0xaedfaf5dc453cfba607097665e0a1a5a7810faef9d84fff500feda8f3a45a67a",
+      "chainId": 84532,
+      "blockNumber": 64781066,
+      "blockHash": "0x76254e14aef133438e397abe223dd45861671624330800dafd30d12af252d611"
+    },
+    "bind": {
+      "txHash": "0xc9038c0dbf4d73c07fd5b73cf51c25c80d5027d7fa377ab2232be1e588dd8f4a",
+      "chainId": 84532,
+      "blockNumber": 64781117,
+      "blockHash": "0x0d81f4e4a3b9e8cb982a7cf58f3bf6278124bbbdeae7fff6f72fd69f3987a63f"
+    },
+    "softSkipPerHour": 1
+  }
+]

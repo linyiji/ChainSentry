@@ -1,8 +1,34 @@
 # Run 003 · Track 2 全链路验收
 
-本地验证与测试网验证分别记录。部署使用受控测试 AMM；mUSDC 为 token0（6 位），mWETH 为 token1（18 位）。Run 002 未广播。当前实盘证据待采集。
+本地验证与测试网验证分别记录。部署使用受控测试 AMM；mUSDC 为 token0（6 位），mWETH 为 token1（18 位）。Run 002 未广播。Run 003 已开始广播，已确认的部署与接线交易见 [部署回执](deployment-receipts.json)，合约地址见 [当前部署清单](../../deployments.json)。策略成交、暂停及恢复的证据单独记录。
 
 本地 Foundry 33 项测试通过（见 [local-tests.txt](local-tests.txt)）。两个独立 Anvil 节点使用模拟 System/Proxy，实际运行部署、接线、只读验证和两个独立 06 场景。drain 前储备为 100000000000 / 50000000000000000000，后为 75000000001 / 37500000000000005591；两次打印的价格均为 2000000000 个 mUSDC 最小单位每 mWETH。
+
+### 已核验的部署结果
+
+01–04 共 13 笔成功回执。05 已确认 Base Sepolia 区块 62642136 的 Proxy.debt(Vault) 为 0、Vault 代理储备为 0.005 ETH；Lasna 区块 9068117 的 System.debt(Guardian) 为 0、Guardian 原生余额为 0.1 lREACT。初始池深为 100,000 mUSDC 和 50 mWETH。见 [双链只读核验](before.txt) 和 [部署回执](deployment-receipts.json)。
+
+### 第一笔成交后出现 Guardian 欠费
+
+策略启动、LP 分配及授权均已有成功回执。首笔成交见 [Base 回执](fill-0.json)，受控池按比例撤池见 [Base 撤池回执](drain-receipt.json)。Lasna 区块 9068324 的 System.debt(Guardian) 为 0.0187036 lREACT，Guardian 自身余额为 0.0057903 lREACT。此时订阅失活，跨链风险确认与暂停观察尚待核验。Reactive MCP 追踪显示，撤池日志进入处理流程时没有活跃订阅匹配，因而没有转发。见 [Reactive 追踪](drain-reactive-trace.json)。之后 Ethereum Sepolia Faucet 成功接收 0.01 SepETH，Lasna 部署钱包余额增加 1 lREACT。见 [Faucet 回执](faucet-sepolia.json)。
+
+Lasna 区块 9069301 确认向 Guardian 充值 0.20 lREACT，清偿 0.0187036 lREACT 欠费，剩余服务储备 0.1812964 lREACT。充值后 Reactive MCP 报告 4/4 项订阅 active。[充值回执](guardian-topup.json) · [确认区块读数](guardian-topup-state.txt)
+
+充值后的第一条执行回调在 Base 触发 LIQUIDITY_DROP_A1，池深护栏将策略从 ACTIVE 切到 PAUSED_RISK。Lasna 在区块 9069402 撤销三项动态订阅，永久 Control 仍有效。暂停观察窗口为 Lasna 9069449–9069504 和 Base 62649280–62649565，覆盖 Lasna 区块 9069500 的真实 Cron100。窗口相关 System 日志、Vault 成交和费用增量均为零。见 [Base 暂停回执](recovery-pause-receipt.json)、[订阅记录](recovery-subscriptions.json) 和 [观察窗口](recovery-pause-window.json)。
+
+### 恢复、成交与结算
+
+恢复后策略版本为 3。Guardian 的基准储备取撤池后的 75,007,492,501 个 mUSDC 最小单位及 37,496,265,360,721,198,152 个 mWETH 最小单位。下一次定投使用 9.99 mUSDC 净输入及 0.01 mUSDC 协议费，买入 0.004978360571847128 mWETH。完成后三项动态订阅在 Lasna 区块 9069602 整组撤销，Control 仍然有效。两笔累计买入并提取 0.009957879610257046 mWETH，已提取协议费 0.02 mUSDC。
+
+| 操作 | Base 区块 | 证据 |
+|---|---:|---|
+| 第二笔定投 | 62650076 | [回执](fill-1.json) |
+| 用户提取 mWETH | 62650232 | [回执](withdraw.json) |
+| 协议费提取 | 62650268 | [回执](fees.json) |
+
+逐笔 Cron 原始日志及请求见 [首笔](first-cron-trace.json)、[池深拦截](depth-guard-cron-trace.json) 和 [恢复后成交](resumed-cron-trace.json)。另见 [恢复回执](resume.json)、[最终订阅](completion-subscriptions.json) 和 [结算后双端债务](after.txt)。
+
+本次撤池的暂停已证实由 Base 本地池深护栏触发。独立 sell 的市场日志、Lasna 请求及 Base 确认见下方路径 B。
 
 ## 部署
 
@@ -14,10 +40,17 @@ set -a
 source .env.example
 [ ! -f .env ] || source .env
 set +a
-ACCOUNT=d3-test-v2
-: "${SHOCK_ACCOUNT:?set the separate Foundry shock account}"
-export SHOCK_ACTOR=$(cast wallet address --account "$SHOCK_ACCOUNT")
-export DEPLOYER=$(cast wallet address --account "$ACCOUNT")
+ACCOUNT=d3-test-recovered-v2
+SHOCK_ACCOUNT=d3-shock
+export DEPLOYER=0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330
+export SHOCK_ACTOR=0xb62E3307b4a020D5C10D329a8050CdFa9E3b6b4c
+check_signer() {
+  local actual
+  actual=$(cast wallet address --account "$1") || return 1
+  test "$(cast to-check-sum-address "$actual")" = "$(cast to-check-sum-address "$2")"
+}
+check_signer "$ACCOUNT" "$DEPLOYER"
+check_signer "$SHOCK_ACCOUNT" "$SHOCK_ACTOR"
 cd contracts
 NET=../config/networks.json
 D=../evidence/deployments.json
@@ -147,13 +180,24 @@ forge script script/05_VerifyDeployment.s.sol | tee "$RUN/final-debt.txt"
 
 ## 运行索引
 
-| 要求 | 回执或区块观察 | 实盘结果 |
-|---|---|---|
-| 部署与接线 | 两链 Chain ID、commit、合约与 signer 地址、初始资金、永久 Control 六元组 | 待填 |
-| 课程 A 两次真实 DCA | 两个 origin Cron、Lasna 请求、Base 成交；逐笔 strategyId/version/cycleId、9.99/0.01 mUSDC、mWETH 到账 | 待填 |
-| 课程 B 市场风险 | 独立 drain/sell 的 Base 源事件坐标、两侧储备、LP 总量及 actor 份额、Lasna 转发、Base 确认、riskRequestId | 待填 |
-| Track 2 暂停期与恢复 | 暂停观察两链区间、真实后续 Cron、三项退订和 Control 存续、请求/成交/费用增量、恢复前后基准及计数 | 待填 |
-| 终结及结算 | COMPLETE、退订、剩余本金与 mWETH 提取、feeAdmin 提费、钱包与合约资产前后余额 | 待填 |
-| 服务费用及债务 | 两链原生币消耗、每笔 gas 与时间戳、端到端延迟、Proxy.debt(Vault) 和 System.debt(Guardian) 的地址/区块/值 | 待填 |
-| 本地池深护栏与确认后迟到回调 | 分别引用 FullGuardianLifecycleTest 的两个独立用例；真实运行若有相同顺序再附回执 | 本地模拟 |
-| 课程接受证据复用 | 课程 A/B 各自正式要求及认可情况 | 待确认 |
+主策略 ID = `0x373acb4a7607dbfbbc4aa65758ec8a47777cf42b9f264d6c5894eacf3a4a7787`。独立 SELL_ID = `0x1650534a71c354c3d95aad3f545f783c7cda53153ffc16e6f14ba9c339d823ae`。
+
+| 证明结论 | 策略 ID | 所属链 | 交易哈希或观察区块 | 核心事件与关键字段 | 原始证据文件 |
+|---|---|---|---|---|---|
+| A 部署与接线 | ID | Base / Lasna | 62642136 / 9068117 | 01–04 共 13 笔成功；Proxy.debt(Vault) 与 System.debt(Guardian) 均为 0 | [deployment-receipts.json](deployment-receipts.json) · [before.txt](before.txt) |
+| A 首笔成交 | ID | Base / Lasna | [0x14d69db617cc0193da9aa19a1061aaa5b2f9a4413928a62f3246257bfa29d8db](https://sepolia.basescan.org/tx/0x14d69db617cc0193da9aa19a1061aaa5b2f9a4413928a62f3246257bfa29d8db) | StrategyExecuted，net 9,990,000，fee 10,000，output 0.004979519038409918 mWETH | [first-cron-trace.json](first-cron-trace.json) · [fill-0.json](fill-0.json) |
+| A 独立账户撤池 | ID | Base | [0x0ee9f5dc8240880e43913bc28f1edb4385bf206285a7f0adb8bcbbc2f32e9425](https://sepolia.basescan.org/tx/0x0ee9f5dc8240880e43913bc28f1edb4385bf206285a7f0adb8bcbbc2f32e9425) | 全池 LP 的四分之一（向下取整），Sync 到达时订阅欠费失活，未转发 | [drain.txt](drain.txt) · [drain-receipt.json](drain-receipt.json) · [drain-reactive-trace.json](drain-reactive-trace.json) |
+| A 补充服务储备 | ID | Ethereum Sepolia / Lasna | [0xdaa100f4f9cdb94ea8d4bbfd91d66b7cd0bff20ea044825ca665312804b8faf8](https://lasna.reactscan.net/tx/0xdaa100f4f9cdb94ea8d4bbfd91d66b7cd0bff20ea044825ca665312804b8faf8) | Faucet 支付 0.01 SepETH；充值 0.20 lREACT，清偿 0.0187036，剩余储备 0.1812964。运行记录 4/4 订阅恢复 | [faucet-sepolia.json](faucet-sepolia.json) · [guardian-funding-check.txt](guardian-funding-check.txt) · [guardian-topup.json](guardian-topup.json) · [guardian-topup-state.txt](guardian-topup-state.txt) |
+| A 本地池深拦截 | ID | Base / Lasna | [0x8af2862a9549fa553f6dbfc2937c7cb35b7aac4c48962775b360027aceb4d6bc](https://sepolia.basescan.org/tx/0x8af2862a9549fa553f6dbfc2937c7cb35b7aac4c48962775b360027aceb4d6bc) / 9069402 | Cron → Vault 本地 LIQUIDITY_DROP_A1，PAUSED_RISK，本次扣款与新增费均为 0，三项退订 | [depth-guard-cron-trace.json](depth-guard-cron-trace.json) · [recovery-pause-receipt.json](recovery-pause-receipt.json) · [recovery-unsubscribe-receipt.json](recovery-unsubscribe-receipt.json) |
+| A 暂停窗口 | ID | Lasna / Base | 9069449–9069504 / 62649280–62649565 | 经过 9069500 Cron100；新请求、成交、费用增量均为 0；永久 Control 保留 | [recovery-pause-window.json](recovery-pause-window.json) · [recovery-subscriptions.json](recovery-subscriptions.json) |
+| A 人工恢复 | ID | Base | [0x6762754ff92903dc3279f9ebdf1329744550b9f67d7e6eb886bd2549dfd32275](https://sepolia.basescan.org/tx/0x6762754ff92903dc3279f9ebdf1329744550b9f67d7e6eb886bd2549dfd32275) | 版本 3，基准重锚至 75007492501 / 37496265360721198152 最小单位 | [resume.json](resume.json) |
+| A 完成 | ID | Base / Lasna | [0x06fd6f9722283b9152cfd010d915354f432fcfcb75916c30268d7a86badd0478](https://sepolia.basescan.org/tx/0x06fd6f9722283b9152cfd010d915354f432fcfcb75916c30268d7a86badd0478) / 9069602 | 第二笔买入 0.004978360571847128 mWETH，COMPLETED，三项退订 | [fill-1.json](fill-1.json) · [resumed-cron-trace.json](resumed-cron-trace.json) · [completion-subscriptions.json](completion-subscriptions.json) |
+| A 提取与结算 | ID | Base / Lasna | [0x148e63cad8fbd5c7a9033cd97b944d899272d413b8521819e0fbc4f263f8aa87](https://sepolia.basescan.org/tx/0x148e63cad8fbd5c7a9033cd97b944d899272d413b8521819e0fbc4f263f8aa87) / 62650274 / 9069642 | 用户领取 0.009957879610257046 mWETH；feeAdmin 领取 0.02 mUSDC；此时双端债务 0 | [withdraw.json](withdraw.json) · [fees.json](fees.json) · [after.txt](after.txt) |
+| B 充值与启动 | SELL_ID | Lasna / Base | [0xf00d30a1769942eb27a93e1661cb5f45bd220eee8bbdff28c5e6e51ba1f2ada3](https://lasna.reactscan.net/tx/0xf00d30a1769942eb27a93e1661cb5f45bd220eee8bbdff28c5e6e51ba1f2ada3) / [0x89455709cc96f39f6b784b1701d39f04901eee7f8bdd67eec9347e24629a49fe](https://sepolia.basescan.org/tx/0x89455709cc96f39f6b784b1701d39f04901eee7f8bdd67eec9347e24629a49fe) | 充值 0.15 lREACT；独立 ID 的 START 后 9069905 三项 Subscribe | [sell-topup.json](sell-topup.json) · [sell-start.json](sell-start.json) · [sell-system-logs.json](sell-system-logs.json) |
+| B 冲击前成交 | SELL_ID | Base | 0xcf81974e4c72a5fa94090cc00db5f25f828cb51bb1f8b7ac13653750d12d9595 | 策略曾成功成交一笔，用户取消后另领回 mWETH | [sell-fill.json](sell-fill.json) |
+| B 卖出 | SELL_ID | Base | [0x7daa0724044d4fdf548c8d53287b6cb9fce004467bfce272f1590e1167391923](https://sepolia.basescan.org/tx/0x7daa0724044d4fdf548c8d53287b6cb9fce004467bfce272f1590e1167391923) | 独立 actor 卖出 1 mWETH，受控 Pair 发出 Swap | [sell.txt](sell.txt) · [sell-swap-receipt.json](sell-swap-receipt.json) |
+| B 跨链熔断 | SELL_ID | Lasna / Base | [0x327bd6765341f28e1f48b3cd01a5134faad9a2ed74a5f2b840a65b15c87a92cf](https://lasna.reactscan.net/tx/0x327bd6765341f28e1f48b3cd01a5134faad9a2ed74a5f2b840a65b15c87a92cf) / [0x267ed6b9a7ef3e1cdbab0573edc1eb8aed803781fae8cac28fcd01105df4fa24](https://sepolia.basescan.org/tx/0x267ed6b9a7ef3e1cdbab0573edc1eb8aed803781fae8cac28fcd01105df4fa24) | 9070121 同笔撤销三项监听并请求 onRiskAlert；载荷含源 Swap 哈希；Base 的 RiskAlert、StrategyPaused、StrategyControl 确认 WHALE_SELL_B1；观测与阈值均为 1 mWETH | [sell-system-logs.json](sell-system-logs.json) · [sell-risk-receipt.json](sell-risk-receipt.json) |
+| B 取消与领取 | SELL_ID | Base | [0x34290761b395a446966b981d77500767241c603414377e45d288cfda64aa4707](https://sepolia.basescan.org/tx/0x34290761b395a446966b981d77500767241c603414377e45d288cfda64aa4707) / [0x1ad1383bf5732c1d09a6f4b9c1cee73ada88ac03e35c7409f68273893dc67499](https://sepolia.basescan.org/tx/0x1ad1383bf5732c1d09a6f4b9c1cee73ada88ac03e35c7409f68273893dc67499) | FundsWithdrawn，本金 10 mUSDC，产出 0.004977036810308566 mWETH | [sell-cancel.json](sell-cancel.json) · [sell-withdraw.json](sell-withdraw.json) |
+| B 结算后债务 | SELL_ID | Base / Lasna | 62654057 / 9070353 | Proxy.debt(Vault) = 0；System.debt(Guardian) = 0.0098909 lREACT | [final-debt.txt](final-debt.txt) · [lasna-credit-history.json](lasna-credit-history.json) |
+
+充值金额、余额变动与实际服务扣费分别核算。Lasna 9068204–9068205 激活区块内 Guardian 自身余额减少 0.0718768 lREACT，储备与欠款均维持 0。详见[费用核算](../../../docs/fee-model.md)。

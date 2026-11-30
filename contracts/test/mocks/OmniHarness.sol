@@ -15,12 +15,12 @@ contract MockOmniSystem {
     uint256 public destination;
     uint64 public gasLimit;
 
-    function subscribe(uint256, address, uint256, uint256, uint256, uint256) external {
+    function subscribe(uint256, address, uint256, uint256, uint256, uint256) external virtual {
         added = keccak256(msg.data[4:]);
         subscribed[added] = true;
     }
 
-    function unsubscribe(uint256, address, uint256, uint256, uint256, uint256) external {
+    function unsubscribe(uint256, address, uint256, uint256, uint256, uint256) external virtual {
         removed = keccak256(msg.data[4:]);
         require(subscribed[removed], "unknown subscription");
         subscribed[removed] = false;

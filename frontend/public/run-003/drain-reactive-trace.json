@@ -1,0 +1,88 @@
+{
+  "tool": "trace_origin_event",
+  "network": "lasna",
+  "verdict": "SEQUENCED_NOT_REACTED",
+  "confidence": "cannot_prove",
+  "summary": "The log was processed but not carried: at that moment no active subscriber matched it. Likely causes: the contract was in debt (inactive) then.",
+  "findings": [
+    {
+      "stage": "sequencing",
+      "verdict": "SEQUENCED_NOT_CARRIED",
+      "confidence": "proven",
+      "summary": "Origin block 62643275 was processed in Reactive block 9068328; the log was NOT carried: no active subscriber matched it at that moment, or it was dropped by a block budget.",
+      "evidence": [
+        {
+          "kind": "rnk_getBlockSequences",
+          "ref": "9068328",
+          "note": "certificate only"
+        }
+      ]
+    },
+    {
+      "stage": "filter",
+      "verdict": "SUBSCRIPTION_INACTIVE_DEBT",
+      "confidence": "proven",
+      "summary": "Now: 1 filter match(es) for the origin log(s), 0 active.",
+      "evidence": [
+        {
+          "kind": "filter",
+          "ref": "0x1dc757fe8a8cd4eaf11694115b9f6913",
+          "note": "log 17: INACTIVE {\"chain\":\"Base Sepolia (84532)\",\"contract\":\"0x86a484B2cf895E7E7aB9a0bBeb52551aC75D135E\",\"topic0\":\"0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1 (Sync(uint112,uint112))\",\"topic1\":\"any\",\"topic2\":\"any\",\"topic3\":\"any\"}"
+        }
+      ]
+    },
+    {
+      "stage": "reaction",
+      "verdict": "SEQUENCED_NOT_REACTED",
+      "confidence": "cannot_prove",
+      "summary": "The log was processed but not carried: at that moment no active subscriber matched it. Likely causes: the contract was in debt (inactive) then.",
+      "evidence": [
+        {
+          "kind": "origin receipt",
+          "chainId": 84532,
+          "ref": "0x0ee9f5dc8240880e43913bc28f1edb4385bf206285a7f0adb8bcbbc2f32e9425",
+          "note": "block 62643275, status 0x1, 4 log(s)",
+          "url": "https://sepolia.basescan.org/tx/0x0ee9f5dc8240880e43913bc28f1edb4385bf206285a7f0adb8bcbbc2f32e9425"
+        }
+      ]
+    }
+  ],
+  "fix": [
+    "The matching subscription is inactive now, which happens when the contract is in debt. Run get_rc_health and deposit with depositTo(address)."
+  ],
+  "limits": [],
+  "data": {
+    "originLogs": {
+      "items": [
+        {
+          "logIndex": 14,
+          "address": "0x86a484B2cf895E7E7aB9a0bBeb52551aC75D135E",
+          "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "topics": 3
+        },
+        {
+          "logIndex": 15,
+          "address": "0x39817778c761021C5FFeaC3BEd8c5FECB43Ce77f",
+          "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "topics": 3
+        },
+        {
+          "logIndex": 16,
+          "address": "0x08aA546Db7C206061f430426a5c08B0a99dD03Dd",
+          "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "topics": 3
+        },
+        {
+          "logIndex": 17,
+          "address": "0x86a484B2cf895E7E7aB9a0bBeb52551aC75D135E",
+          "topic0": "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1",
+          "topics": 1
+        }
+      ],
+      "total": 4,
+      "truncated": false
+    },
+    "processedInBlock": 9068328,
+    "rpcRequests": 69
+  }
+}

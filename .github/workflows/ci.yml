@@ -1,0 +1,51 @@
+name: Guardian CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Contract regression and runtime size
+        working-directory: contracts
+        run: |
+          forge test --fuzz-seed 0x4001
+          forge build --sizes --skip test --skip script
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Operator command regression
+        run: |
+          npm ci --prefix frontend
+          node --test scripts/*.test.mjs
+          bash scripts/compliance_check.sh
+          node contracts/script/v2/lean-run.mjs --run004-rounds
+  application:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            mcp-server/package-lock.json
+      - run: node frontend/scripts/frozen-inputs.mjs --check
+      - working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run lint
+          ./node_modules/.bin/tsc --noEmit
+          npm run build
+      - working-directory: mcp-server
+        run: |
+          npm ci
+          npm test

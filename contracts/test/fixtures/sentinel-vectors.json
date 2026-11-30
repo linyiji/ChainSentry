@@ -1,0 +1,75 @@
+[
+  {
+    "core": "0xb1e6b0064685de32f7d8f0c49b77021e9c540cf734cba9ef18f26e38ed38c83c",
+    "sources": [
+      {
+        "originChainId": "11155111",
+        "sourceContract": "0x0000000000000000000000000000000000000001",
+        "sourceKind": 0,
+        "guardAction": 2,
+        "threshold": "2000",
+        "reference0": "1000000",
+        "reference1": "1000000000000000000",
+        "vesting": false,
+        "startAfterBlock": "123"
+      },
+      {
+        "originChainId": "11155111",
+        "sourceContract": "0x0000000000000000000000000000000000000002",
+        "sourceKind": 3,
+        "guardAction": 2,
+        "threshold": "9000",
+        "reference0": "0",
+        "reference1": "0",
+        "vesting": true,
+        "startAfterBlock": "123"
+      }
+    ],
+    "hash": "0xb8d3edd15f77598bf323aa46fcad6747acf34f353e4cb3f61d5b2fdea7967c1a"
+  },
+  {
+    "core": "0xb1e6b0064685de32f7d8f0c49b77021e9c540cf734cba9ef18f26e38ed38c83c",
+    "sources": [
+      {
+        "originChainId": "11155111",
+        "sourceContract": "0x0000000000000000000000000000000000000003",
+        "sourceKind": 2,
+        "guardAction": 3,
+        "threshold": "150",
+        "reference0": "1000000",
+        "reference1": "1000000000000000000",
+        "vesting": false,
+        "startAfterBlock": "123"
+      }
+    ],
+    "hash": "0x2a94502877f1364f2870dbbda2a662704e8947e1149336ffafde5f0dc4430ef7"
+  },
+  {
+    "core": "0xb1e6b0064685de32f7d8f0c49b77021e9c540cf734cba9ef18f26e38ed38c83c",
+    "sources": [
+      {
+        "originChainId": "421614",
+        "sourceContract": "0x0000000000000000000000000000000000000004",
+        "sourceKind": 1,
+        "guardAction": 1,
+        "threshold": "1000",
+        "reference0": "0",
+        "reference1": "0",
+        "vesting": false,
+        "startAfterBlock": "123"
+      },
+      {
+        "originChainId": "11155111",
+        "sourceContract": "0x0000000000000000000000000000000000000005",
+        "sourceKind": 3,
+        "guardAction": 2,
+        "threshold": "8000",
+        "reference0": "0",
+        "reference1": "0",
+        "vesting": false,
+        "startAfterBlock": "123"
+      }
+    ],
+    "hash": "0xa15bda83daf8a70d50dcdd6fe0ad1f9e971965bdc5b04738a6aa121b61e05efb"
+  }
+]

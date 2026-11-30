@@ -1,0 +1,51 @@
+{
+  "block": 9288117,
+  "dataSource": "SIMULATED",
+  "chainId": 5318007,
+  "cases": {
+    "freeSystem": {
+      "cap": {
+        "gasLimit": 927380,
+        "result": "0x",
+        "error": null
+      },
+      "margin25": {
+        "gasLimit": 702380,
+        "result": "0x",
+        "error": null
+      },
+      "relaxed": {
+        "gasLimit": 2000000,
+        "result": "0x",
+        "error": null
+      },
+      "estimate": {
+        "gasLimit": 2000000,
+        "result": "0x8b9f2",
+        "error": null
+      }
+    },
+    "realSystem": {
+      "cap": {
+        "gasLimit": 927380,
+        "result": "0x",
+        "error": null
+      },
+      "margin25": {
+        "gasLimit": 702380,
+        "result": "0x",
+        "error": null
+      },
+      "relaxed": {
+        "gasLimit": 2000000,
+        "result": "0x",
+        "error": null
+      },
+      "estimate": {
+        "gasLimit": 2000000,
+        "result": "0x8b9f2",
+        "error": null
+      }
+    }
+  }
+}

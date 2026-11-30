@@ -1,0 +1,344 @@
+{
+  "dataSource": "SIMULATED",
+  "rounds": [
+    {
+      "branch": "A",
+      "complete": true
+    },
+    {
+      "branch": "B",
+      "complete": true,
+      "netRedeemedRaw": "100000000"
+    },
+    {
+      "branch": "C",
+      "complete": true,
+      "nonceBefore": 3,
+      "nonceAfter": 3
+    }
+  ],
+  "runId": "run-004b",
+  "deliveries": [
+    {
+      "dispatchTx": "0x20f358bf93042e1715049383aa3921545ac59575f20adadadd1c29158f7a633f",
+      "dispatchLogIndex": 0,
+      "deliveryTx": "0x62e075a2d41aa8374d05aa7727454eac19bf8fb2406e95c88398aed7a1066107",
+      "method": "applySignal",
+      "tickets": 0,
+      "gasLimit": "500000",
+      "gasUsed": "219002",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0x0c3cdab35728fe98259c3c623949b5a15e197da4b653cf2da3d9351904a43b7e",
+      "dispatchLogIndex": 4,
+      "deliveryTx": "0x83c6be0d22bdccde485dd5f12b099cf3be987eaf5b4f706bf032cf2b4953e0d8",
+      "method": "onYieldRecall",
+      "tickets": 0,
+      "gasLimit": "750000",
+      "gasUsed": "184504",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0x642e37cf0062e1280e4c007afb6abd66a3d5229c7fb393f1d27eeda63c653bb5",
+      "dispatchLogIndex": 1,
+      "deliveryTx": "0x91e5b239002ea4494a556bf7ba77cee011e458aa4158f0c6830490813f59519f",
+      "method": "onSlotTick",
+      "tickets": 1,
+      "gasLimit": "750000",
+      "gasUsed": "366120",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0xe6a7cfcfb59f5695fca453759f4c694d493d815be92d9cc6a137b8f70dbe7f72",
+      "dispatchLogIndex": 1,
+      "deliveryTx": "0x491df061e95609c7b074e9e85f2cc87cadd8b6cccab444410848e0d47c006ff0",
+      "method": "onPoolRisk",
+      "tickets": 0,
+      "gasLimit": "750000",
+      "gasUsed": "249921",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0xaa2b31953afead1ed21e4d2de9e0373eb5c972a1a299562660dd54f84769dc18",
+      "dispatchLogIndex": 1,
+      "deliveryTx": "0xf7e3b0ccb656ae20ee2d461d312c77f08c1c40ee54c68c058aac84dd321e6e9b",
+      "method": "onPoolRisk",
+      "tickets": 0,
+      "gasLimit": "750000",
+      "gasUsed": "255473",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0x125f7311a8ba3289ad31c772c756787495d178107b546c2ea50be91e800ef5fa",
+      "dispatchLogIndex": 0,
+      "deliveryTx": "0x48cba8335e8c27b39895a60909643cd5aa27d3725509c2f2d9c776439736f6c8",
+      "method": "applySignal",
+      "tickets": 0,
+      "gasLimit": "500000",
+      "gasUsed": "123349",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0x0fc0f7d0f98c21fc24baaeea72353fc6c20856e73a723e4d3da0a8bee35f8ae8",
+      "dispatchLogIndex": 0,
+      "deliveryTx": "0x82f409d6a5f5fdcb6a3fa3bc09ec70cb69277307dcb50928489d1c386d0bed36",
+      "method": "applySignal",
+      "tickets": 0,
+      "gasLimit": "500000",
+      "gasUsed": "179026",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0x6fbc3901f143c9a8fe7f35993597604dcaa761f9c930fdf60d220f45e9101d7f",
+      "dispatchLogIndex": 1,
+      "deliveryTx": "0xe1a82486192ca582e059b98913abd84d026614991ca9cb7b32689c0fe8b5a2b8",
+      "method": "onSlotTick",
+      "tickets": 1,
+      "gasLimit": "750000",
+      "gasUsed": "182518",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0x03b530a7a3bd3af2650bcd114f2409afc5c7c864b6c3db882dcc091633510f94",
+      "dispatchLogIndex": 0,
+      "deliveryTx": "0xc597a2c5331313db70d6681df6d3613d99976caca1343e2154e4aea061dc8b24",
+      "method": "applySignal",
+      "tickets": 0,
+      "gasLimit": "500000",
+      "gasUsed": "156314",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0xa4f61af00ef68d9c45150957fb9ab0127409c8cd357825542665bc2eb6427c59",
+      "dispatchLogIndex": 1,
+      "deliveryTx": "0x185824dded59945fb2bbf188f0672ec67f81dcb66e5c9c6efcb00191e4bc358d",
+      "method": "onSlotTick",
+      "tickets": 1,
+      "gasLimit": "750000",
+      "gasUsed": "329471",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0xab7584def8956f95e523f2544460d133b5cdc4f7373ed37b57ee033d04eeb543",
+      "dispatchLogIndex": 1,
+      "deliveryTx": "0x82215ebe12073acd4e0e6ac26c9a03394c8006faeedb35912ccf3cbe66d1166e",
+      "method": "onPoolRisk",
+      "tickets": 0,
+      "gasLimit": "750000",
+      "gasUsed": "215733",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0x34b4376896e6786922e6f072838debe17f1cb345c208a00c659c57b2fe35e5ef",
+      "dispatchLogIndex": 1,
+      "deliveryTx": "0x3d53606b8267a58e1c0f0d26c318d11b25af0fa0c6d00c647c496dd7842ddc6d",
+      "method": "onPoolRisk",
+      "tickets": 0,
+      "gasLimit": "750000",
+      "gasUsed": "255485",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0x74d542213ac595f7dbf4fadf34fb7e23539e42f6e97ad2a3f7bea7ecb9a8a133",
+      "dispatchLogIndex": 1,
+      "deliveryTx": "0x9fac4a766e8990e00bdd9965ec4da67cb1db8e16b2e04a9895cc855b5628dff2",
+      "method": "onSlotTick",
+      "tickets": 1,
+      "gasLimit": "750000",
+      "gasUsed": "416794",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0xfd21b68e7a26feffb368b626e0762931627d2b09f58de78b0426ea6a96b8b5fc",
+      "dispatchLogIndex": 1,
+      "deliveryTx": "0xea511df6f4a8b46f0c6b4f0c347c7caa33f163191d25ecc33007ef0c14ea3a5e",
+      "method": "onPoolRisk",
+      "tickets": 0,
+      "gasLimit": "750000",
+      "gasUsed": "215733",
+      "status": "success"
+    },
+    {
+      "dispatchTx": "0xc085b5ee8e54e63c571fe015b45b09fbf1961f485a6d55a16fd4e103da564185",
+      "dispatchLogIndex": 1,
+      "deliveryTx": "0x603f9ed6cbccd1c280bd70cdddf55545753084c23bef63eac1fb13534c0b4325",
+      "method": "onPoolRisk",
+      "tickets": 0,
+      "gasLimit": "750000",
+      "gasUsed": "255485",
+      "status": "success"
+    }
+  ],
+  "deploymentVerification": {
+    "runId": "run-004b",
+    "dataSource": "SIMULATED",
+    "vault": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+    "router": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+    "sentinel": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "primaryGuardian": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "runtime": [
+      {
+        "chainId": 84532,
+        "label": "vault",
+        "address": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+        "block": "21",
+        "blockHash": "0x4cd0f6fa3f5e20f968c9c6bf7ca817b0ee519473bfb9775f2cae2fd5705c69ec",
+        "codeHash": "0x0ac967ae369715288fcce80d739f56ddf12fec26e8527851b163bcd6ec8a3ef6",
+        "byteSize": 24534
+      },
+      {
+        "chainId": 84532,
+        "label": "router",
+        "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "block": "21",
+        "blockHash": "0x4cd0f6fa3f5e20f968c9c6bf7ca817b0ee519473bfb9775f2cae2fd5705c69ec",
+        "codeHash": "0x6725ff8f9a9c068a56fe5a3330c146acb042bd52d91d58fdd333dd00814dd353",
+        "byteSize": 22313
+      },
+      {
+        "chainId": 5318007,
+        "label": "sentinel",
+        "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "block": "7",
+        "blockHash": "0x3fffd12f5767facead8b9fab4c6cc02fcbd1144141d5dca7d61a0689b61167c7",
+        "codeHash": "0x709c61010065e2cf1d9d851f2990f7ae0f741140016046892f49cce27953139a",
+        "byteSize": 12459
+      },
+      {
+        "chainId": 5318007,
+        "label": "primaryGuardian",
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "block": "7",
+        "blockHash": "0x3fffd12f5767facead8b9fab4c6cc02fcbd1144141d5dca7d61a0689b61167c7",
+        "codeHash": "0x9dce4cadfeaa5a0aaabb804a96374c36708f5f1a3c0a55c2f23b7ffa66bcfb72",
+        "byteSize": 18882
+      },
+      {
+        "chainId": 1301,
+        "label": "originPool",
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "block": "2",
+        "blockHash": "0x68a48f18ebe771995afc11ec47df92620e0db504b796522089742e386b0be5f9",
+        "codeHash": "0x99507823e868080bfdb26f77927f00985f21a26b98564151e0ea8e971f619987",
+        "byteSize": 1133
+      },
+      {
+        "chainId": 1301,
+        "label": "originVesting",
+        "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "block": "2",
+        "blockHash": "0x68a48f18ebe771995afc11ec47df92620e0db504b796522089742e386b0be5f9",
+        "codeHash": "0x3be6412bdeb02bdd1f0cacab69d18378ac0b8bc25837adee027cd9fbf1c2093d",
+        "byteSize": 550
+      }
+    ],
+    "bindings": [
+      {
+        "address": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+        "method": "registry",
+        "observed": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9"
+      },
+      {
+        "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "method": "vault",
+        "observed": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9"
+      },
+      {
+        "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "method": "_CALLBACK_SENDER",
+        "observed": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+      },
+      {
+        "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "method": "_SERVICE_PROVIDER",
+        "observed": "0x476F44b11F5C942c58f4c8E3d0300E5710743585"
+      },
+      {
+        "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+        "method": "sentinel",
+        "observed": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+      },
+      {
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "method": "vault",
+        "observed": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9"
+      },
+      {
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "method": "registry",
+        "observed": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9"
+      },
+      {
+        "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "method": "router",
+        "observed": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9"
+      },
+      {
+        "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "method": "vault",
+        "observed": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9"
+      },
+      {
+        "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "method": "callbackGas",
+        "observed": "500000"
+      },
+      {
+        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "method": "callbackGas",
+        "observed": "750000"
+      }
+    ]
+  },
+  "settled": [
+    {
+      "id": "1",
+      "version": 1,
+      "status": 6,
+      "claimTx": "0xefb83689a32744273bf9afab4293f7a4aa5eee579e3e7fd47330862a715dc585",
+      "claimedInputRaw": "120000000",
+      "claimedOutputRaw": "0",
+      "idleShares": "0",
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0"
+    },
+    {
+      "id": "2",
+      "version": 1,
+      "status": 6,
+      "claimTx": "0x7ad718b5e7df352559ca2e36f9dfcfd3fda47e1b649b233acf1400800c81af14",
+      "claimedInputRaw": "100000000",
+      "claimedOutputRaw": "9958044859424986",
+      "idleShares": "0",
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0"
+    },
+    {
+      "id": "3",
+      "version": 1,
+      "status": 6,
+      "claimTx": "0x85754563918861c887d63f3b07c0fd17aab8faf395dcaeb02765b82d61c87108",
+      "claimedInputRaw": "110000000",
+      "claimedOutputRaw": "4977532900900798",
+      "idleShares": "0",
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0"
+    }
+  ],
+  "payers": [
+    {
+      "payer": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "debt": "0"
+    },
+    {
+      "payer": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "debt": "0"
+    },
+    {
+      "payer": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "debt": "0"
+    }
+  ],
+  "terminalPayers": 3
+}

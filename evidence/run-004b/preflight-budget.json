@@ -1,0 +1,212 @@
+{
+  "runId": "run-004b",
+  "dataSource": "ESTIMATED",
+  "decision": "STOP_BEFORE_BROADCAST",
+  "broadcastCount": 0,
+  "sampledAtUtc": "2026-11-29T23:33:39.098204+00:00",
+  "threeChainFinalizedPreflight": [
+    {
+      "chainId": 1301,
+      "provider": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+      "errors": [],
+      "wallets": [
+        {
+          "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+          "balanceWei": "21999257032849973",
+          "targetWei": "20000000000000000",
+          "shortfallWei": "0"
+        }
+      ],
+      "latest": "69142752",
+      "finalized": "69141042",
+      "balanceBlock": {
+        "number": "69141042",
+        "hash": "0xa4339746656198e110d7ac7d7cb3d875ff4543ed02643f8c9d6fb862d53d37ba",
+        "timestamp": "1795993470"
+      },
+      "codeBytes": 218,
+      "historicalBlock": "69140018",
+      "historicalDebt": "0",
+      "ready": true,
+      "finalizedSignerNonce": 4,
+      "dataSource": "ONCHAIN_LIVE"
+    },
+    {
+      "chainId": 84532,
+      "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "errors": [],
+      "wallets": [
+        {
+          "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+          "balanceWei": "71629616062556126",
+          "targetWei": "50000000000000000",
+          "shortfallWei": "0"
+        }
+      ],
+      "latest": "65366557",
+      "finalized": "65359121",
+      "balanceBlock": {
+        "number": "65359121",
+        "hash": "0xc011e5729339878e243a61f149855883ce5da6a7305b5bc7c2363a50dc6d2920",
+        "timestamp": "1795993693"
+      },
+      "codeBytes": 218,
+      "historicalBlock": "65358097",
+      "historicalDebt": "0",
+      "ready": true,
+      "finalizedSignerNonce": 72,
+      "dataSource": "ONCHAIN_LIVE"
+    },
+    {
+      "chainId": 5318007,
+      "provider": "0x8888888888888888888888888888888888888888",
+      "errors": [],
+      "wallets": [
+        {
+          "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+          "balanceWei": "3371014719992008188",
+          "targetWei": "500000000000000000",
+          "shortfallWei": "0"
+        }
+      ],
+      "latest": "9572450",
+      "finalized": "9572449",
+      "balanceBlock": {
+        "number": "9572449",
+        "hash": "0x0ffeb01550b74ad970c30c70817086f4e50d0a1338b1dc593ee5ed238dff59db",
+        "timestamp": "1795995179"
+      },
+      "codeBytes": 239,
+      "historicalBlock": "9571425",
+      "historicalDebt": "0",
+      "ready": true,
+      "finalizedSignerNonce": 30,
+      "dataSource": "ONCHAIN_LIVE"
+    }
+  ],
+  "authorizedCapsWei": {
+    "1301": "2000000000000000",
+    "84532": "35000000000000000",
+    "5318007": "3100000000000000000"
+  },
+  "lasnaTariff": {
+    "chainId": 5318007,
+    "block": 9572487,
+    "provider": "0x8888888888888888888888888888888888888888",
+    "gasPrice": 100000000000,
+    "extraGas": 100000,
+    "coefficientPer1000": 1000
+  },
+  "timing": {
+    "baseSafeAtSample": {
+      "blockNumber": 65365773,
+      "blockHash": "0x03502d4e5960439155858e48b58d1e2af180a332999b9fda06539e46401bcc39",
+      "timestamp": 1795995023
+    },
+    "baseLatestAtSample": {
+      "blockNumber": 65366965,
+      "blockHash": "0x67cf7f5565d9fe58bf0ce74696cface5c0864914225133165e5a0f5ce1246056",
+      "timestamp": 1795995261
+    },
+    "safeLagSeconds": 238,
+    "cron100BoundarySamples": [
+      {
+        "blockNumber": 9566100,
+        "blockHash": "0xc2fb31fc152705c03c4ed144109971d09ad28607adf2aaeed481be6679a51ab8",
+        "timestamp": 1795988268
+      },
+      {
+        "blockNumber": 9569300,
+        "blockHash": "0xfad442faed0e4ff53ae8875dce340168a718faef3c9d17a0e3524975db3440d3",
+        "timestamp": 1795991744
+      },
+      {
+        "blockNumber": 9572500,
+        "blockHash": "0xa01ddf7708d24f3a2aa4d4dca752ed26f55c8563c49286a792270b8dfc19e269",
+        "timestamp": 1795995234
+      }
+    ],
+    "ticksPerStrategySlot": 32,
+    "secondsPer32Ticks": [
+      3476,
+      3490
+    ]
+  },
+  "historicalIdleCronCalibration": {
+    "runId": "run-004",
+    "dataSource": "ONCHAIN_LIVE",
+    "chainId": 5318007,
+    "payer": "0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5",
+    "provider": "0x8888888888888888888888888888888888888888",
+    "method": "reserves(address) at h-1 and h",
+    "samples": [
+      {
+        "blockNumber": 9466801,
+        "blockHash": "0x6c3e27bc2171708d2b5394c9d11c786f4f25f8d8cd9fd0cfe75000fb23ee48e0",
+        "beforeWei": "702215500000000000",
+        "afterWei": "686405800000000000"
+      },
+      {
+        "blockNumber": 9466901,
+        "blockHash": "0xb15e46cb9e619dce05b8c61e771833f2f30ec062cbdff2926c85cab0228dd3fa",
+        "beforeWei": "686405800000000000",
+        "afterWei": "670596100000000000"
+      },
+      {
+        "blockNumber": 9467001,
+        "blockHash": "0xf4ab6b4eae222c7b99995396f1bfee380e3f1611ba2fe0b200c69f91fce32604",
+        "beforeWei": "670596100000000000",
+        "afterWei": "654786400000000000"
+      }
+    ],
+    "debitPerTickWei": "15809700000000000"
+  },
+  "lasnaQuote": {
+    "directSignerHistoryWei": "1046377200002965731",
+    "directBasis": "evidence/run-004/cost-ledger.json directSignerFeesByStageWei, same gas price; used as proxy for deployment, funding and operator actions",
+    "simulatedDeliveryCount": 63,
+    "simulatedReceiptGas": "9992056",
+    "modelledServiceWei": "1629205600000000000",
+    "serviceBasis": "004B SIMULATED local delivery receipt gas plus current Lasna extraGas, priced at the observed tariff; excludes public timing slippage. Mock and public billed gas can differ.",
+    "idealScheduleWei": "2675582800002965731",
+    "extraTicksScenario": 32,
+    "extraWaitWei": "505910400000000000",
+    "oneAdditionalRotationWei": "3181493200002965731",
+    "overAuthorizedCapWei": "81493200002965731",
+    "exclusions": [
+      "unspent closing payer deposits",
+      "additional rotations or retries beyond this scenario"
+    ],
+    "depositTreatment": "service is paid from deposits; unused deposit is additional gross outflow. Spent deposits are not added again."
+  },
+  "actualRun004b": {
+    "spentWei": {
+      "1301": "0",
+      "84532": "0",
+      "5318007": "0"
+    },
+    "roundsAttempted": 0,
+    "deployedPayers": 0,
+    "finalizedClose": null
+  },
+  "rollupPlanningEstimates": {
+    "1301": {
+      "historicalDirectSignerGas": 575489,
+      "observedGasPriceWei": "1500000",
+      "historicalL1FeesWei": "455222074538",
+      "payerDepositWei": "0",
+      "branchCOwnerStipendWei": "0",
+      "planningSubtotalWei": "1318455574538",
+      "basis": "Run 004 direct gas units repriced at sampled RPC gas price, historical L1 fees. Base uses prior gross proxy deposit and full independent owner stipend. Fee variability and extra retries are unpriced."
+    },
+    "84532": {
+      "historicalDirectSignerGas": 22333055,
+      "observedGasPriceWei": "6000000",
+      "historicalL1FeesWei": "12505295195697",
+      "payerDepositWei": "200000000000000",
+      "branchCOwnerStipendWei": "3000000000000000",
+      "planningSubtotalWei": "3346503625195697",
+      "basis": "Run 004 direct gas units repriced at sampled RPC gas price, historical L1 fees. Base uses prior gross proxy deposit and full independent owner stipend. Fee variability and extra retries are unpriced."
+    }
+  }
+}

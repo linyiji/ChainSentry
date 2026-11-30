@@ -1,0 +1,19 @@
+No files changed, compilation skipped
+Script ran successfully.
+Gas used: 553749
+
+== Logs ==
+  chain 84532
+  block 62617166
+  provider 0x476F44b11F5C942c58f4c8E3d0300E5710743585
+  payer 0x3C120b65E5CD6cDBeB9dDcB0741665F0b6a1fEa6
+  native balance 0
+  reserves 4998952679000000
+  debt 0
+  chain 5318007
+  block 9063409
+  provider 0x8888888888888888888888888888888888888888
+  payer 0xdAE6d3b4CfF63d448F6f0EEf34B2741EF351E3E0
+  native balance 85885900000000000
+  reserves 0
+  debt 0

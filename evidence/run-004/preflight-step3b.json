@@ -1,0 +1,78 @@
+{
+  "dataSource": "ONCHAIN_LIVE",
+  "observedAt": "2026-11-28T14:01:08.612124+00:00",
+  "chains": [
+    {
+      "chainId": 1301,
+      "provider": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+      "errors": [],
+      "wallets": [
+        {
+          "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+          "balanceWei": "22000000000000000",
+          "targetWei": "20000000000000000",
+          "shortfallWei": "0"
+        }
+      ],
+      "latest": "69022031",
+      "finalized": "69020322",
+      "balanceBlock": {
+        "number": "69020322",
+        "hash": "0x600dcb58cecd785e9d191379e70b919c40d5c3aa5b0adf9a06922570aaa03b71",
+        "timestamp": "1795872750"
+      },
+      "codeBytes": 218,
+      "historicalBlock": "69019298",
+      "historicalDebt": "0",
+      "ready": true
+    },
+    {
+      "chainId": 84532,
+      "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "errors": [],
+      "wallets": [
+        {
+          "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+          "balanceWei": "56949333900925531",
+          "targetWei": "50000000000000000",
+          "shortfallWei": "0"
+        }
+      ],
+      "latest": "64762954",
+      "finalized": "64756544",
+      "balanceBlock": {
+        "number": "64756544",
+        "hash": "0x30b70439ed5cedf817658bf85337f2635fc0bf4ab39f3c97a0218dffdd8e32f6",
+        "timestamp": "1795873177"
+      },
+      "codeBytes": 218,
+      "historicalBlock": "64755520",
+      "historicalDebt": "0",
+      "ready": true
+    },
+    {
+      "chainId": 5318007,
+      "provider": "0x8888888888888888888888888888888888888888",
+      "errors": [],
+      "wallets": [
+        {
+          "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+          "balanceWei": "1997391919994973919",
+          "targetWei": "500000000000000000",
+          "shortfallWei": "0"
+        }
+      ],
+      "latest": "9461129",
+      "finalized": "9461128",
+      "balanceBlock": {
+        "number": "9461128",
+        "hash": "0xcaa7392158b5c189d34b672b153c45d1e21e8d86e00d7013af5f0df8dc7878d7",
+        "timestamp": "1795874459"
+      },
+      "codeBytes": 239,
+      "historicalBlock": "9460104",
+      "historicalDebt": "0",
+      "ready": true
+    }
+  ]
+}

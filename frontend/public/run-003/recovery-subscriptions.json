@@ -1,0 +1,89 @@
+{
+  "tool": "list_subscriptions",
+  "network": "lasna",
+  "verdict": "OK_SUBSCRIBED",
+  "confidence": "proven",
+  "summary": "1 active subscription(s).",
+  "findings": [
+    {
+      "stage": "subscription",
+      "verdict": "OK_SUBSCRIBED",
+      "confidence": "proven",
+      "summary": "1 filter(s) include this contract: 1 active, 0 inactive.",
+      "evidence": [
+        {
+          "kind": "rnk_getFilters",
+          "ref": "0x5d5c04ea0b2666cddca52c6d3ec44725",
+          "note": "active: {\"chain\":\"Base Sepolia (84532)\",\"contract\":\"0xd9A4A9826384B8366c5599FECF2BAda30B98bDBe\",\"topic0\":\"0xa9175241f844529e38609be3f1911aad61413e0650cfc8cf15c801a77028f09b\",\"topic1\":\"any\",\"topic2\":\"any\",\"topic3\":\"any\"}"
+        }
+      ]
+    }
+  ],
+  "fix": [],
+  "limits": [],
+  "data": {
+    "filtersVersion": 12726,
+    "totalFilters": 7576,
+    "subscriptions": [
+      {
+        "filterId": "0x5d5c04ea0b2666cddca52c6d3ec44725",
+        "active": true,
+        "chain": "Base Sepolia (84532)",
+        "contract": "0xd9A4A9826384B8366c5599FECF2BAda30B98bDBe",
+        "topic0": "0xa9175241f844529e38609be3f1911aad61413e0650cfc8cf15c801a77028f09b",
+        "topic1": "any",
+        "topic2": "any",
+        "topic3": "any"
+      }
+    ],
+    "subscriptionsTotal": 1,
+    "subscriptionsTruncated": false,
+    "history": [
+      {
+        "kind": "Unsubscribe",
+        "block": 9069402,
+        "tx": "0xc422ad49c89189dc007721b513a6cb0b4176396e50141ac731230abbfbb0cfe2",
+        "filterId": "0xf74c7d802fb5750b736ed794c8068a0a"
+      },
+      {
+        "kind": "Unsubscribe",
+        "block": 9069402,
+        "tx": "0xc422ad49c89189dc007721b513a6cb0b4176396e50141ac731230abbfbb0cfe2",
+        "filterId": "0x1dc757fe8a8cd4eaf11694115b9f6913"
+      },
+      {
+        "kind": "Unsubscribe",
+        "block": 9069402,
+        "tx": "0xc422ad49c89189dc007721b513a6cb0b4176396e50141ac731230abbfbb0cfe2",
+        "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9068205,
+        "tx": "0x531abdab97f3861848feda79d1366795a8091c836ece6673b0fdc09cc3bccede",
+        "filterId": "0xf74c7d802fb5750b736ed794c8068a0a"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9068205,
+        "tx": "0x531abdab97f3861848feda79d1366795a8091c836ece6673b0fdc09cc3bccede",
+        "filterId": "0x1dc757fe8a8cd4eaf11694115b9f6913"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9068205,
+        "tx": "0x531abdab97f3861848feda79d1366795a8091c836ece6673b0fdc09cc3bccede",
+        "filterId": "0x735f6a6aa93f6d26e12d13fb76b4fd7c"
+      },
+      {
+        "kind": "Subscribe",
+        "block": 9068112,
+        "tx": "0x3760bca30361495e90f191599225e43b2fa6f57ba49705a36572376f05fe8067",
+        "filterId": "0x5d5c04ea0b2666cddca52c6d3ec44725"
+      }
+    ],
+    "historyTotal": 7,
+    "historyTruncated": false,
+    "rpcRequests": 2
+  }
+}
