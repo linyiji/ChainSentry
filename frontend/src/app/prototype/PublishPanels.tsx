@@ -1,11 +1,13 @@
 import { explorerHref } from "./explorer";
 import { Custody } from "./Forensics";
-import { Localized } from "./locale";
-import { useState } from "react";
+import { useCopy, Localized } from "./locale";
+import type { HealthResult } from "../../lib/api-contracts";
+import { callApi } from "../../lib/api-client";
+import { useEffect, useState } from "react";
 import { executeOrder } from "../../lib/product-session";
 import type { StrategyRecord } from "../../lib/sentinel-types";
 import { run004 } from "../../lib/run004-evidence";
-import { DEPLOYED_CONTRACTS } from "../../lib/workstation-deployment";
+
 import { networks } from "../../lib/network";
 import vectors from "../../frozen/contracts/artifacts-v2/policy-vectors.json";
 import {
@@ -15,10 +17,23 @@ import {
 } from "./publication";
 import { quantity, roleName, update, useSession } from "./model";
 import { routeLabel } from "./trade-context";
+import { LivePublication } from "./LivePublication";
+import type { Address } from "viem";
 import { Sign } from "./Sign";
 
 const stringValue = (_: string, v: unknown) =>
   typeof v === "bigint" ? v.toString() : v;
+function CustodyNote() {
+  const t = useCopy();
+  return (
+    <p className="ws-custody-note">
+      {t(
+        "本金仅存于 Base 非托管金库。无需向 Unichain 或 Lasna 转币，协议的 Lasna 账户承担跨链哨兵费用。",
+        "Principal stays in the non-custodial Base vault. Users need no funds on Unichain or Lasna. The protocol’s Lasna accounts pay the cross-chain sentinel fees.",
+      )}
+    </p>
+  );
+}
 export function AIBadge() {
   return <span className="ws-ai">AI</span>;
 }
@@ -226,6 +241,7 @@ export function PublishPanel({
           <section className="ws-panel">
             <button onClick={back}>← 返回配置</button>
             <h2>选择策略执行方式</h2>
+            <CustodyNote />
             <p>
               {strategy.inSym} → {strategy.outSym} ·{" "}
               {strategy.draftSnapshot!.amount} {strategy.inSym} ·{" "}
@@ -257,7 +273,7 @@ export function PublishPanel({
                 }}
               >
                 <b>实际投入</b>
-                <small>预检部署步骤与合约身份。当前签名锁定。</small>
+                <small>检查部署状态、签名权限与真实执行池。</small>
               </button>
             </div>
           </section>
@@ -269,12 +285,36 @@ export function PublishPanel({
 }
 export function DeploymentReview({
   terms: t,
+  onSandbox,
+  testnet,
+  account,
   back,
 }: {
   terms: DeploymentTerms;
+  onSandbox: () => void;
+  testnet: boolean;
+  account?: Address;
   back: () => void;
 }) {
-  const completed = run004.rounds.filter((r) => r.complete).length;
+  const copy = useCopy();
+  const [health, setHealth] = useState<HealthResult | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    callApi("/api/health/onchain", undefined, controller.signal)
+      .then((result) => {
+        if (!controller.signal.aborted) setHealth(result);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setUnavailable(true);
+      });
+    return () => controller.abort();
+  }, []);
+  const primary = health?.lasnaContracts.primaryGuardian;
+  const gas = (value: number | null) =>
+    value === null
+      ? copy("待核验", "unverified")
+      : value.toLocaleString("en-US");
   const contracts = [
     ["Base 金库", run004.vault, networks.baseSepolia],
     ["Base 风控路由", run004.router, networks.baseSepolia],
@@ -288,6 +328,58 @@ export function DeploymentReview({
           <section className="ws-panel">
             <button onClick={back}>← 返回</button>
             <h2>实际投入 · 上链检核</h2>
+            <CustodyNote />
+            {!health?.signingAllowed && (
+              <div className="ws-upgrade">
+                <button className="ws-primary" onClick={onSandbox}>
+                  {copy("一键体验沙盒演示", "Play sandbox demo")} →
+                </button>
+                <details>
+                  <summary>
+                    {copy("公网升级状态", "Public upgrade status")} ·{" "}
+                    {health
+                      ? copy("签名锁定", "Signing locked")
+                      : unavailable
+                        ? copy("暂时无法读取", "Service unavailable")
+                        : copy("正在核验", "Checking")}
+                  </summary>
+                  {health && (
+                    <>
+                      <p>
+                        {health.releaseStatus} ·{" "}
+                        {copy(
+                          "以下项目需通过才能开放签名。",
+                          "Signing opens when all release checks pass.",
+                        )}
+                      </p>
+                      {primary && (
+                        <p>
+                          Primary callback gas · {copy("实测", "Observed")}{" "}
+                          {gas(primary.callbackGasLimit)} →{" "}
+                          {copy("目标", "Target")}{" "}
+                          {gas(primary.expectedCallbackGasLimit)}
+                        </p>
+                      )}
+                      <ul aria-label={copy("签名锁定原因", "Signing blockers")}>
+                        {health.blockingReasons.map((reason) => (
+                          <li key={reason}>
+                            <code>{reason}</code>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {!health && (
+                    <p>
+                      {copy(
+                        "核验完成前可先在本地体验双策略对照。",
+                        "Explore the local two-policy scenario while the public checks are unavailable or pending.",
+                      )}
+                    </p>
+                  )}
+                </details>
+              </div>
+            )}
             <p>
               {t.input} → {t.output} · {t.pool} · {roleName(t.owner)}
             </p>
@@ -324,26 +416,34 @@ export function DeploymentReview({
           <Custody />
           <section className="ws-panel">
             <h2>部署流水线</h2>
-            <ol className="ws-flow">
-              {[
-                "授权投入代币",
-                "创建金库策略",
-                "从建仓回执解析策略 ID",
-                "绑定跨链哨兵观察源",
-              ].map((a) => (
-                <li key={a}>
-                  {a}
-                  <small>待执行</small>
-                </li>
-              ))}
-            </ol>
-            <p>
-              {run004.status} · 公网完整通过 {completed}/3。签名开放要求 3/3
-              finalized，后续 DCA 与软跳过预算仍待 750k 回调 gas 公网复测。
-            </p>
-            <button disabled>
-              {DEPLOYED_CONTRACTS.ready ? "原型仅检核" : "V2.2 实盘签名已锁定"}
-            </button>
+            {!testnet && (
+              <ol className="ws-flow">
+                {[
+                  "授权投入代币",
+                  "创建金库策略",
+                  "绑定 Base 观察源",
+                  "核验 Lasna 订阅",
+                ].map((a) => (
+                  <li key={a}>
+                    {a}
+                    <small>待执行</small>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {testnet ? (
+              <LivePublication
+                key={
+                  (account || "") + t.corePolicyHash + t.crossChainBundleHash
+                }
+                terms={t}
+                health={health}
+                setHealth={setHealth}
+                account={account}
+              />
+            ) : (
+              <p>切换顶部钱包模式至 Base Sepolia 测试网以查看签发流程。</p>
+            )}
           </section>
           <section className="ws-panel">
             <h2>Run 004 已部署合约</h2>

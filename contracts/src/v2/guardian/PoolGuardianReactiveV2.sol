@@ -115,6 +115,23 @@ contract PoolGuardianReactiveV2 is AbstractReactive, Ownable {
         cron = _spec(block.chainid, emitter, topic);
     }
 
+    address public attachOperator;
+    event AttachOperatorChanged(address indexed operator);
+
+    function setAttachOperator(address operator) external onlyOwner {
+        attachOperator = operator;
+        emit AttachOperatorChanged(operator);
+    }
+
+    // Membership and version are authoritative only after the Base StrategyControl event.
+    function syncAttachedPool(uint256 id, uint32 version) external {
+        require(msg.sender == attachOperator && staticProvisioning);
+        Member storage member = members[id];
+        require(member.active && member.version == version && member.pair != address(0));
+        require(!waters[member.pair].feedSuspended);
+        _pair(member.pair, true);
+    }
+
     function bind(address origin, address destination) external onlyOwner {
         require(vault == address(0) && origin != address(0) && destination != address(0));
         vault = origin;

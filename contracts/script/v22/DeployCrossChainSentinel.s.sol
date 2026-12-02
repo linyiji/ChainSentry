@@ -32,6 +32,16 @@ contract DeployCrossChainSentinel is SpikeScript {
         vm.stopBroadcast();
     }
 
+    function configureOperators(CrossChainSentinelReactive s, PoolGuardianReactiveV2 g, address operator) public {
+        require(block.chainid == lasnaChain() && operator != address(0) && operator != s.owner() && operator != g.owner());
+        require(g.callbackGas() == primaryGasLimit() && s.callbackGas() == gasLimit());
+        vm.startBroadcast();
+        s.setAttachOperator(operator);
+        g.setAttachOperator(operator);
+        vm.stopBroadcast();
+        require(s.attachOperator() == operator && g.attachOperator() == operator);
+    }
+
     function base(address sentinel, address guardian) public returns (SentinelSignalRouter r, SentinelVault v) {
         require(block.chainid == baseChain() && proxy().code.length > 0 && sentinel != guardian);
         vm.startBroadcast();

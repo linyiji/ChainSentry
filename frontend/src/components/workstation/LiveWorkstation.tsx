@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getAddress, type Address } from "viem";
 import { pair, guardian, weth } from "../../lib/network";
+import { callApi } from "../../lib/api-client";
 import { message } from "../../lib/client";
 import { DEPLOYED_CONTRACTS as dep } from "../../lib/workstation-deployment";
 import {
@@ -71,6 +72,9 @@ export function LiveWorkstation() {
         disabled={!account || !ready || busy}
         onClick={() =>
           run(async () => {
+            if(["approve","create","bind"].includes(op)){
+              const health=await callApi("/api/health/onchain",undefined);if(!health.signingAllowed)throw Error(health.blockingReasons.join(" · "));
+            }
             const r = await liveOperation(
               account!,
               op,

@@ -413,7 +413,7 @@ export function Builder({
                 </small>
               </>
             )}
-            <p>{stop || "发布后可选择模拟运行、压力测试或实际投入检核。"}</p>
+            <p>{stop || "发布草案后，可选择沙盒测试或 Base Sepolia 上链检核。"}</p>
             <button
               className="ws-primary"
               disabled={!q || !!stop}

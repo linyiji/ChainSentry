@@ -11,6 +11,25 @@ contract ProvisioningTest is V2Fixture {
         enable();
     }
 
+    function testPrimaryOperatorCanOnlySyncActiveCurrentMembers() public {
+        uint256 id = create(ORDER * 8);
+        address delegate = makeAddr("primary operator");
+        guardian.setAttachOperator(delegate);
+        vm.startPrank(delegate);
+        guardian.syncAttachedPool(id, 1);
+        vm.expectRevert();
+        guardian.syncAttachedPool(id, 2);
+        vm.expectRevert();
+        guardian.deprovisionCron();
+        vm.expectRevert();
+        guardian.setAttachOperator(delegate);
+        vm.stopPrank();
+        guardian.setAttachOperator(address(0));
+        vm.expectRevert();
+        vm.prank(delegate);
+        guardian.syncAttachedPool(id, 1);
+    }
+
     function testColdStartWithYieldWithin675000Gas() public {
         vm.recordLogs();
         uint256 id = vault.createStrategy(p, ORDER * 8);

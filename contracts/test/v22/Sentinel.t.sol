@@ -97,6 +97,51 @@ contract SentinelTest is V2Fixture {
         assertEq(uint256(health(b).account.status), uint256(Status.ACTIVE));
     }
 
+    function testAttachOperatorCanOnlyAttach() public {
+        uint256 id = create(ORDER * 4);
+        WatchedSource[] memory sources = new WatchedSource[](1);
+        sources[0] = spec(0, 2, 1500);
+        bytes32 core = vault.computePolicyHash(vault.getStrategyParams(id));
+        address operator = makeAddr("attach operator");
+        vm.expectRevert(bytes("attach authority"));
+        vm.prank(operator);
+        sentinel.attach(id, 1, core, sources);
+        sentinel.setAttachOperator(operator);
+        vm.startPrank(operator);
+        sentinel.attach(id, 1, core, sources);
+        vm.expectRevert();
+        sentinel.detach(id);
+        vm.expectRevert();
+        sentinel.setAttachOperator(operator);
+        vm.stopPrank();
+        sentinel.setAttachOperator(address(0));
+        vm.expectRevert(bytes("attach authority"));
+        vm.prank(operator);
+        sentinel.attach(id, 2, core, sources);
+    }
+
+    function testRun005SamePoolDifferentialDrain() public {
+        originChain = vm.parseJsonUint(vm.readFile("../config/networks.json"), ".unichainSepolia.chainId");
+        uint256 strict = create(ORDER * 4);
+        uint256 relaxed = create(ORDER * 4);
+        attach(strict, spec(0, 2, 1500));
+        attach(relaxed, spec(0, 2, 3500));
+        uint256 before = sys.requests();
+        vm.chainId(originChain);
+        vm.recordLogs();
+        originPool.drain();
+        Vm.Log[] memory logs = vm.getRecordedLogs();
+        assertEq(logs.length, 1);
+        deliver(fromEvent(logs[0]));
+        assertEq(sys.requests(), before + 1);
+        forward();
+        assertEq(uint256(health(strict).account.status), uint256(Status.PAUSED_RISK));
+        tick(strict, uint64(strict % 32));
+        tick(relaxed, uint64(relaxed % 32));
+        assertEq(health(strict).account.spent, 0);
+        assertEq(health(relaxed).account.spent, ORDER);
+    }
+
     function testMintGuardAndProxyAuthorization() public {
         uint256 id = create(ORDER * 4);
         WatchedSource memory s = spec(3, 2, 1000);

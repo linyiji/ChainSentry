@@ -1,7 +1,7 @@
 import { getAddress, formatEther } from "viem";
 import { client, creditAbi } from "../../../core/adapters/rpc";
 import { networks } from "../../../lib/network";
-import { run004 } from "../../../lib/run004-evidence";
+import observed from "../../../frozen/evidence/current.json";
 export const dynamic = "force-dynamic";
 export async function GET() {
   const rows = await Promise.all(
@@ -11,10 +11,10 @@ export async function GET() {
           base ? chain.callbackProxy : chain.systemContract,
         );
       const names = base
-        ? [["Base Router", run004.router]]
+        ? [["Base Router", observed.router]]
         : [
-            ["Primary Guardian", run004.primaryGuardian],
-            ["Sentinel shard", run004.sentinel],
+            ["Primary Guardian", observed.primaryGuardian],
+            ["Sentinel shard", observed.sentinel],
           ];
       const c = client(
         process.env[chain.rpcEnv] ||

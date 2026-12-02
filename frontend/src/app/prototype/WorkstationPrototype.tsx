@@ -2,6 +2,7 @@
 import { Localized, Locale, LocaleSwitch, useLanguage } from "./locale";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { DifferentialDemo } from "./DifferentialDemo";
 import { AgentInfrastructure, DeploymentReview } from "./PublishPanels";
 import type { DeploymentTerms } from "./publication";
 import {
@@ -18,6 +19,10 @@ import { Simulation, SimProof } from "./Simulation";
 import { Registry, Sentinel } from "./Registry";
 import { Statements, Archive } from "./Statements";
 import { Wallet, Safety } from "./Drawers";
+import { useWalletAccount } from "./WalletAccount";
+import { networks } from "../../lib/network";
+import { callApi } from "../../lib/api-client";
+import { TestnetStatus } from "./TestnetStatus";
 import { Live } from "./Live";
 import { target, roleAddress, roleName, useSession, update } from "./model";
 const sections = [
@@ -103,12 +108,17 @@ export function WorkstationPrototype() {
     [arc, chooseArc] = useState(0),
     [review, setReview] = useState<DeploymentTerms | null>(null),
     [overlay, open] = useState<Overlay>(null);
+  const wallet = useWalletAccount();
+  const [demo, setDemo] = useState(false);
+  const [testnet, setTestnet] = useState(false);
+  const [walletError, setWalletError] = useState("");
   const pane = useRef<HTMLElement>(null),
     group = sections.find((g) => g.items.some((x) => x[0] === view))!,
     title = views.find((x) => x[0] === view)![1];
   const modelView = ["create", "pools", "drill"].includes(view),
     currentSource = modelView ? "sim" : s.source;
   function navigate(v: string) {
+    setDemo(false);
     setReview(null);
     go(v);
     open(null);
@@ -161,11 +171,20 @@ export function WorkstationPrototype() {
     setReview(terms);
     window.scrollTo(0, 0);
   }
+  function openDemo() {
+    setTestnet(false);
+    navigate("drill");
+    setDemo(true);
+  }
   function content() {
+    if (view === "drill" && demo && !testnet)
+      return <DifferentialDemo close={() => navigate("drill")} />;
     if (view === "create")
       return (
         <Builder review={inspect} go={navigate} wallet={() => open("wallet")} />
       );
+    if (testnet && ["overview", "sentinel", "strategies"].includes(view))
+      return <TestnetStatus />;
     if (view === "pools") return <Registry go={navigate} />;
     if (view === "ledger")
       return <Statements go={navigate} live={live("ledger")} />;
@@ -233,14 +252,75 @@ export function WorkstationPrototype() {
                     ))}
                   </select>
                 </label>
-                <button onClick={() => open("wallet")}>
-                  {s.walletConnected
-                    ? roleName(s.walletRole) +
-                      " · " +
-                      roleAddress(s.walletRole) +
-                      " · 模拟"
-                    : "连接钱包 · 模拟"}
-                </button>
+                <select
+                  aria-label="钱包模式"
+                  value={testnet ? "live" : "sandbox"}
+                  onChange={(e) => {
+                    setDemo(false);
+                    setTestnet(e.target.value === "live");
+                  }}
+                >
+                  <option value="sandbox">沙盒模拟</option>
+                  <option value="live">Base Sepolia 测试网</option>
+                </select>
+                {testnet ? (
+                  <button
+                    onClick={async () => {
+                      try {
+                        setWalletError("");
+                        await wallet.connect();
+                        await window.ethereum?.request({
+                          method: "wallet_switchEthereumChain",
+                          params: [
+                            {
+                              chainId:
+                                "0x" +
+                                networks.baseSepolia.chainId.toString(16),
+                            },
+                          ],
+                        });
+                        await wallet.refresh();
+                      } catch {
+                        setWalletError("请在钱包中切换至 Base Sepolia");
+                      }
+                    }}
+                  >
+                    {wallet.identity.address || "连接测试钱包"}
+                  </button>
+                ) : (
+                  <button onClick={() => open("wallet")}>
+                    {s.walletConnected
+                      ? roleName(s.walletRole) +
+                        " · " +
+                        roleAddress(s.walletRole) +
+                        " · 模拟"
+                      : "连接钱包 · 模拟"}
+                  </button>
+                )}
+                {testnet && wallet.identity.address && (
+                  <button
+                    onClick={async () => {
+                      try {
+                        if (!wallet.identity.address) return;
+                        const b = await callApi("/api/faucet", {
+                          recipient: wallet.identity.address,
+                        });
+                        setWalletError("领水交易 " + b.txHash);
+                      } catch (e) {
+                        setWalletError(
+                          e instanceof Error ? e.message : "领水请求失败",
+                        );
+                      }
+                    }}
+                  >
+                    领取测试 mUSDC
+                  </button>
+                )}
+                {testnet && (walletError || wallet.identity.notice) && (
+                  <small role="status">
+                    {walletError || wallet.identity.notice}
+                  </small>
+                )}
               </div>
             </header>
             <aside className="ws-rail">
@@ -262,7 +342,7 @@ export function WorkstationPrototype() {
                 ))}
               </nav>
               <button className="ws-lock" onClick={() => open("safety")}>
-                <i /> V2.2 写入锁定 <span>›</span>
+                <i /> 签名与资金安全 <span>›</span>
               </button>
             </aside>
             <main ref={pane} className="ws-main">
@@ -288,6 +368,31 @@ export function WorkstationPrototype() {
                       </button>
                     )}
                 </div>
+                {!testnet &&
+                  !review &&
+                  !demo &&
+                  (view === "overview" || view === "drill") && (
+                    <div className="ws-demo-entry">
+                      <div>
+                        <strong>
+                          {lang === "en"
+                            ? "Run 005 differential fan-out"
+                            : "Run 005 双策略对照"}
+                        </strong>
+                        <small>
+                          {lang === "en"
+                            ? "One 22% drain · Two thresholds · Local sandbox"
+                            : "同池撤池 22% · 两条阈值 · 本地沙盒"}
+                        </small>
+                      </div>
+                      <button className="ws-primary" onClick={openDemo}>
+                        {lang === "en"
+                          ? "Play sandbox demo"
+                          : "一键体验沙盒演示"}{" "}
+                        →
+                      </button>
+                    </div>
+                  )}
                 {!review &&
                   view === "sentinel" &&
                   currentSource === "run004" && (
@@ -313,6 +418,13 @@ export function WorkstationPrototype() {
                 {review ? (
                   <DeploymentReview
                     terms={review}
+                    onSandbox={openDemo}
+                    testnet={testnet}
+                    account={
+                      wallet.identity.chain === networks.baseSepolia.chainId
+                        ? wallet.identity.address
+                        : undefined
+                    }
                     back={() => setReview(null)}
                   />
                 ) : (

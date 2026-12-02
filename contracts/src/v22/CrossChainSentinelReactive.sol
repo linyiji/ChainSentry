@@ -99,7 +99,17 @@ contract CrossChainSentinelReactive is AbstractReactive, Ownable {
         }
     }
 
-    function attach(uint256 id, uint32 version, bytes32 core, WatchedSource[] calldata sources) external onlyOwner {
+    address public attachOperator;
+    event Attached(uint256 indexed id, uint32 indexed version, bytes32 commitment);
+    event AttachOperatorChanged(address indexed operator);
+
+    function setAttachOperator(address operator) external onlyOwner {
+        attachOperator = operator;
+        emit AttachOperatorChanged(operator);
+    }
+
+    function attach(uint256 id, uint32 version, bytes32 core, WatchedSource[] calldata sources) external {
+        require(msg.sender == owner() || msg.sender == attachOperator, "attach authority");
         bytes32 bundle = SentinelPolicy.commitment(core, sources);
         if (version != 0 && version == latestVersion[id]) {
             require(bundle == attachedCommitment[id], "different commitment");
@@ -121,6 +131,7 @@ contract CrossChainSentinelReactive is AbstractReactive, Ownable {
             strategy[id].add(key);
             watches[key] = Watch(s, id, version, bundle, s.startAfterBlock, type(uint256).max, type(uint256).max);
         }
+        emit Attached(id, version, bundle);
     }
 
     function detach(uint256 id) external onlyOwner {
