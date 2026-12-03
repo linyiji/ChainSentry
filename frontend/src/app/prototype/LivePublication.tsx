@@ -1,4 +1,5 @@
 "use client";
+import { Localized } from "./locale";
 import { useState } from "react";
 import {
   getAddress,
@@ -392,149 +393,155 @@ export function LivePublication({
     }
   }
   return (
-    <section className="ws-panel">
-      <h2>Base Sepolia · 测试网签发</h2>
-      {original && (
-        <button
-          disabled={busy}
-          onClick={async () => {
-            setBusy(true);
-            try {
-              const result = await callApi("/api/strategy/compile", original);
-              if (result.policyCommitment !== terms.corePolicyHash)
-                throw Error("草案指纹校验失败");
-              setMessage(
-                "模型草案已通过服务端校验 · " + result.policyCommitment,
-              );
-            } catch (e) {
-              setMessage(e instanceof Error ? e.message : "编译失败");
-            } finally {
-              setBusy(false);
-            }
-          }}
-        >
-          校验当前模拟草案
-        </button>
-      )}
-      <ol>
-        {[
-          [
-            "代币精确授权",
-            progress.approveHash
-              ? "已提交"
-              : progress.createHash
-                ? "额度充足"
-                : "待核验",
-          ],
-          [
-            "Base 建仓",
-            progress.strategyId
-              ? "已确认 · " + progress.strategyId
-              : progress.createHash
-                ? "已提交"
-                : "待执行",
-          ],
-          ["Base 观察源绑定", progress.bindHash ? "已提交" : "待执行"],
-          ["Lasna 布防", progress.armed ? "已核验" : "待执行"],
-        ].map(([label, status]) => (
-          <li key={label}>
-            {label} · {status}
-          </li>
-        ))}
-      </ol>
-      <fieldset disabled={busy || !!preview}>
-        <label>
-          执行池地址
-          <input value={pair} onChange={(e) => setPair(e.target.value)} />
-        </label>
-        {original &&
-          getAddress(original.policy.yieldAdapter) !== zeroAddress && (
-            <label>
-              生息适配器地址
-              <input
-                value={yieldAddress}
-                onChange={(e) => setYield(e.target.value)}
-              />
-            </label>
-          )}
-        {original?.watchedSources.map(
-          (s: { originChainId: string; sourceKind: number }, i: number) => (
-            <label key={i}>
-              观察源 {i + 1} · 链 {s.originChainId} · 类型 {s.sourceKind}
-              <input
-                value={addresses[i] || ""}
-                onChange={(e) =>
-                  setAddresses((prev) => {
-                    const next = [...prev];
-                    next[i] = e.target.value;
-                    return next;
-                  })
-                }
-              />
-            </label>
-          ),
-        )}
-      </fieldset>
-      {preview && (
-        <details open>
-          <summary>待签策略与观察源</summary>
-          <pre>{stringify(preview)}</pre>
-        </details>
-      )}
-      <p>
-        {progress.armed
-          ? "跨链哨兵已布防"
-          : progress.stage === Stage.SOURCES_BOUND_PENDING_LASNA
-            ? "已建仓，跨链保护待确认"
-            : progress.strategyId
-              ? "已建仓 #" + progress.strategyId + "，待确认 Base 观察源绑定"
-              : progress.stage === Stage.APPROVED
-                ? "授权完成，待链上建仓"
-                : preview
-                  ? "草案已校验，待授权"
-                  : "等待校验草案"}
-      </p>
-      {Object.entries(progress)
-        .filter(([k, v]) => k.endsWith("Hash") && v)
-        .map(([k, v]) => (
-          <p key={k}>
-            <a
-              target="_blank"
-              rel="noreferrer"
-              href={
-                (k === "lasnaHash"
-                  ? networks.reactiveLasna
-                  : networks.baseSepolia
-                ).explorerTxUrl + v
+    <Localized>
+      <section className="ws-panel">
+        <h2>Base Sepolia · 测试网签发</h2>
+        {original && (
+          <button
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                const result = await callApi("/api/strategy/compile", original);
+                if (result.policyCommitment !== terms.corePolicyHash)
+                  throw Error("草案指纹校验失败");
+                setMessage(
+                  "模型草案已通过服务端校验 · " + result.policyCommitment,
+                );
+              } catch (e) {
+                setMessage(e instanceof Error ? e.message : "编译失败");
+              } finally {
+                setBusy(false);
               }
-            >
-              {k} · {String(v)}
-            </a>
-          </p>
-        ))}
-      <button
-        disabled={
-          !health?.signingAllowed ||
-          !account ||
-          busy ||
-          progress.armed ||
-          !original
-        }
-        onClick={act}
-      >
-        {!health?.signingAllowed
-          ? "公开签名锁定"
-          : !preview
-            ? "编译并检查真实部署指纹"
-            : !progress.approveHash && !progress.createHash
-              ? "授权或建仓"
-              : !progress.strategyId
-                ? "创建或核验策略"
-                : !progress.bindHash
-                  ? "绑定 Base 观察源"
-                  : "核验并布防 Lasna"}
-      </button>
-      {message && <p role="alert">{message}</p>}
-    </section>
+            }}
+          >
+            校验当前模拟草案
+          </button>
+        )}
+        <ol>
+          {[
+            [
+              "代币精确授权",
+              progress.approveHash
+                ? "已提交"
+                : progress.createHash
+                  ? "额度充足"
+                  : "待核验",
+            ],
+            [
+              "Base 建仓",
+              progress.strategyId
+                ? "已确认 · " + progress.strategyId
+                : progress.createHash
+                  ? "已提交"
+                  : "待执行",
+            ],
+            ["Base 观察源绑定", progress.bindHash ? "已提交" : "待执行"],
+            ["Lasna 布防", progress.armed ? "已核验" : "待执行"],
+          ].map(([label, status]) => (
+            <li key={label}>
+              {label} · {status}
+            </li>
+          ))}
+        </ol>
+        <fieldset className="ws-source-inputs" disabled={busy || !!preview}>
+          <label>
+            <span>执行池地址</span>
+            <input value={pair} onChange={(e) => setPair(e.target.value)} />
+          </label>
+          {original &&
+            getAddress(original.policy.yieldAdapter) !== zeroAddress && (
+              <label>
+                <span>生息适配器地址</span>
+                <input
+                  value={yieldAddress}
+                  onChange={(e) => setYield(e.target.value)}
+                />
+              </label>
+            )}
+          {original?.watchedSources.map(
+            (s: { originChainId: string; sourceKind: number }, i: number) => (
+              <label key={i}>
+                <span>
+                  观察源 {i + 1} · 链 {s.originChainId} · 类型 {s.sourceKind}
+                </span>
+                <input
+                  value={addresses[i] || ""}
+                  onChange={(e) =>
+                    setAddresses((prev) => {
+                      const next = [...prev];
+                      next[i] = e.target.value;
+                      return next;
+                    })
+                  }
+                />
+              </label>
+            ),
+          )}
+        </fieldset>
+        {preview && (
+          <details open>
+            <summary>待签策略与观察源</summary>
+            <pre>{stringify(preview)}</pre>
+          </details>
+        )}
+        <p>
+          {progress.armed
+            ? "跨链哨兵已布防"
+            : progress.stage === Stage.SOURCES_BOUND_PENDING_LASNA
+              ? "已建仓，跨链保护待确认"
+              : progress.strategyId
+                ? "已建仓 #" + progress.strategyId + "，待确认 Base 观察源绑定"
+                : progress.stage === Stage.APPROVED
+                  ? "授权完成，待链上建仓"
+                  : preview
+                    ? "草案已校验，待授权"
+                    : "等待校验草案"}
+        </p>
+        {Object.entries(progress)
+          .filter(([k, v]) => k.endsWith("Hash") && v)
+          .map(([k, v]) => (
+            <p key={k}>
+              <a
+                target="_blank"
+                rel="noreferrer"
+                href={
+                  (k === "lasnaHash"
+                    ? networks.reactiveLasna
+                    : networks.baseSepolia
+                  ).explorerTxUrl + v
+                }
+              >
+                {k} · {String(v)}
+              </a>
+            </p>
+          ))}
+        <button
+          disabled={
+            !health?.signingAllowed ||
+            !account ||
+            busy ||
+            progress.armed ||
+            !original
+          }
+          onClick={act}
+        >
+          {!health
+            ? "核验签名中"
+            : !health.signingAllowed
+              ? "公开签名锁定"
+              : !preview
+                ? "编译并检查真实部署指纹"
+                : !progress.approveHash && !progress.createHash
+                  ? "授权或建仓"
+                  : !progress.strategyId
+                    ? "创建或核验策略"
+                    : !progress.bindHash
+                      ? "绑定 Base 观察源"
+                      : "核验并布防 Lasna"}
+        </button>
+        {message && <p role="alert">{message}</p>}
+      </section>
+    </Localized>
   );
 }

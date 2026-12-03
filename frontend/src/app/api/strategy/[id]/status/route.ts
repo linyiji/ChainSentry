@@ -23,6 +23,7 @@ import {
   failure,
   ServiceError,
 } from "../../../../../lib/server/response";
+import { verifyOwnedRefs } from "../../../../../lib/server/live-strategies";
 import { creditAbi } from "../../../../../core/adapters/rpc";
 const poolAbi = parseAbi([
   "function getReserves() view returns(uint112,uint112)",
@@ -68,6 +69,7 @@ export async function GET(
         owner: Address;
         version: number;
         status: number;
+        startBlock: bigint;
         r0: bigint;
         r1: bigint;
       };
@@ -185,18 +187,39 @@ export async function GET(
           }),
         ),
       ]);
-      lasna = {
-        height,
-        version,
-        attached,
-        matched:
-          debt === 0n &&
-          primaryDebt === 0n &&
-          account.status === 1 &&
-          commitment !== zeroHash &&
-          account.version === version &&
-          attached === commitment,
-      };
+      const ownsRefs =
+        account.status === 1 &&
+        commitment !== zeroHash &&
+        account.version === version &&
+        attached === commitment
+          ? await verifyOwnedRefs(
+              base,
+              c,
+              router,
+              shard,
+              args[0],
+              account.version,
+              commitment,
+              account.startBlock,
+              blockNumber,
+              height,
+            )
+          : false;
+      lasna =
+        ownsRefs === null
+          ? null
+          : {
+              height,
+              version,
+              attached,
+              matched:
+                debt === 0n &&
+                primaryDebt === 0n &&
+                account.status === 1 &&
+                commitment !== zeroHash &&
+                account.version === version &&
+                ownsRefs,
+            };
     } catch {
       /* Base snapshot stays available. */
     }

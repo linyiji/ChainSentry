@@ -6,7 +6,7 @@ import { callApi } from "../../lib/api-client";
 import { useEffect, useState } from "react";
 import { executeOrder } from "../../lib/product-session";
 import type { StrategyRecord } from "../../lib/sentinel-types";
-import { run004 } from "../../lib/run004-evidence";
+import release from "../../frozen/evidence/current.json";
 import { ChainPublication } from "./ChainPublication";
 import { networks } from "../../lib/network";
 import vectors from "../../frozen/contracts/artifacts-v2/policy-vectors.json";
@@ -316,10 +316,10 @@ export function DeploymentReview({
       ? copy("待核验", "unverified")
       : value.toLocaleString("en-US");
   const contracts = [
-    ["Base 金库", run004.vault, networks.baseSepolia],
-    ["Base 风控路由", run004.router, networks.baseSepolia],
-    ["Lasna 共享哨兵", run004.sentinel, networks.reactiveLasna],
-    ["Lasna 主守护合约", run004.primaryGuardian, networks.reactiveLasna],
+    ["Base 金库", release.vault, networks.baseSepolia],
+    ["Base 风控路由", release.router, networks.baseSepolia],
+    ["Lasna 共享哨兵", release.sentinel, networks.reactiveLasna],
+    ["Lasna 主守护合约", release.primaryGuardian, networks.reactiveLasna],
   ] as const;
   return (
     <Localized>
@@ -418,16 +418,23 @@ export function DeploymentReview({
             <section className="ws-panel">
               <h2>部署流水线</h2>
               <LivePublication
-                key={(account || "") + t.corePolicyHash + t.crossChainBundleHash}
+                key={
+                  (account || "") + t.corePolicyHash + t.crossChainBundleHash
+                }
                 terms={t}
                 health={health}
                 setHealth={setHealth}
                 account={account}
               />
             </section>
-          ) : <ChainPublication terms={t} />}
+          ) : (
+            <ChainPublication terms={t} />
+          )}
           <section className="ws-panel">
-            <h2>Run 004 已部署合约</h2>
+            <h2>
+              {release.runId.toUpperCase()} ·{" "}
+              {copy("已部署合约", "Deployed contracts")}
+            </h2>
             <div className="ws-tabs">
               {contracts.map(
                 ([label, address, chain]) =>

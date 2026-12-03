@@ -214,7 +214,35 @@ export type HealthResult = {
     crossChainSentinel: LasnaHealth;
   };
 };
+export type LiveStrategy = {
+  id: string;
+  owner: Address;
+  status: string;
+  version: number;
+  executions: number;
+  hotBufferInRaw: string;
+  idleShares: string;
+  claimableOutRaw: string;
+  pair: Address;
+  tokenIn: Address;
+  tokenOut: Address;
+  commitment: Hex;
+  lasnaArmed: boolean | null;
+  observedBlock: string;
+};
+export type LiveStrategies = {
+  dataSource: "ONCHAIN_LIVE";
+  vault: Address;
+  router: Address;
+  shard: Address;
+  observedBlock: string;
+  observedTimestamp: number;
+  lasnaObservedBlock: string | null;
+  nextId: string;
+  strategies: LiveStrategy[];
+};
 export interface CoreApi {
+  "/api/strategies/live": { request: void; response: LiveStrategies };
   "/api/health/onchain": { request: void; response: HealthResult };
   "/api/strategy/compile": { request: CompileRequest; response: CompileResult };
   "/api/strategy/prepare": { request: PrepareRequest; response: PrepareResult };

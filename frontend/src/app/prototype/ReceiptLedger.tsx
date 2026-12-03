@@ -1,10 +1,11 @@
 "use client";
+import currentLedger from "../../frozen/evidence/run-004b/cost-ledger.json";
 import { explorerHref } from "./explorer";
 import { Localized, useCopy } from "./locale";
 
 import { download } from "../../lib/ledger";
 import { useState } from "react";
-import ledger from "../../frozen/evidence/run-004/cost-ledger.json";
+import archiveLedger from "../../frozen/evidence/run-004/cost-ledger.json";
 import summary from "../../frozen/evidence/run-004/summary.json";
 import { networks } from "../../lib/network";
 const chains = [
@@ -25,7 +26,8 @@ const stages: Record<string, string> = {
   branchC: "波动自愈",
   cleanup: "收尾",
 };
-export function ReceiptLedger() {
+export function ReceiptLedger({ current = false }: { current?: boolean } = {}) {
+  const ledger = current ? currentLedger : archiveLedger;
   const t = useCopy();
   const [chain, setChain] = useState("all"),
     [branch, setBranch] = useState("all");
@@ -99,7 +101,7 @@ export function ReceiptLedger() {
             <button
               onClick={() =>
                 download(
-                  "run004-filtered-transactions.json",
+                  (current ? "run004b" : "run004") + "-filtered-transactions.json",
                   JSON.stringify(
                     {
                       dataSource: "ONCHAIN_LIVE",
@@ -124,7 +126,7 @@ export function ReceiptLedger() {
               <div>
                 <b>
                   {stages[r.stage] ?? r.stage} ·{" "}
-                  {r.labels.join(" / ") || "交易"}
+                  {("labels" in r && Array.isArray(r.labels) ? r.labels.join(" / ") : "") || "交易"}
                 </b>
                 <small>
                   {r.chainId === chains[0].chainId

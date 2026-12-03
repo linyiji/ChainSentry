@@ -1,4 +1,7 @@
-import { Localized, promptText } from "./locale";
+import { useEffect, useState } from "react";
+import { callApi } from "../../lib/api-client";
+import type { HealthResult } from "../../lib/api-contracts";
+import { Localized, promptText, useCopy } from "./locale";
 import {
   balances,
   quantity,
@@ -9,7 +12,7 @@ import {
   useSession,
 } from "./model";
 import { Stats } from "./Builder";
-import summary from "../../frozen/evidence/run-004/summary.json";
+import summary from "../../frozen/evidence/current.json";
 export function Wallet({
   go,
   connected,
@@ -85,11 +88,41 @@ export function Wallet({
   );
 }
 export function Safety() {
+  const t = useCopy(),
+    [health, setHealth] = useState<HealthResult | null>(null),
+    [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const c = new AbortController();
+    callApi("/api/health/onchain", undefined, c.signal)
+      .then((h) => {
+        if (!c.signal.aborted) setHealth(h);
+      })
+      .catch(() => {
+        if (!c.signal.aborted) setFailed(true);
+      });
+    return () => c.abort();
+  }, []);
   return (
     <Localized>
       {
         <>
-          <p>{summary.status} · V2.2 公网签名锁定</p>
+          <p>
+            {summary.runId.toUpperCase()} ·{" "}
+            {summary.rounds.filter((r) => r.complete).length}/
+            {summary.rounds.length} · {summary.status}
+          </p>
+          <p role="status">
+            {health
+              ? health.signingAllowed
+                ? t("公网签名已解锁", "Public signing enabled")
+                : t("公网签名锁定", "Public signing locked")
+              : failed
+                ? t("签名服务暂时不可用", "Signing service unavailable")
+                : t("正在检查签名服务", "Checking signing health…")}
+          </p>
+          {health?.blockingReasons.length ? (
+            <p>{health.blockingReasons.join(" · ")}</p>
+          ) : null}
           {summary.rounds.map((r) => (
             <div className="ws-rule" key={r.label}>
               <b>路径 {r.branch}</b>
@@ -98,7 +131,12 @@ export function Safety() {
               </span>
             </div>
           ))}
-          <p>本页演练使用模拟余额。浏览器中的所有审批仅写入本机会话。</p>
+          <p>
+            {t(
+              "沙盒审批仅保存在本机。测试网交易需要钱包授权。",
+              "Sandbox approvals stay on this device. Public transactions require wallet approval.",
+            )}
+          </p>
           <button
             onClick={() => {
               if (

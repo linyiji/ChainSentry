@@ -1,5 +1,6 @@
 "use client";
 import {
+  Children,
   cloneElement,
   createContext,
   Fragment,
@@ -141,7 +142,7 @@ function present(node: ReactNode): ReactNode {
     return /[\u3400-\u9fff]/.test(node)
       ? " " + english(node) + " "
       : english(node);
-  if (Array.isArray(node)) return node.map(present);
+  if (Array.isArray(node)) return Children.map(node, present);
   if (!isValidElement<Record<string, unknown>>(node)) return node;
   if (typeof node.type !== "string" && node.type !== Fragment) return node;
   const props = node.props,

@@ -872,3 +872,11 @@
   margin-bottom: 0;
 }
 .ws-legacy dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.ws-proto .ws-source-inputs,.ws-drawer .ws-source-inputs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px;align-items:end;min-width:0}
+.ws-source-inputs > label {display:grid;gap:6px;min-width:0}
+.ws-source-inputs input {box-sizing:border-box;width:100%;min-width:0}
+.ws-proto .ws-evidence-table thead,.ws-proto .ws-evidence-table thead th,.ws-drawer .ws-evidence-table thead th {background:var(--panel);color:var(--text)}
+.ws-discovery-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px}
+.ws-proto button.ws-strategy-choice {display:grid;gap:8px;text-align:left;padding:16px;min-width:0}
+.ws-proto button.ws-strategy-choice[aria-pressed=true] {border-color:var(--accent)}

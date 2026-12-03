@@ -453,8 +453,8 @@ export function GasEvidence() {
       />
       <p>
         {t(
-          "前序块重放显示 Vault 用尽转发 gas，随后 Router 在复位重入锁时耗尽余量。公网代理记录失败并计费。750k 待 Run 004B 公网验证。",
-          "In the preceding-block replay, the vault exhausted forwarded gas and the router ran out while resetting its reentrancy lock. The public proxy recorded and billed the failed callback. The 750k setting awaits a public Run 004B retest.",
+          "前序块重放显示 Vault 用尽转发 gas，随后 Router 在复位重入锁时耗尽余量。公网代理记录失败并计费。Run 004B 已在公网验证 750k 主守护合约。",
+          "In the preceding-block replay, the vault exhausted forwarded gas and the router ran out while resetting its reentrancy lock. The public proxy recorded and billed the failed callback. Run 004B verified the 750k Primary on public testnets.",
         )}
       </p>
     </details>

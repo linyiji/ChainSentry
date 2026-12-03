@@ -9,6 +9,8 @@ for (const file of [
   "evidence/deployments.json",
   "evidence/run-004/verified-deployment.json",
   "evidence/run-004/cost-ledger.json",
+  "evidence/run-004b/cost-ledger.json",
+  "evidence/run-004b/verified-deployment.json",
   ...[
     "StrategyVaultV2.abi.json",
     "PoolGuardianReactiveV2.abi.json",

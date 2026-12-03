@@ -1,3 +1,4 @@
+import { Localized } from "./locale";
 import type { StatusResult } from "../../lib/api-contracts";
 import { readEnvelope } from "../../lib/api-client";
 import { useEffect, useState } from "react";
@@ -52,41 +53,43 @@ export function TestnetStatus({ initialId = "" }: { initialId?: string }) {
     };
   }, [selected, proof]);
   return (
-    <section className="ws-panel">
-      <h2>测试网策略状态</h2>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          select(id);
-          setProof(bindHash);
-        }}
-      >
-        <label>
-          链上策略 ID
-          <input
-            value={id}
-            pattern="[1-9][0-9]*"
-            required
-            onChange={(e) => setId(e.target.value)}
-          />
-        </label>
-        <label>
-          Base 绑定交易（用于读取源池储备）
-          <input
-            value={bindHash}
-            onChange={(e) => setBindHash(e.target.value)}
-            pattern="0x[0-9a-fA-F]{64}"
-          />
-        </label>
-        <button>读取策略</button>
-      </form>
-      <p role="status">{summary}</p>
-      {snapshot && (
-        <details>
-          <summary>查看链上快照与储备</summary>
-          <pre>{snapshot}</pre>
-        </details>
-      )}
-    </section>
+    <Localized>
+      <section className="ws-panel">
+        <h2>测试网策略状态</h2>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            select(id);
+            setProof(bindHash);
+          }}
+        >
+          <label>
+            链上策略 ID
+            <input
+              value={id}
+              pattern="[1-9][0-9]*"
+              required
+              onChange={(e) => setId(e.target.value)}
+            />
+          </label>
+          <label>
+            Base 绑定交易（用于读取源池储备）
+            <input
+              value={bindHash}
+              onChange={(e) => setBindHash(e.target.value)}
+              pattern="0x[0-9a-fA-F]{64}"
+            />
+          </label>
+          <button>读取策略</button>
+        </form>
+        <p role="status">{summary}</p>
+        {snapshot && (
+          <details>
+            <summary>查看链上快照与储备</summary>
+            <pre>{snapshot}</pre>
+          </details>
+        )}
+      </section>
+    </Localized>
   );
 }
