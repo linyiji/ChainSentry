@@ -36,6 +36,10 @@ Owners claimed 320 mUSDC and 0.019912118038274235 mWETH. The 204-transaction led
 - [Lasna Sentinel 0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3](https://lasna.reactscan.net/address/0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3)
 
 
+## Run 005 public differential
+
+The same controlled pool lost 22% of both reserves. The 15% rule paused strategy #4 with zero spending during the shock. Strategy #5 kept its 35% rule and filled its next eligible installment. The shared watch went from two references to one and reached zero after both owners’ claims. [Pool drain](https://unichain-sepolia.blockscout.com/tx/0x13c8db8bb8c54e070f3954d7a7136da8f50193145cbee906387248ac44201619) → [Lasna dispatch](https://lasna.reactscan.net/tx/0x6e5e0647c5c7ef5fe968d98cf9c0bca8c8cf2087b636f9a861d0c0096fe8bba3) → [Base pause](https://sepolia.basescan.org/tx/0xfd32b9744a15b56a664691ccb4acc97c4e0d3473601400b77651b42db3d56ed4) · [Other strategy’s fill](https://sepolia.basescan.org/tx/0x0a4541a93d154a2bcb88931e4d349f2f203978261f2aae3400c0ce5a911d4f4e) [Finalized accounts and subscription reads](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-005/differential.json).
+
 ## How It Uses Reactive
 
 | Event stream | Decision and destination |
