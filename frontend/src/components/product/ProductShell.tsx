@@ -148,7 +148,7 @@ export function ProductShell({ children }: { children: React.ReactNode }) {
               >
                 <option value="run004">公网实盘 (Run 004)</option>
                 <option value="sim">交互工作台（模拟）</option>
-                <option value="wallet">我的钱包（只读）</option>
+                <option value="wallet">{path === "/create" ? "我的钱包 · 策略发布" : "我的钱包（只读）"}</option>
                 <option value="run003">历史归档 (Run 003)</option>
               </select>
             }

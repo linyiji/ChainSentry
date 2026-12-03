@@ -38,7 +38,7 @@ Trading agents can use the same domain core through the bundled MCP stdio server
 - Base requires the configured Callback Proxy plus the authorized Primary sender or an allowlisted Sentinel shard. Version and replay checks bind a callback to the intended strategy and event.
 - Before a swap, Base checks reserve depth again against the strategy's anchor. This local check can protect an installment while the remote alert is still in transit.
 - The client prepares an exact deposit allowance. The vault accounts by strategy ID. The owner can cancel and claim eligible balances directly through the verified Base contract if the frontend is unavailable. [Custody and self-rescue](https://github.com/linyiji/ChainSentry/blob/main/docs/PRODUCT_OVERVIEW.md)
-- **233 local regression tests passed**: 144 Foundry including V3, 62 frontend/core, 10 MCP stdio and 17 operator/finalizer. The separate public ledger reconciles 155 transactions with zero unexplained wei for each of four accounts. [Reproduction commands](https://github.com/linyiji/ChainSentry/blob/main/README.md#reproduce-the-four-regression-suites) · [Finalized payer checks](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004/finalized-close.json)
+- **Run 004B baseline · 233 local regression tests passed**: 144 Foundry including V3, 62 frontend/core, 10 MCP stdio and 17 operator/finalizer. The separate public ledger reconciles 155 transactions with zero unexplained wei for each of four accounts. [Reproduction commands](https://github.com/linyiji/ChainSentry/blob/main/README.md#reproduce-the-four-regression-suites) · [Finalized payer checks](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004/finalized-close.json)
 
 ## Tech Stack
 
@@ -75,6 +75,8 @@ Core Run 004 public testnet contracts. The Unichain pool is a controlled source 
 Earlier, Run 003 recorded a sell shock that paused in one second with **10.00 mUSDC** remaining. In a separate 25% drain the origin log went unforwarded. Base caught the loss of depth on a later tick and charged zero principal and zero new protocol fee. The trace establishes non-delivery. Debt as its cause remains an inference. [Run 003 archive](https://chain-sentry-azure.vercel.app/archive)
 
 ## Roadmap: ChainSentry V3
+
+LegacyGuard DCA buys at +5% and sells half the position at −3% under its routine gas cap, then exits the remaining position, redeems idle yield and pauses at −5% under an emergency cap. After 180 days without a fill or funder heartbeat, the funder has 14 days to veto six scheduled payments to beneficiary B. The workbench replays 39 local contract snapshots from the release verified by 158/158 Foundry and 83/83 frontend tests, with zero public LegacyGuard transactions. [Try LegacyGuard DCA](https://chain-sentry-azure.vercel.app/prototype?workspace=legacy)
 
 The V3 vault measures **17,738 runtime bytes** and has passed local protocol tests. It has no public deployment. The next milestones are:
 

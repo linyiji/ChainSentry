@@ -153,3 +153,37 @@ test("the active registry release must match the snapshot even if all four addre
  assert.equal(resolveDeployment(registry,{...evidence,runId:"run-004b"}).ready,true);
  assert.equal(resolveDeployment(registry,{...evidence,runId:"run-004b",status:"PARTIAL_LIVE"}).ready,false);
 });
+
+test("publication confirmation requires a matching finalized Lasna version, commitment and strategy-owned filters", async t => {
+  const {getAddress, zeroHash} = require("viem");
+  const {checkSentinelAttachment} = require("../.test-build/src/lib/workstation-live");
+  const client = require("../.test-build/src/lib/client");
+  const rpc = require("../.test-build/src/core/adapters/rpc");
+  const account = getAddress("0x" + "11".repeat(20));
+  const v = getAddress("0x" + "22".repeat(20)), r = getAddress("0x" + "33".repeat(20));
+  const s = getAddress("0x" + "44".repeat(20));
+  const old = {...DEPLOYED_CONTRACTS};
+  Object.assign(DEPLOYED_CONTRACTS,{ready:true,strategyVaultV2:v,sentinelSignalRouter:r,lasnaCrossChainGuardian:s});
+  t.after(()=>Object.assign(DEPLOYED_CONTRACTS,old));
+  const commitment = "0x" + "12".repeat(32);
+  const values = {registry:r,vault:v,sentinel:s,getVaultHealthSnapshot:{account:{owner:account,version:2,status:1}},commitments:commitment,
+    latestVersion:2,attachedCommitment:commitment,ownedRefs:1n};
+  const publicClient = {
+    getBlock:async ({blockTag})=>{assert.equal(blockTag,"finalized");return {number:99n}},
+    readContract:async ({functionName,blockNumber})=>{
+      if (!["registry","vault","sentinel"].includes(functionName)) assert.equal(blockNumber,99n);
+      return values[functionName];
+    }
+  };
+  t.mock.method(client,"clients",()=>({verify:async()=>{},publicClient}));
+  t.mock.method(rpc,"client",()=>({...publicClient,getChainId:async()=>require("../.test-build/src/lib/network").networks.reactiveLasna.chainId}));
+  const sources=[{sourceContract:v,sourceKind:0,originChainId:1301n}];
+  const active=async()=>(await checkSentinelAttachment(account,7n,sources)).active;
+  assert.equal(await active(),true);
+  for(const [field,value] of [["ownedRefs",0n],["latestVersion",1],["attachedCommitment",zeroHash]]) {
+    const original=values[field]; values[field]=value;
+    assert.equal(await active(),false); values[field]=original;
+  }
+  values.getVaultHealthSnapshot.account.status=3;
+  await assert.rejects(active,/ACTIVE/);
+});

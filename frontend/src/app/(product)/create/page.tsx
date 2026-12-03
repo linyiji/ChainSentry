@@ -1,10 +1,10 @@
-import verified from "../../../frozen/evidence/run-004/verified-deployment.json";
+import runtime from "../../../frozen/evidence/execution-contracts.json";
 import { BuilderView } from "../../../components/workstation/BuilderView";
 import { networks } from "../../../lib/network";
 
 export default function CreatePage() {
   const address = (label: string, chain = networks.baseSepolia.chainId) => {
-    const entry = verified.runtime.find(
+    const entry = runtime.find(
       (r) => r.chainId === chain && r.label === label,
     );
     if (!entry) throw Error("Missing verified Run 004 address: " + label);

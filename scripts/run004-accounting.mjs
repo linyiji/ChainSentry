@@ -145,15 +145,24 @@ export async function verifyCode(
 }
 export async function manifest(cfg, clients, blocks) {
   const runtime = [];
+  const executionTargets = {
+    pair: cfg.policy.pair, cash: cfg.policy.tokenIn, asset: cfg.policy.tokenOut,
+    dex: cfg.policy.adapter, yieldPool: cfg.rounds.find(r => r.branch === "B")?.source,
+    softSource: cfg.rounds.find(r => r.branch === "C")?.softSource,
+  };
   for (const [chainId, label, name, file] of [
     [B, "vault", "SentinelVault", "SentinelSignalRouter"],
     [B, "router", "SentinelSignalRouter"],
     [L, "sentinel", "CrossChainSentinelReactive"],
     [L, "primaryGuardian", "PoolGuardianReactiveV2"],
+    [B, "cash", "MockERC20"], [B, "asset", "MockERC20"],
+    [B, "pair", "TestAMMPair"], [B, "dex", "UniswapV2Adapter"],
+    [B, "yieldPool", "MockERC4626YieldVault"],
+    [B, "softSource", "RehearsalVesting", "TriggerL1ShockRehearsal.s"],
     [U, "originPool", "RehearsalPool", "TriggerL1ShockRehearsal.s"],
     [U, "originVesting", "RehearsalVesting", "TriggerL1ShockRehearsal.s"],
   ]) {
-    const address = cfg[label],
+    const address = executionTargets[label] ?? cfg[label],
       block = blocks[chainId];
     runtime.push({
       chainId,

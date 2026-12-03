@@ -76,6 +76,8 @@ export function assemble(
     gasGwei: gas,
     impactCapPct: d.impactCap,
   });
+  let compiled: ReturnType<typeof compileV2> | undefined;
+  let binding: ReturnType<typeof normalizeWatchedSources> | undefined;
   let draft: Record<string, unknown> | undefined,
     issue = "";
   try {
@@ -187,6 +189,8 @@ export function assemble(
               ),
             })),
           );
+    compiled = policy;
+    binding = watchedSources;
     draft = {
       mcp: watchedSources
         ? {
@@ -222,5 +226,5 @@ export function assemble(
   } catch (e) {
     issue = e instanceof Error ? e.message : "参数无效";
   }
-  return { draft, issue, econ, impact, token, output, qty, sell };
+  return { compiled, binding, draft, issue, econ, impact, token, output, qty, sell };
 }

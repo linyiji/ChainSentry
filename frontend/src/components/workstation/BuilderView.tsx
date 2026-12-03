@@ -1,4 +1,5 @@
 "use client";
+import { PublishConfigured } from "./PublishConfigured";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import Link from "next/link";
@@ -26,8 +27,9 @@ const WalletOperations = dynamic(() =>
   import("./LiveWorkstation").then((m) => m.LiveWorkstation),
 );
 export function BuilderView({ addresses: g }: { addresses: DraftAddresses }) {
-  const { state, update } = useSession(),
-    d = state.draft;
+  const { state, update } = useSession();
+  const d = state.draft.poolId === pools[0].id && state.draft.pair === pools[0].address
+    ? { ...state.draft, pair:g.pair } : state.draft;
   const set = <K extends keyof typeof d>(k: K, v: (typeof d)[K]) =>
     update((s) => ({ ...s, draft: { ...s.draft, parsed: "", [k]: v } }));
   const {
@@ -44,11 +46,12 @@ export function BuilderView({ addresses: g }: { addresses: DraftAddresses }) {
     pair,
   } = d;
   const pool = pools.find((p) => p.id === d.poolId) ?? pools[0];
-  const { draft, issue, econ, impact, token, output, qty, sell } = assemble(
+  const config = assemble(
     d,
     g,
     pool,
   );
+  const { draft, issue, econ, impact, token, output, qty, sell } = config;
   const { wallet, source } = useProduct();
   const [offline, showOffline] = useState(false),
     [feedback, say] = useState("");
@@ -515,15 +518,23 @@ export function BuilderView({ addresses: g }: { addresses: DraftAddresses }) {
                 ),
               )}
             </ol>
-            {source === "wallet" &&
-              (DEPLOYED_CONTRACTS.ready ? (
-                <details>
-                  <summary>钱包操作与回执核验</summary>
-                  <WalletOperations />
-                </details>
-              ) : (
-                <button disabled>实盘钱包签名已锁定</button>
-              ))}
+            {source === "wallet" ? <>
+              {(external || skip) && <button onClick={async () => {
+                try {
+                  const query = new URLSearchParams();
+                  if (external) query.set("external","1");
+                  if (skip) query.set("skip","1");
+                  const response = await fetch("/api/publication-anchors?"+query, {cache:"no-store"});
+                  if (!response.ok) throw Error("读取观察基准失败");
+                  const { reference0, reference1, anchorBlock, baseBlock } = await response.json();
+                  update(s => s.draft.external === external && s.draft.skip === skip
+                    ? {...s, draft:{...s.draft, reference0, reference1, anchorBlock, baseBlock}} : s);
+                  say("已读取观察基准，请核对本次配置。");
+                } catch(e) { say(e instanceof Error ? e.message : "读取失败"); }
+              }}>读取已确认观察基准</button>}
+              <PublishConfigured config={config} vault={g.vault}/>
+              {DEPLOYED_CONTRACTS.ready && <details><summary>高级钱包操作与历史领取</summary><WalletOperations/></details>}
+            </> : <Link href="/create?source=wallet">用钱包发布当前配置 →</Link>}
           </div>
           {draft && (
             <details>

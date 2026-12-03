@@ -26,6 +26,9 @@ const children = [],
   libraries = {};
 const stringify = (x) =>
   JSON.stringify(x, (_, v) => (typeof v === "bigint" ? v.toString() : v), 2);
+if (process.send && process.argv.includes("--price-exit")) {
+  process.once("disconnect", () => { for (const node of children) node.kill(); process.exit(); });
+}
 async function chain(id, label) {
   const child = spawn(
     "anvil",
@@ -190,6 +193,10 @@ async function run() {
   await asset.write("approve", pair.address, shares);
   await pair.write("addLiquidity", capital, shares);
   await cash.write("approve", v.address, 7n * order);
+  if (is004b && process.argv.includes("--wallet-publication")) {
+    const { rehearsePublication } = await import("../../../frontend/tests/publication-anvil.mjs");
+    return rehearsePublication({ chain,base:b, lasna:l, vault:v, router:reg, shard, pair, dex, cash, asset, yieldPool });
+  }
   const health = (id) => v.read("getVaultHealthSnapshot", id);
   assert.equal(await v.read("NUM_SLOTS"), 32);
   assert.equal(await g.read("cycle"), 0n);
@@ -317,6 +324,11 @@ async function run() {
   const vector = read("../../artifacts-v2/policy-vectors.json").cases.find(
     (c) => c.name === "optIn",
   ).policy;
+  if (is004b && process.argv.includes("--price-exit")) {
+    const { rehearsePriceExit } = await import("../../../scripts/local-price-exit.mjs");
+    return rehearsePriceExit({ b, l, v, reg, shard, pair, dex, cash, asset, yieldPool, vector,
+      cfg, sys, proxy, deliver, react, system: l.contract(sys, artifact("OperatorSystem").abi) });
+  }
   if(rounds) {
     const origin=await chain(cfg.unichainSepolia.chainId,"origin");
     const {rehearse}=await import("../../../scripts/run004-local.mjs");

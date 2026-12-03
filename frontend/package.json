@@ -4,6 +4,7 @@
   "scripts": {
     "sync-abis": "node scripts/sync.mjs && node scripts/frozen-inputs.mjs",
     "dev": "next dev",
+    "workspace:anvil": "tsc -p tests/tsconfig.json && node ../contracts/script/v2/lean-run.mjs --run004b-rounds --wallet-publication --workspace-anvil",
     "lint": "eslint src scripts",
     "build": "next build --webpack",
     "start": "next start",

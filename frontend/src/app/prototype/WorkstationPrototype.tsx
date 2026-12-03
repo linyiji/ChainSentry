@@ -14,6 +14,8 @@ import {
 } from "./Forensics";
 import { Comparison } from "./Comparison";
 import { select } from "./model";
+import { LegacyGuardDemo } from "./LegacyGuardDemo";
+import { LocalPriceOrders } from "./LocalPriceOrders";
 import { Builder, Sources } from "./Builder";
 import { Simulation, SimProof } from "./Simulation";
 import { Registry, Sentinel } from "./Registry";
@@ -117,15 +119,33 @@ export function WorkstationPrototype() {
     title = views.find((x) => x[0] === view)![1];
   const modelView = ["create", "pools", "drill"].includes(view),
     currentSource = modelView ? "sim" : s.source;
+  useEffect(() => {
+    try {
+      if (new URLSearchParams(location.search).get("workspace") === "legacy") {
+        queueMicrotask(() => go("drill"));
+        return;
+      }
+      if(new URLSearchParams(location.search).get("workspace")==="create" && location.hash.includes("anvil=")){queueMicrotask(()=>go("create"));return;}
+      const pairedView=sessionStorage.getItem("chainsentry.workspace.local-pair") && sessionStorage.getItem("chainsentry.workspace.last-view");
+      if(pairedView==="strategies") queueMicrotask(()=>go("strategies"));
+      const saved = sessionStorage.getItem("chainsentry.workspace.review");
+      if (saved) {const terms = JSON.parse(saved); queueMicrotask(() => {go("create");setReview(terms);});}
+    } catch { /* Session storage may be unavailable in offline HTML. */ }
+  }, []);
+  function closeReview() {
+    sessionStorage.removeItem("chainsentry.workspace.review");
+    setReview(null);
+  }
   function navigate(v: string) {
     setDemo(false);
-    setReview(null);
+    if(sessionStorage.getItem("chainsentry.workspace.local-pair"))sessionStorage.setItem("chainsentry.workspace.last-view",v);
+    closeReview();
     go(v);
     open(null);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   function context(source: Source) {
-    setReview(null);
+    closeReview();
     update((t) => ({ ...t, source }));
   }
   const comparison =
@@ -168,6 +188,8 @@ export function WorkstationPrototype() {
     />
   );
   function inspect(terms: DeploymentTerms) {
+    sessionStorage.setItem("chainsentry.workspace.attempt",crypto.randomUUID());
+    sessionStorage.setItem("chainsentry.workspace.review", JSON.stringify(terms, (_,v)=>typeof v==="bigint"?String(v):v));
     setReview(terms);
     window.scrollTo(0, 0);
   }
@@ -350,7 +372,7 @@ export function WorkstationPrototype() {
                 <div className="ws-heading">
                   <div>
                     <small>
-                      {view === "create"
+                      {review ? (lang === "en" ? "Deployment review" : "部署检核") : view === "create"
                         ? "模拟账户 · 本地建单"
                         : view === "pools"
                           ? "沙盒 · 模型池目录"
@@ -368,6 +390,7 @@ export function WorkstationPrototype() {
                       </button>
                     )}
                 </div>
+                {!testnet && !review && !demo && view === "drill" && <LegacyGuardDemo />}
                 {!testnet &&
                   !review &&
                   !demo &&
@@ -414,6 +437,7 @@ export function WorkstationPrototype() {
                       →
                     </button>
                   )}
+                {!review && (view==="create" || view==="strategies") && <LocalPriceOrders view={view} manage={()=>navigate("strategies")} />}
                 {!review && view === "strategies" && <Custody />}
                 {review ? (
                   <DeploymentReview
@@ -425,7 +449,7 @@ export function WorkstationPrototype() {
                         ? wallet.identity.address
                         : undefined
                     }
-                    back={() => setReview(null)}
+                    back={closeReview}
                   />
                 ) : (
                   content()

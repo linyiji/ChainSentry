@@ -191,3 +191,20 @@ test("a simulated reserve drain has zero execution spend and no comparable AMM q
  assert.deepEqual(simulatedInterception(s,false),{spent:0,fee:0,savedExecutionLossUsd:null,isolatedPrincipalUsd:1900});
  assert.equal(simulatedInterception(s,true).isolatedPrincipalUsd,null);
 });
+
+test("wallet publication uses the builder's normalized policy and only exposes bindings with complete anchors",()=>{
+  const {assemble,builderAddresses}=require(root+"/lib/product-compiler");
+  const {initialDraft}=require(root+"/lib/product-session");
+  const pending=assemble(initialDraft);
+  assert.ok(pending.compiled);
+  assert.equal(pending.binding,undefined);
+  const result=assemble({...initialDraft,amount:"122.123456",slices:7,drop:23,
+    reference0:"123456789",reference1:"987654321",anchorBlock:"123",baseBlock:"456"});
+  assert.equal(result.issue,"");
+  assert.equal(result.compiled.rules.maxTotalSpend,122123456n);
+  assert.equal(result.compiled.rules.maxExecutions,7);
+  assert.equal(result.compiled.rules.maxReserveDropBps,2300);
+  assert.equal(result.compiled.pair.toLowerCase(),builderAddresses.pair.toLowerCase());
+  assert.equal(result.binding.find(s=>s.sourceKind===0).startAfterBlock,123n);
+  assert.equal(result.binding.find(s=>s.sourceKind===3).startAfterBlock,456n);
+});

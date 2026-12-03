@@ -17,7 +17,7 @@ declare global {
     };
   }
 }
-export function clients(account: Address) {
+export function clients(account: Address, onSubmitted?: (hash: `0x${string}`) => void) {
   if (!window.ethereum) throw Error("请安装兼容钱包");
   const transport = custom(window.ethereum);
   const chain = defineChain({
@@ -50,6 +50,7 @@ export function clients(account: Address) {
       account,
     });
     const hash = await wallet.writeContract(request);
+    onSubmitted?.(hash);
     const r = await publicClient.waitForTransactionReceipt({ hash });
     if (r.status !== "success") throw Error("交易执行失败 " + hash);
     return hash;
@@ -72,6 +73,7 @@ export function clients(account: Address) {
       value: tx.value,
     });
     const hash = await wallet.writeContract(request);
+    onSubmitted?.(hash);
     if (
       (await publicClient.waitForTransactionReceipt({ hash })).status !==
       "success"

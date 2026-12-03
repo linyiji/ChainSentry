@@ -184,3 +184,6 @@ publish("evidence/run-004b/summary.json",next);
 const selected=registry.v22Release?.runId ?? "run-004";
 if(!["run-004",nextId].includes(selected))throw Error("Unknown active release");
 publish("evidence/current.json",selected===nextId?next:{...summary,runId:selected});
+const activeDeployment = selected === nextId ? verified : run("verified-deployment");
+if (!activeDeployment?.runtime) throw Error("Missing verified execution deployment");
+publish("evidence/execution-contracts.json", activeDeployment.runtime.map(({label, chainId, address}) => ({label: label === "originPool" ? "RehearsalPool" : label, chainId, address})));

@@ -94,3 +94,24 @@ test("an isolated successful shock unlocks review without changing portfolio or 
     false,
   );
 });
+
+test("workspace publication preserves draft schedule, exact token units and every selected external rule", () => {
+  const { executionPlan } = require("../.test-build/src/app/prototype/chain-plan");
+  const { builderAddresses: pool } = require("../.test-build/src/lib/product-compiler");
+  const s = configured(), terms = deploymentTerms(quote(s).strategy);
+  const sources = terms.sources.filter(source => source.enabled && !source.locked);
+  const anchors = Object.fromEntries(sources.map(source => [source.id,{
+    address: source.sourceContract.toLowerCase(), block:"12",
+    ...(source.kind === "DEX_RESERVE_SYNC" ? {reserves:["123","456"]} : {})
+  }]));
+  const plan = executionPlan(terms,pool,anchors,5);
+  assert.equal(plan.compiled.rules.maxTotalSpend,3456780000n);
+  assert.equal(plan.compiled.rules.minInterval,7*86400);
+  assert.equal(plan.compiled.rules.maxExecutions,19);
+  assert.equal(plan.binding.length,sources.length);
+  assert.ok(plan.binding.every(x=>x.startAfterBlock===12n));
+  assert.notEqual(plan.core,terms.corePolicyHash);
+  assert.throws(()=>executionPlan(terms,pool,{},5),/未登记观察源/);
+  assert.throws(()=>executionPlan(terms,pool,anchors,3),/软跳过预算/);
+  assert.throws(()=>executionPlan({...terms,owner:"treasury"},pool,anchors,5),/Safe/);
+});

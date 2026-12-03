@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { executeOrder } from "../../lib/product-session";
 import type { StrategyRecord } from "../../lib/sentinel-types";
 import { run004 } from "../../lib/run004-evidence";
-
+import { ChainPublication } from "./ChainPublication";
 import { networks } from "../../lib/network";
 import vectors from "../../frozen/contracts/artifacts-v2/policy-vectors.json";
 import {
@@ -414,37 +414,18 @@ export function DeploymentReview({
             </details>
           </section>
           <Custody />
-          <section className="ws-panel">
-            <h2>部署流水线</h2>
-            {!testnet && (
-              <ol className="ws-flow">
-                {[
-                  "授权投入代币",
-                  "创建金库策略",
-                  "绑定 Base 观察源",
-                  "核验 Lasna 订阅",
-                ].map((a) => (
-                  <li key={a}>
-                    {a}
-                    <small>待执行</small>
-                  </li>
-                ))}
-              </ol>
-            )}
-            {testnet ? (
+          {testnet ? (
+            <section className="ws-panel">
+              <h2>部署流水线</h2>
               <LivePublication
-                key={
-                  (account || "") + t.corePolicyHash + t.crossChainBundleHash
-                }
+                key={(account || "") + t.corePolicyHash + t.crossChainBundleHash}
                 terms={t}
                 health={health}
                 setHealth={setHealth}
                 account={account}
               />
-            ) : (
-              <p>切换顶部钱包模式至 Base Sepolia 测试网以查看签发流程。</p>
-            )}
-          </section>
+            </section>
+          ) : <ChainPublication terms={t} />}
           <section className="ws-panel">
             <h2>Run 004 已部署合约</h2>
             <div className="ws-tabs">

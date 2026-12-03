@@ -113,13 +113,13 @@ export function decodeSources(input: unknown): WatchedSourceSpec[] {
   );
 }
 
-export async function verifyDeployment(account: Address) {
+export async function verifyDeployment(account: Address, onSubmitted?: (hash: `0x${string}`) => void) {
   const v = deployment.strategyVaultV2,
     r = deployment.sentinelSignalRouter,
     s = deployment.lasnaCrossChainGuardian;
   if (!deployment.ready || !v || !r || !s)
     throw Error("部署清单尚未登记 V2.2 Vault、Router 与 Sentinel。");
-  const connection = clients(account);
+  const connection = clients(account, onSubmitted);
   await connection.verify();
   const c = connection.publicClient;
   const [registry, target, sentinel] = await Promise.all([
@@ -133,7 +133,7 @@ export async function verifyDeployment(account: Address) {
     getAddress(sentinel) !== s
   )
     throw Error("链上绑定与部署记录不匹配");
-  return { ...connection, v, r };
+  return { ...connection, v, r, s };
 }
 
 export async function liveOperation(
@@ -149,6 +149,7 @@ export async function liveOperation(
   draft: string,
   amount: string,
   sourcesText: string,
+  onSubmitted?: (hash: `0x${string}`) => void,
 ) {
   const {
     v,
@@ -156,7 +157,7 @@ export async function liveOperation(
     publicClient: c,
     send,
     sendPrepared,
-  } = await verifyDeployment(account);
+  } = await verifyDeployment(account, onSubmitted);
   if (
     action === "cancelStrategy" ||
     action === "withdrawFunds" ||
@@ -237,10 +238,10 @@ export async function liveOperation(
     throw Error("池方向或 DEX 授权不匹配");
   if (balance < deposit) throw Error("投入代币余额不足");
   if (action === "approve")
-    return allowance >= deposit
+    return allowance === deposit
       ? { note: "额度充足，可以建仓。", bundle }
       : { hash: await send(input, erc20Abi, "approve", [v, deposit]), bundle };
-  if (allowance < deposit) throw Error("请先确认授权交易");
+  if (allowance !== deposit) throw Error("请先确认本次投入的精确限额授权");
   const { unsignedCall } = await import("../core/adapters/unsignedCalls");
   const hash = await sendPrepared(
     unsignedCall(
@@ -253,6 +254,10 @@ export async function liveOperation(
     vaultAbi,
   );
   const receipt = await c.getTransactionReceipt({ hash });
+  return { hash, id: createdId(receipt, v, account, policyHash), bundle };
+}
+
+export function createdId(receipt: import("viem").TransactionReceipt, v: Address, account: Address, policyHash: string) {
   const log = parseEventLogs({
     abi: vaultAbi,
     eventName: "StrategyCreated",
@@ -267,9 +272,9 @@ export async function liveOperation(
     fields.policyHash !== policyHash
   )
     throw Error(
-      "已确认建仓交易 " + hash + "；请核验 StrategyCreated 后继续绑定",
+      "已确认建仓交易 " + receipt.transactionHash + "；请核验 StrategyCreated 后继续绑定",
     );
-  return { hash, id: fields.id.toString(), bundle };
+  return fields.id.toString();
 }
 
 export async function refuel(
@@ -405,4 +410,31 @@ export async function inspectExecutionPool(account:Address,pair:Address,vault:Ad
   const dex=await clients(account).publicClient.readContract({address:vault,abi:lookup,functionName:"dexFor",args:[pair],blockNumber:BigInt(snap.block)});
   if(getAddress(dex)!==expectedDex || getAddress(snap.tokens[0].address)!==input || getAddress(snap.tokens[1].address)!==output || snap.tokens.some(t=>Number(t.reserve)<=0)) throw Error("适配器、资金方向或储备与执行要求不符");
   return "执行池链上已核验 · Base #"+snap.block+" · "+snap.tokens[0].symbol+" → "+snap.tokens[1].symbol+" · 可用 "+snap.tokens[0].balance;
+}
+
+export async function checkSentinelAttachment(account: Address, id: bigint, sources: WatchedSourceSpec[]) {
+  const { publicClient: base, v, r, s } = await verifyDeployment(account);
+  const block = (await base.getBlock({blockTag:"finalized"})).number;
+  const health = await base.readContract({address:v, abi:vaultAbi, functionName:"getVaultHealthSnapshot", args:[id], blockNumber:block}) as {account:{owner:Address;version:number;status:number}};
+  if (getAddress(health.account.owner) !== account || health.account.status !== 1) throw Error("策略尚未在已确认区块处于 ACTIVE");
+  const commitment = await base.readContract({address:r, abi:parseAbi(["function commitments(uint256,uint32) view returns(bytes32)"]), functionName:"commitments", args:[id,health.account.version], blockNumber:block});
+  const { client } = await import("../core/adapters/rpc");
+  const lasna = client("https://lasna-rpc.rnk.dev");
+  if (await lasna.getChainId() !== networks.reactiveLasna.chainId) throw Error("Lasna 网络不匹配");
+  const height = (await lasna.getBlock({blockTag:"finalized"})).number;
+  const opts = {address:s, blockNumber:height, abi:parseAbi([
+    "function latestVersion(uint256) view returns(uint32)",
+    "function attachedCommitment(uint256) view returns(bytes32)",
+    "function ownedRefs(uint256,uint256,address,uint256) view returns(uint256)"
+  ])} as const;
+  const { keccak256, toBytes, zeroHash } = await import("viem");
+  const [version, attached, refs] = await Promise.all([
+    lasna.readContract({...opts,functionName:"latestVersion",args:[id]}),
+    lasna.readContract({...opts,functionName:"attachedCommitment",args:[id]}),
+    Promise.all(sources.map(source=>{
+      const event = ["Sync(uint112,uint112)","Swap(address,uint256,uint256,uint256,uint256,address)","Sync(uint112,uint112)",source.vesting ? "VestingReleased(address,uint256)" : "Transfer(address,address,uint256)","UtilizationUpdated(uint16)"][source.sourceKind];
+      return lasna.readContract({...opts,functionName:"ownedRefs",args:[id,source.originChainId,source.sourceContract,BigInt(keccak256(toBytes(event)))]});
+    }))
+  ]);
+  return {active: sources.length > 0 && version === health.account.version && commitment !== zeroHash && attached === commitment && refs.every(n=>n>0n), base:block, lasna:height};
 }

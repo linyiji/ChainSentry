@@ -1,6 +1,6 @@
 # ChainSentry
 
-![Powered by Reactive Network](https://img.shields.io/badge/Powered_by-Reactive_Network-406C4C) ![Solidity tests · 147](https://img.shields.io/badge/Solidity_tests-147-34513F) ![Frontend tests · 78](https://img.shields.io/badge/Frontend_tests-78-34513F) [![MIT License](https://img.shields.io/badge/License-MIT-58605C)](LICENSE)
+![Powered by Reactive Network](https://img.shields.io/badge/Powered_by-Reactive_Network-406C4C) ![Solidity tests · 158](https://img.shields.io/badge/Solidity_tests-158-34513F) ![Frontend tests · 83](https://img.shields.io/badge/Frontend_tests-83-34513F) [![MIT License](https://img.shields.io/badge/License-MIT-58605C)](LICENSE)
 
 **Reactive Cross-Chain Risk Guardrails for Autonomous DeFi Vaults**
 
@@ -60,7 +60,7 @@ One controlled Unichain pool emits one Sync after a **22%** proportional withdra
 | Lasna decision | Dispatch hard stop | Filter out the event |
 | Base result | PAUSED_RISK · 0 mUSDC spent | Remains eligible · 100 mUSDC spent on one installment |
 
-The differential test is included in the **147 Solidity tests**. The frontend suite contains **78 tests**. In the local workbench choose **一键体验沙盒演示 / Play sandbox demo** to replay the sequence without a wallet. Public Run 005 is pending. [Solidity assertions](contracts/test/v22/Sentinel.t.sol) · [Order size](contracts/test/v2/V2Fixture.sol)
+The differential test is included in the Solidity regression suite. In the local workbench choose **一键体验沙盒演示 / Play sandbox demo** to replay the sequence without a wallet. Public Run 005 is pending. [Solidity assertions](contracts/test/v22/Sentinel.t.sol) · [Order size](contracts/test/v2/V2Fixture.sol)
 
 ## Quick start · 本地启动与验证
 
@@ -106,6 +106,12 @@ The combined command uses a POSIX shell. In PowerShell, run the three npm comman
 | Run 004B | Local Anvil, 3/3 | Primary callback allowance 750k per ticket, Sentinel 500k. The public preflight stopped before signing. The Lasna planning scenario cost 3.1814932 lREACT against a 3.10 cap. Zero public transactions. [Local receipts](evidence/run-004b/SIMULATED/) · [Quote](evidence/run-004b/preflight-budget.json) |
 | Run 005 | Local Foundry differential | One source log and one protection callback. Public execution awaits an upgraded, verified deployment. [Local gate review](docs/milestone-2-local-review.md) |
 | V3 | Local protocol tests | 17,738-byte vault, four roles, Permit2 witness, guarded yield recovery and per-chain fee pools. Public deployment is pending. [V3 verification](docs/v3-local.md) |
+
+**V3.0 · LegacyGuard DCA.** In the local rehearsal, a 5% rise buys one installment and a 3% drop sells half the position under the routine gas cap. At a 5% drop, the emergency gas cap applies and the strategy sells the remaining position, redeems idle yield and pauses. After 180 days without a fill or a funder heartbeat, a 14-day veto window precedes six installments to beneficiary B. [Replay the 39 contract snapshots](https://chain-sentry-azure.vercel.app/prototype?workspace=legacy)
+
+| LegacyGuard release checks | Foundry | Frontend | Public LegacyGuard transactions |
+|---|---:|---:|---:|
+| Local verification | 158/158 | 83/83 | 0 |
 
 The workbench reads `/api/health/onchain` for the current release status, callback allowances and signing blockers. A local pass does not change the public signing gate. [Recorded health response](docs/milestone-2-local-review.md)
 

@@ -864,3 +864,11 @@
   .ws-proto .ws-main { grid-column:1; padding:18px 14px 32px; }
   .ws-proto .ws-demo-policies { gap:10px; }
 }
+
+.ws-legacy .ws-demo-policies dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin-bottom: 0;
+}
+.ws-legacy dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
