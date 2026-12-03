@@ -1,79 +1,99 @@
 # ChainSentry
 
-![Powered by Reactive Network](https://img.shields.io/badge/Powered_by-Reactive_Network-406C4C) ![Solidity tests · 158](https://img.shields.io/badge/Solidity_tests-158-34513F) ![Frontend tests · 83](https://img.shields.io/badge/Frontend_tests-83-34513F) [![MIT License](https://img.shields.io/badge/License-MIT-58605C)](LICENSE)
+![Powered by Reactive Network](https://img.shields.io/badge/Powered_by-Reactive_Network-406C4C) ![Foundry tests](https://img.shields.io/badge/Foundry_tests-158-34513F) [![Guardian CI](https://github.com/linyiji/ChainSentry/actions/workflows/ci.yml/badge.svg)](https://github.com/linyiji/ChainSentry/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/License-MIT-58605C)](LICENSE)
 
-**Reactive Cross-Chain Risk Guardrails for Autonomous DeFi Vaults**
+**A non-custodial DeFi strategy workstation for individuals, DAO treasuries and trading agents.** Schedule buys or treasury sales, rehearse liquidity shocks and give the vault rules for the next trade. Principal stays on Base. Reactive Network carries market signals and protective instructions across chains.
 
-**基于 Reactive Network 的原生跨链风控哨兵。用户本金留在 Base，池事件与风控指令跨链。**
+**非托管链上策略工作台。** 编排分批买入或国库减持，入金前推演冲击，在运行中按规则跳过、撤回生息或暂停，事后逐笔核验资金。
 
-ChainSentry subscribes to an existing pool’s reserve logs, evaluates each strategy on Reactive Lasna and pauses the next eligible Base order when its threshold is crossed. Users fund a single non-custodial vault on Base. The protocol funds the Lasna sentinels.
+[Launch Workstation · 进入策略工作台](https://chain-sentry-azure.vercel.app/terminal) · [Website](https://chain-sentry-azure.vercel.app/) · [Judge guide](JUDGE.md)
 
-In public Run 004 branch A a 22% reserve drain produced a **1 s source-to-Base block timestamp difference** and **0 mUSDC spent on the paused installment**. Separately, the closing ledger reconciled **155 transactions across four accounts with 0 wei unexplained**. [Block receipts](JUDGE.md) · [Ledger](evidence/run-004/cost-ledger.json)
+In a controlled public testnet sample, a 22% reserve drain led to a Base pause with a **1 s** difference between block timestamps. Closing reconciliation covered **155 transactions across three chains**, with **0 wei unexplained** in all four accounts. [Receipts and accounting](#public-testnet-evidence)
 
-[Hosted website](https://chain-sentry-azure.vercel.app/) · [Hosted workbench](https://chain-sentry-azure.vercel.app/prototype) · [中文完整产品报告](docs/PRODUCT_STATUS_ZH.md) · [Documentation index](#documentation)
+## What you can do · 策略工作流
 
-## Architecture in 30 seconds · 三链分工
+| Step | What the user does | What to verify |
+|---|---|---|
+| Inspect and configure | Choose a pool and direction, size installments and set a cash buffer. Eligible idle principal can earn yield in an approved Base ERC-4626 vault. | Pool depth, order impact, fees and yield assumptions. |
+| Stress-test | Rehearse six shocks covering slippage, gas spikes, remote drains, cumulative selling, yield stress and a local drain during a relay outage. | Which installment skips, which funds move and which strategy pauses. |
+| Publish and bind | Review a workstation or MCP draft, approve the exact amount, create the strategy on Base and bind its observation sources. | Base creation, strategy ID, source binding and Lasna confirmation are separate checkpoints. Public signing follows the [release gate](https://chain-sentry-azure.vercel.app/api/health/onchain). |
+| Execute and reconcile | Once monitoring is active, contracts process installments and protective actions around the clock. | Per-token balances, owner claims, callback receipts and service charges. |
+
+Seven workspaces cover **Vault overview, Strategies, Builder, Pool library, Sentinel, Stress lab and Ledger**. The MCP stdio service exposes the same rule compiler and unsigned transaction preparation to trading agents. [MCP integration](mcp-server/README.md)
+
+## Why use the workstation? · 工具对比
+
+| Decision | ChainSentry | Standard scheduled DEX order | Hosted trading bot | Slippage limit or manual alert |
+|---|---|---|---|---|
+| Assess before funding | Pool inspection and six stress scenarios | Set pair, amount and schedule | Check the provider’s risk model | Estimate tolerances manually |
+| Put idle capital to work | Keep a hot buffer and opt into yield | Reserve funds for upcoming orders | Venue and mandate determine use | Deposit and redeem separately |
+| Detect a proportional drain | Compare reserves to the strategy baseline before spending | Needs a separate depth check | Add a reserve watcher | Spot price can be unchanged and minimum output can still pass |
+| Handle transient and lasting risk | Skip one tick, recall yield or pause | Fill, retry or fail per order terms | Operator implements recovery | Interpret the alert and intervene |
+| Verify permissions and cash flows | Owner withdrawals and receipt-level accounting | Inspect approvals and fills | Review custody, key access and exports | Reconcile wallet and swap records |
+
+These are common integration patterns. A particular venue or bot may implement additional controls.
+
+## Powered by Reactive Network · 资金与信号分离
 
 ```mermaid
 flowchart LR
-  U["Unichain Sepolia · external pool"] -->|Sync log| S["Lasna · CrossChainSentinelReactive"]
-  B["Base pool"] -->|Pool event| S
-  Y["Base yield adapter"] -->|Utilization event| G["Lasna · PoolGuardianReactiveV2"]
-  C["Lasna Cron"] --> G
-  S -->|react · threshold crossed| P["Base Callback Proxy"]
-  G -->|Scheduled or yield action| P
-  subgraph Base["Base Sepolia · custody and execution"]
-    P --> R["SentinelSignalRouter"]
-    R -->|Authenticated strategy action| V["SentinelVault / StrategyVaultV2"]
-    W["Owner wallet"] ==>|Principal| V
-    V ==>|Claim| W
-  end
+  W[Owner wallet] -->|Exact token allowance and deposit| V[Base strategy vault]
+  V <-->|Idle deposits and redemptions| Y[Approved Base yield vault]
+  V -->|Eligible swap| D[Base execution pool]
+  U[External pool] -->|Reserve or swap log| S[Reactive Lasna Sentinel]
+  Y -->|Utilization log| S
+  C[Lasna Cron] --> G[Primary Guardian]
+  S -->|Scoped protection request| R[Base callback proxy and router]
+  G -->|Scheduled tick| R
+  R -->|Authenticated instruction| V
+  V -->|Control event| S
 ```
 
-Unichain supplies the signal. Lasna subscribes, filters and pays for callbacks. The Base router authenticates the sender and strategy binding, and the vault checks local liquidity before a swap. The bold arrows show the owner’s funds. 用户无需向 Unichain 或 Lasna 转币。 [V2.2 contract roles](docs/sentinel-v22.md)
+- **Observe an existing pool.** Subscribe to compatible reserve, swap and utilization events emitted by the source contract. The user can monitor another chain while keeping the strategy assets on Base.
+- **Respond between installments.** Cron supplies scheduled ticks. Source logs can trigger a protection request between ticks, even while the workstation is closed.
+- **Share observation, isolate decisions.** In the local Run 005 rehearsal, one pool lost 22% of its reserves. The 15% strategy paused, and the 35% strategy completed its eligible installment. The last rule releases its six-field dynamic subscription, ending future trigger charges for that filter. The Control channel stays open. [Differential test](contracts/test/v22/Sentinel.t.sol)
+- **Decide at the vault.** Base authenticates the callback, checks the strategy ID, version, cycle and deadline, then rechecks local depth. A protective callback cannot redirect a withdrawal. Local V3 tests also cover Author, Funder, Executor and Recipient, Permit2 witness funding on Base and asynchronous Lasna confirmation. [V3 verification](docs/v3-local.md)
 
-## Why Reactive Network? · 五维对比
-
-| Design question | ChainSentry on Reactive | CCIP / LayerZero messaging | Oracle / Keeper | Centralized polling bot |
+| Responsibility | ChainSentry on Reactive | CCIP / LayerZero | Oracle / Keeper | Polling service |
 |---|---|---|---|---|
-| Existing pool, zero changes | Subscribe directly to its existing Sync log | An application or observer must initiate a message | Configure a matching feed or log-triggered upkeep | Observe the pool through RPC |
-| Event + Cron | Pool events and native Cron reach Reactive contracts | Add a trigger for event observation and scheduled work | Time, log and custom upkeeps are available. Remote action needs delivery | Schedule reads and operate the event loop |
-| Where is fan-out filtered? | Compare thresholds in Solidity on Lasna before requesting Base callbacks | Application chooses which messages to send | Implement per-strategy checks and connect cross-chain delivery | The worker filters and submits qualifying transactions |
-| Audit trail | Link the pool log, dispatch and Base receipt | Trace message and delivery receipts | Inspect feed updates and upkeep transactions | Reconcile operator logs with submitted transactions |
-| Custody and least privilege | Base authenticates the route, version and action. Owner controls claims | Receiver must enforce trusted peers and limit actions | Vault must scope the executor | Vault must scope the bot’s signing account |
+| Source integration | Subscribe to existing pool events | App or adapter originates the message | Register a feed, log or upkeep condition | Worker queries RPC |
+| Trigger | Market event or native Cron | Application provides the trigger | Time, log or conditional upkeep | Poll interval |
+| Per-strategy filtering | Evaluate on Lasna before requesting a callback | Implement in the sending or receiving application | Supply filtering and cross-chain delivery | Evaluate policies in the worker |
+| Audit trail | Origin, dispatch and Base protection receipts | Message and delivery records | Feed updates and upkeep transactions | Service logs and submitted transactions |
 
-ChainSentry needs to observe pools it cannot modify. Reactive combines this subscription, scheduled checks and Solidity filtering in one deployment model. Other designs allocate those jobs differently. Only ChainSentry was measured in the controlled run. [Reactive contracts](https://dev.reactive.network/reactive-contracts) · [CCIP](https://docs.chain.link/ccip/evm/getting-started) · [LayerZero](https://docs.layerzero.network/v2/concepts/layerzero-protocol-architecture) · [Chainlink Automation triggers](https://docs.chain.link/chainlink-automation/overview/automation-compatible-contracts)
+Integration references · [Reactive](https://dev.reactive.network/reactive-contracts) · [CCIP](https://docs.chain.link/ccip/concepts/architecture) · [LayerZero](https://docs.layerzero.network/v2/concepts/layerzero-protocol-architecture) · [Automation](https://docs.chain.link/data-streams/architecture)
 
-## Core capabilities · 能力与权限
+<a id="public-testnet-evidence"></a>
 
-- **Non-custodial vault.** The owner approves the input token and creates the policy on Base. The risk callback can pause a strategy, skip an eligible cycle or recall idle yield to its Base hot buffer. Recipient selection and owner claims stay outside that authority.
-- **Defense in depth.** Lasna checks the remote risk threshold. The vault independently checks eligibility and local depth before spending. A missed or delayed remote event can still be caught by the Base check when local conditions warrant it. [Run 003 evidence](evidence/runs/run-003-full-mvp/README.md)
-- **Scoped binding.** The owner configures an `attachOperator`. Base membership comes through authenticated control events. The relay verifies the committed sources and attaches the current strategy version on Lasna. The operator can bind monitoring under the contract’s checks. Vault ownership, policy signing and withdrawals remain with their respective owners. [Operator verification](docs/milestone-2-local-review.md)
-- **Agent tools.** `guardian_scan_pool` reads reserves and models risk. `guardian_compile_policy` compiles rules and computes the policy fingerprint. `guardian_prepare_transaction` returns unsigned calldata for wallet review. [MCP inputs and examples](mcp-server/README.md)
+## Typical risk scenarios · 公网广播实证
 
-## Run 005 differential fan-out test · 同池双策略
-
-One controlled Unichain pool emits one Sync after a **22%** proportional withdrawal. The local contract test binds two strategies to that pool. Lasna requests exactly **one protective callback**, then each strategy receives its next eligible tick.
-
-| Local result | S1 · 15% threshold | S2 · 35% threshold |
+| Market event | What happened to the user's strategy | Receipts |
 |---|---|---|
-| Lasna decision | Dispatch hard stop | Filter out the event |
-| Base result | PAUSED_RISK · 0 mUSDC spent | Remains eligible · 100 mUSDC spent on one installment |
+| External pool reserves fell 22% | Lasna requested a hard stop. Base paused the next installment in **1 s** of block time, debited **0 mUSDC** and preserved the 120 mUSDC buffer. The owner later claimed the funds. | [Source](https://unichain-sepolia.blockscout.com/tx/0x49dc9cc3db46db5980826dca957a492390da3eefff8bbe481f835cad5a708049) → [Lasna](https://lasna.reactscan.net/tx/0xa4e6ca563fbb95a3db6f4da4872ca34c7356166cd11d7edac6f3306573d423ce) → [Base](https://sepolia.basescan.org/tx/0x952a1fdc81e942de63cf20cd6cd2746c711a82a3aac484a18eaa472798f8b37a) |
+| Yield utilization reached 92% | **100 mUSDC** net returned to the Base buffer in **2 s**. The strategy stayed active. Later purchases at cycles 34 and 66 failed under the 500k callback allowance. | [Source](https://sepolia.basescan.org/tx/0x83c0f75f321d4e654a9ba4a9ccf163e21ee69c2d6212886ffaba123f7435fe14) → [Lasna](https://lasna.reactscan.net/tx/0x54678f407cd23a67fde1ee460d5378826af4dfed0c16224f65092342045e9ef6) → [Base](https://sepolia.basescan.org/tx/0x1673fb63afb7b3b21d8b1242f48955bf464c76f2b994850c636514762774c195) · [Failure diagnosis](docs/run-004/callback-gas-diagnostic.md) |
+| A transient alert cleared | Base emitted LocalRiskCleared in **1 s**, then skipped cycle 35. Owner nonce stayed at 3 and the rule reference count stayed at 1. The skip-budget endpoint was unconfirmed after cycle 67 failed. | [Source](https://sepolia.basescan.org/tx/0x278c745d1fa5332c33990e91b961d40b842b877ae399fe37a40ef6c6513a1612) → [Lasna](https://lasna.reactscan.net/tx/0xefe0b647ee2978a6236e7e6316a51f277b5a5e31df0a54b2e2e4b509a2bc107f) → [Base](https://sepolia.basescan.org/tx/0xa2d3ebd9e9496803dbeaf115d90425ec5e9da6f3b7900c9c8e0bdd880f61a662) · [Cycle 35](https://sepolia.basescan.org/tx/0x7883ad5b642a55cb76b38bd164e135c6d62f3a87bd3971cf955864e82ba44b41) |
+| A 25% drain went unforwarded | In Run 003 a later Cron callback reached Base. The vault checked local depth and refused the order, spending zero principal and charging zero new protocol fees. | [Source drain](https://sepolia.basescan.org/tx/0x0ee9f5dc8240880e43913bc28f1edb4385bf206285a7f0adb8bcbbc2f32e9425) · [Base refusal](https://sepolia.basescan.org/tx/0x8af2862a9549fa553f6dbfc2937c7cb35b7aac4c48962775b360027aceb4d6bc) · [Relay trace](evidence/runs/run-003-full-mvp/drain-reactive-trace.json) |
 
-The differential test is included in the Solidity regression suite. In the local workbench choose **一键体验沙盒演示 / Play sandbox demo** to replay the sequence without a wallet. Public Run 005 is pending. [Solidity assertions](contracts/test/v22/Sentinel.t.sol) · [Order size](contracts/test/v2/V2Fixture.sol)
+<!-- run004-status-start -->
+Run 004 closed **1/3 full rounds** on public testnets. All three strategies closed and owners claimed **360 mUSDC**. **155 transactions** reconciled with **0 wei unexplained** for four accounts. All three service payers recorded **zero debt** at their respective closing blocks. [Benchmark](docs/run-004/BENCHMARK.md) · [Pinned closing reads](evidence/run-004/finalized-close.json) · [Cost ledger](evidence/run-004/cost-ledger.json)
+<!-- run004-status-end -->
 
-## Quick start · 本地启动与验证
+The public samples used controlled Uniswap V2-compatible test fixtures on Base Sepolia and Unichain Sepolia with dispatch on Reactive Lasna. Seconds measure the sampled source and destination block timestamps. Run 004B passed all three scenarios **locally**, with a 750k Primary and 500k Sentinel callback allowance. Public V2.2 signing awaits finalized evidence and matching deployment identities. [Runtime health](https://chain-sentry-azure.vercel.app/api/health/onchain) · [004B verification](docs/run-004b/README.md) · [Run 003 archive](evidence/runs/run-003-full-mvp/README.md)
 
-From the repository root, use Node.js 22.13+ and npm. For contracts, install Foundry, initialize the pinned submodules and make the configured Solidity compiler available locally.
+**LegacyGuard DCA · local V3 rehearsal.** A 5% rise buys one installment, a 3% drop sells half, and a 5% drop uses the emergency gas cap to exit and redeem idle yield. After 180 days without a fill or funder heartbeat, a 14-day veto window precedes six installments to the beneficiary. The rehearsal offers 39 contract snapshots and used zero public transactions. [Try LegacyGuard](https://chain-sentry-azure.vercel.app/terminal?workspace=legacy)
+
+## Quick start · 本地运行
+
+Use Node.js 22.13+ and npm. From the repository root:
 
 ```sh
 npm ci --prefix frontend
 npm --prefix frontend run dev
 ```
 
-Open [the local homepage](http://localhost:3000/) or [the local workbench](http://localhost:3000/prototype). The sandbox demo uses browser state. The verification panel reads the server’s health endpoint. [Frontend routes and archived evidence](frontend/README.md)
+Open [the local terminal](http://localhost:3000/terminal). For a local wallet publication rehearsal, see the [workspace command](frontend/package.json). The [release configuration and operator checks](docs/milestone-2-local-review.md) describe public signing requirements.
 
-For MCP stdio, install the frontend dependencies above first. In a second terminal at the repository root run
+For MCP, install the frontend dependencies above, then run:
 
 ```sh
 npm ci --prefix mcp-server
@@ -81,101 +101,30 @@ npm --prefix mcp-server run build
 node mcp-server/dist/index.js
 ```
 
-Point an MCP client at the absolute path to that entry point. [Client configuration](mcp-server/README.md)
+Connect a stdio client to that entry point. The sequence is `guardian_scan_pool → guardian_compile_policy → guardian_prepare_transaction → owner wallet approval`. [Client configuration](mcp-server/README.md)
 
-To reproduce the milestone’s frontend and contract checks, run the following from the repository root
+### Reproduce the four regression suites
+
+Local verification of this workstation revision passed 158 Foundry and 86 frontend/core tests, including the homepage’s receipt and navigation checks.
+
+Initialize the pinned submodules and install the Foundry toolchain and configured Solidity compiler. Once dependencies and the compiler are cached:
 
 ```sh
 git submodule update --init --recursive
-npm --prefix frontend test && npm --prefix frontend run lint && npm --prefix frontend run build && (cd contracts && forge test --offline)
+(cd contracts && forge test --offline --fuzz-seed 0x4001)
+npm --prefix frontend test
+npm --prefix frontend run lint
+npm --prefix frontend run build
+npm --prefix mcp-server test
+node --test scripts/*.test.mjs
+node frontend/scripts/frozen-inputs.mjs --check
+bash scripts/compliance_check.sh
 ```
 
-The combined command uses a POSIX shell. In PowerShell, run the three npm commands separately, then run `forge test --offline` from `contracts`. To isolate the differential case add `--match-test testRun005SamePoolDifferentialDrain`. Additional repository checks include `npm --prefix mcp-server test`, `node --test scripts/*.test.mjs`, `node frontend/scripts/frozen-inputs.mjs --check` and `bash scripts/compliance_check.sh`. [Run 004B local reproduction](docs/run-004b/README.md)
+## Documentation
 
-## Verification log & current release gate · 实证与签名门禁
-
-<!-- run004-status-start -->
-**Run 004 is PARTIAL_LIVE (1/3). Product signing is locked.** All three demo strategies closed, users claimed 360 mUSDC, and 155 transactions reconciled across four accounts with zero unexplained wei. All three service payers had zero debt at their respective closing blocks. [Benchmark](docs/run-004/BENCHMARK.md) · [Finalized close](evidence/run-004/finalized-close.json) · [Transaction ledger](evidence/run-004/cost-ledger.json)
-<!-- run004-status-end -->
-
-| Release | Evidence | What it establishes |
-|---|---|---|
-| Run 001 | Public testnets | A ping, a Lasna dispatch and a Base callback link to one counter increment. [Spike](evidence/runs/run-001-spike/README.md) |
-| Run 003 | Public testnets, archived | A sell shock paused the strategy in 1 s with 10.00 mUSDC remaining. A separate 25% proportional drain went unforwarded. Base's local reserve check stopped the next order. [Both paths](evidence/runs/run-003-full-mvp/README.md) |
-| Run 004 | Public testnets, A complete, B/C partial | Three strategies used controlled pools and test tokens. Branch A completed. B/C have partial receipts. [Evidence directory](evidence/run-004/) |
-| Run 004B | Local Anvil, 3/3 | Primary callback allowance 750k per ticket, Sentinel 500k. The public preflight stopped before signing. The Lasna planning scenario cost 3.1814932 lREACT against a 3.10 cap. Zero public transactions. [Local receipts](evidence/run-004b/SIMULATED/) · [Quote](evidence/run-004b/preflight-budget.json) |
-| Run 005 | Local Foundry differential | One source log and one protection callback. Public execution awaits an upgraded, verified deployment. [Local gate review](docs/milestone-2-local-review.md) |
-| V3 | Local protocol tests | 17,738-byte vault, four roles, Permit2 witness, guarded yield recovery and per-chain fee pools. Public deployment is pending. [V3 verification](docs/v3-local.md) |
-
-**V3.0 · LegacyGuard DCA.** In the local rehearsal, a 5% rise buys one installment and a 3% drop sells half the position under the routine gas cap. At a 5% drop, the emergency gas cap applies and the strategy sells the remaining position, redeems idle yield and pauses. After 180 days without a fill or a funder heartbeat, a 14-day veto window precedes six installments to beneficiary B. [Replay the 39 contract snapshots](https://chain-sentry-azure.vercel.app/prototype?workspace=legacy)
-
-| LegacyGuard release checks | Foundry | Frontend | Public LegacyGuard transactions |
-|---|---:|---:|---:|
-| Local verification | 158/158 | 83/83 | 0 |
-
-The workbench reads `/api/health/onchain` for the current release status, callback allowances and signing blockers. A local pass does not change the public signing gate. [Recorded health response](docs/milestone-2-local-review.md)
-
-### Three risks, three different responses
-
-The middle column describes the exposure without the Reactive action. The experiment collected protected testnet receipts. The unprotected trade and an eight-second polling interval are counterfactuals.
-
-| Controlled scenario | Without a response | With ChainSentry, public Run 004 |
-|---|---|---|
-| A · Unichain pool reserves drop 22% | A scheduled order can remain eligible while remote liquidity has fallen, even at a similar spot price. | Lasna dispatched a hard stop. Base paused strategy 1 and debited 0 mUSDC. Full round passed, 1 s block-time difference. |
-| B · Base yield pool reaches 92% utilization | Idle principal can remain exposed to redemption pressure. | 100 mUSDC moved to the hot buffer in 2 s, strategy still active. Subsequent cycles 34 and 66 failed under the fixed 500k callback allowance. |
-| C · Transient Base shock clears | A hard pause can require an owner to resume and bind new monitoring rules. | Base cleared the alert in 1 s and skipped cycle 35. Owner nonce stayed 3 and reference count stayed 1. Cycle 67 failed. Hourly budget exhaustion remains unverified publicly. |
-
-The measured seconds come from linked block timestamps on separate chains. Full-branch percentiles have one completed A sample and zero B/C samples. [Raw observations](evidence/run-004/benchmark-raw.json) · [Gas diagnostic](docs/run-004/callback-gas-diagnostic.md)
-
-### Testnet wallet and operator configuration
-
-In the prototype, choose **Base Sepolia 测试网**, connect a browser wallet, then open a strategy draft's deployment review. The compiler can check the model fingerprint while public signing is locked. For a released deployment, select the actual execution pool, yield adapter when applicable, and observation addresses; the live fingerprint uses the Base chain ID and deployed vault. Base approvals and creation are signed in the browser. Preserve browser storage and the Base creation and binding receipts when resuming.
-
-Both Lasna contracts expose an owner-configured `attachOperator`. Primary receives strategy membership through authenticated Base control events. Sentinel attaches the version and observer commitment. The relay reports the actual Sentinel receipt; `primaryTxHash` is null for this operation. Use independent online keys `LASNA_ATTACH_OPERATOR_KEY` and `FAUCET_MINTER_KEY`, the public `LASNA_ATTACH_OPERATOR_ADDRESS`, and the release's `BASE_FAUCET_TOKEN` and `LASNA_SENTINEL_DEPLOYMENT_BLOCK`. Keep the owner keystore offline. Production requires healthy Upstash REST credentials. The faucet defaults to 500 mUSDC, one claim per address and three per IP in a rolling 24 hours.
-
-The six HTTP endpoints share [api-contracts.ts](frontend/src/lib/api-contracts.ts). `policyCommitment` in a bind request means the vault's **core policy hash**. The relay independently verifies the router's full source commitment against Lasna. A compact form compiles in the model domain; a live preview supplies the actual vault, chain, full policy and raw deposit. Reserve baselines and source coordinates are resolved before signing. Gas estimation covers the transaction currently executable by the owner. Bind gas depends on the mined strategy ID.
-
-For an isolated upgrade rehearsal use `node contracts/scripts/upgrade-preflight.mjs --dry-run`. To save a new local manifest append `--manifest <new-file>`. The simulation deploys both contracts, configures the attach operator, and checks callback allowances and mock service debt. Public release evidence is produced separately.
-
-With the frontend running, `node scripts/testnet-preflight.mjs` reads the three chain heads, payer balances, service reserves/debt, observed bytecode hashes and callback allowances. Set each chain's `*_PAYER_ADDRESS` and `*_MIN_WEI` using its RPC environment prefix, plus the independently verified runtime hashes in `EXPECTED_VAULT_CODE_HASH`, `EXPECTED_ROUTER_CODE_HASH`, `EXPECTED_SENTINEL_CODE_HASH` and `EXPECTED_PRIMARYGUARDIAN_CODE_HASH`. Missing observations or mismatches fail the check. This command is read-only.
-
-### Archived contract runtime sizes
-
-These are historical measurements predating the local attach-operator upgrade. Measured deployed bytecode with Solidity 0.8.29, Cancun, optimizer 200. The EIP-170 ceiling is 24,576 bytes. Interfaces and abstract storage definitions have no deployable runtime.
-
-| Version or role | Component | Runtime bytes |
-|---|---|---:|
-| V2.2 | [CrossChainSentinelReactive](contracts/src/v22/CrossChainSentinelReactive.sol) | 12,459 |
-| V2.2 | [SentinelSignalRouter](contracts/src/v22/SentinelSignalRouter.sol) | 22,313 |
-| V2.2 | [SentinelVault](contracts/src/v22/SentinelSignalRouter.sol) | 24,534 |
-| V2.2 | [SentinelPolicy](contracts/src/v22/SentinelTypes.sol) | 85 |
-| V2.2 base and dependencies | [UniswapV2Adapter](contracts/src/v2/adapters/UniswapV2Adapter.sol) | 1,947 |
-| V2.2 base and dependencies | [PoolGuardianReactiveV2](contracts/src/v2/guardian/PoolGuardianReactiveV2.sol) | 18,882 |
-| V2.2 base and dependencies | [MockERC4626YieldVault](contracts/src/v2/mocks/MockERC4626YieldVault.sol) | 5,217 |
-| V2.2 base and dependencies | [PoolRiskRegistry](contracts/src/v2/registry/PoolRiskRegistry.sol) | 10,771 |
-| V2.2 base and dependencies | [ExecutionControlLib](contracts/src/v2/types/ExecutionControlLib.sol) | 3,662 |
-| V2.2 base and dependencies | [PolicyStore](contracts/src/v2/types/StrategyTypesV2.sol) | 1,723 |
-| V2.2 base and dependencies | [Tanks](contracts/src/v2/types/StrategyTypesV2.sol) | 85 |
-| V2.2 base and dependencies | [StrategyVaultV2](contracts/src/v2/vault/StrategyVaultV2.sol) | 24,419 |
-| V2.2 base and dependencies | [IdleYieldManager](contracts/src/v2/yield/IdleYieldManager.sol) | 3,783 |
-| V2.2 base and dependencies | [BucketAccounting](contracts/src/v2/yield/YieldBuckets.sol) | 2,768 |
-| Controlled pools and assets | [MockERC20](contracts/src/amm/MockERC20.sol) | 1,896 |
-| Controlled pools and assets | [TestAMMPair](contracts/src/amm/TestAMMPair.sol) | 5,297 |
-| V2.2 origin fixtures | [RehearsalPool](contracts/script/v22/TriggerL1ShockRehearsal.s.sol) | 1,133 |
-| V2.2 origin fixtures | [RehearsalVesting](contracts/script/v22/TriggerL1ShockRehearsal.s.sol) | 550 |
-| V3 local | [BindingSentinelV3](contracts/src/v3/BindingSentinelV3.sol) | 13,352 |
-| V3 local | [ExecutionLibV3](contracts/src/v3/ExecutionLibV3.sol) | 2,061 |
-| V3 local | [PolicyLibV3](contracts/src/v3/PolicyLibV3.sol) | 1,595 |
-| V3 local | [SentinelRouterV3](contracts/src/v3/SentinelRouterV3.sol) | 15,297 |
-| V3 local | [SharedFeePoolV3](contracts/src/v3/SharedFeePoolV3.sol) | 2,419 |
-| V3 local | [StrategyVaultV3](contracts/src/v3/StrategyVaultV3.sol) | 17,738 |
-| V3 local | [YieldRecoveryLibV3](contracts/src/v3/YieldRecoveryLibV3.sol) | 3,796 |
-
-### Documentation
-
-| Reader | Start here |
+| Audience | Start here |
 |---|---|
-| Judges | [90-second walkthrough](JUDGE.md) · [DoraHacks submission](docs/dorahacks/BUIDL_EN.md) · [Video script](docs/dorahacks/VIDEO_SCRIPT_EN.md) |
-| Users and partners | [Product overview](docs/PRODUCT_OVERVIEW.md) · [中文产品报告](docs/PRODUCT_STATUS_ZH.md) · [Fee model](docs/fee-model.md) |
-| Developers | [Contract versions](contracts/README.md) · [Frontend](frontend/README.md) · [MCP server](mcp-server/README.md) |
-| Auditors | [Evidence index](evidence/README.md) · [Frozen V2 interfaces](contracts/artifacts-v2/README.md) · [V2.2 bindings](docs/sentinel-v22.md) · [Local V3 protocol](docs/v3-local.md) |
+| Strategy users | [Workstation guide](frontend/README.md) · [Chinese product overview](docs/PRODUCT_STATUS_ZH.md) · [Judge guide](JUDGE.md) |
+| Integration developers | [MCP tools and resources](mcp-server/README.md) · [State machine](docs/state-machine.md) · [Networks](config/networks.json) |
+| Protocol auditors and operators | [Evidence index](evidence/README.md) · [Contract versions and runtime sizes](contracts/README.md) · [Operator review](docs/milestone-2-local-review.md) · [Protocol documentation](docs/) |
