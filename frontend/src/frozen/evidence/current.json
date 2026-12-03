@@ -1,37 +1,112 @@
 {
   "dataSource": "ONCHAIN_LIVE",
-  "replay": {
-    "dataSource": "SIMULATED",
-    "txHash": "0xd6cf6722cb0bf277267881240b8182410111c56b6da76c6ed9821e6e0132c876",
-    "rows": [
-      {
-        "gasLimit": 500000,
-        "gasUsed": 385999,
-        "callbackFailure": true,
-        "dcaExecuted": false
-      },
-      {
-        "gasLimit": 600000,
-        "gasUsed": 405761,
-        "callbackFailure": false,
-        "dcaExecuted": true
-      },
-      {
-        "gasLimit": 750000,
-        "gasUsed": 405761,
-        "callbackFailure": false,
-        "dcaExecuted": true
-      },
-      {
-        "gasLimit": 900000,
-        "gasUsed": 405761,
-        "callbackFailure": false,
-        "dcaExecuted": true
-      }
-    ]
-  },
   "settlement": {
-    "transactionCount": 155,
+    "claims": [
+      {
+        "id": "1",
+        "owner": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+        "inputToken": "0x179501fE6e1D038c3db4D64a941355AB5c4d2378",
+        "outputToken": "0x88e6B1765eA5C6CFE57f893211B2fB5236F1c51d",
+        "principalAndYieldRaw": "110000000",
+        "outputRaw": "4979519038409918",
+        "txHash": "0xe798389ef9dd8b8850456cce47f12f74ce98683e573b27e497be91d7b453765f",
+        "logIndex": 29
+      },
+      {
+        "id": "2",
+        "owner": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+        "inputToken": "0x179501fE6e1D038c3db4D64a941355AB5c4d2378",
+        "outputToken": "0x88e6B1765eA5C6CFE57f893211B2fB5236F1c51d",
+        "principalAndYieldRaw": "100000000",
+        "outputRaw": "9956058721915866",
+        "txHash": "0xfd265cd48fb8ec5e9f8c2340c8469c16aaa92bc72838ff04c33d5386fbf8321e",
+        "logIndex": 2
+      },
+      {
+        "id": "3",
+        "owner": "0x24D71F623f70ab27a064BdefC578FbA2B2d08106",
+        "inputToken": "0x179501fE6e1D038c3db4D64a941355AB5c4d2378",
+        "outputToken": "0x88e6B1765eA5C6CFE57f893211B2fB5236F1c51d",
+        "principalAndYieldRaw": "110000000",
+        "outputRaw": "4976540277948451",
+        "txHash": "0x09a8f2fa050f7852a816478a2a743d9d4d6d5466368de73b53ddbfba8f690f3b",
+        "logIndex": 2
+      }
+    ],
+    "fills": [
+      {
+        "id": "1",
+        "grossRaw": "10000000",
+        "netRaw": "9990000",
+        "feeRaw": "10000",
+        "outputRaw": "4979519038409918",
+        "txHash": "0xe465692559109185be81d01ae34fa8711ab489e886e5bb706d01d3ed3895511e",
+        "logIndex": 8
+      },
+      {
+        "id": "2",
+        "grossRaw": "10000000",
+        "netRaw": "9990000",
+        "feeRaw": "10000",
+        "outputRaw": "4978525821015068",
+        "txHash": "0xf68b9d91245025cfd6646b4dc1c1d4f86ad3bd360b0d53c53ec77909a5f06c60",
+        "logIndex": 11
+      },
+      {
+        "id": "2",
+        "grossRaw": "10000000",
+        "netRaw": "9990000",
+        "feeRaw": "10000",
+        "outputRaw": "4977532900900798",
+        "txHash": "0xabe47af5513c91b53e51b8530cf0a95d8070154c1fce753184007a6692ee1aab",
+        "logIndex": 8
+      },
+      {
+        "id": "3",
+        "grossRaw": "10000000",
+        "netRaw": "9990000",
+        "feeRaw": "10000",
+        "outputRaw": "4976540277948451",
+        "txHash": "0x6b8f41af6e7f0aaddf50f31781d855645f59325d107f6e5ea5c5b68220114f5b",
+        "logIndex": 23
+      }
+    ],
+    "finalPositions": [
+      {
+        "id": "1",
+        "version": 1,
+        "status": 6,
+        "claimTx": "0xe798389ef9dd8b8850456cce47f12f74ce98683e573b27e497be91d7b453765f",
+        "claimedInputRaw": "110000000",
+        "claimedOutputRaw": "4979519038409918",
+        "idleShares": "0",
+        "claimableInRaw": "0",
+        "claimableOutRaw": "0"
+      },
+      {
+        "id": "2",
+        "version": 1,
+        "status": 6,
+        "claimTx": "0xfd265cd48fb8ec5e9f8c2340c8469c16aaa92bc72838ff04c33d5386fbf8321e",
+        "claimedInputRaw": "100000000",
+        "claimedOutputRaw": "9956058721915866",
+        "idleShares": "0",
+        "claimableInRaw": "0",
+        "claimableOutRaw": "0"
+      },
+      {
+        "id": "3",
+        "version": 1,
+        "status": 6,
+        "claimTx": "0x09a8f2fa050f7852a816478a2a743d9d4d6d5466368de73b53ddbfba8f690f3b",
+        "claimedInputRaw": "110000000",
+        "claimedOutputRaw": "4976540277948451",
+        "idleShares": "0",
+        "claimableInRaw": "0",
+        "claimableOutRaw": "0"
+      }
+    ],
+    "transactionCount": 204,
     "walletCount": 4,
     "reconciledWallets": 4,
     "residualsWei": [
@@ -40,110 +115,107 @@
       "0",
       "0"
     ],
-    "claimedMUSDC": "360",
-    "claimsSource": "docs/run-004/BENCHMARK.md",
     "heads": {
       "1301": {
-        "number": "69031107",
-        "hash": "0xdc0ffdfcbe1ab4b6b6a515fcc30dada88dce7a5c44239706a86488fcbaaebc8f",
-        "timestamp": "1795883535"
+        "number": "69431958",
+        "hash": "0x6496667d0d2f3416cf8a1540d9f7c3dc94589a794394e197fa894020a0a68f96",
+        "timestamp": "1796284386"
       },
       "84532": {
-        "number": "64809840",
-        "hash": "0x71c387cc95feec5a22fce545e33bd4fa5d300ef8d1f2317be5943c335eb497af",
-        "timestamp": "1795883836"
+        "number": "66814500",
+        "hash": "0x2b127349c1d6b57cbe69ebe831347108f8cf55c1d3dc598aa2b0d01d4aed5fc1",
+        "timestamp": "1796284768"
       },
       "5318007": {
-        "number": "9470946",
-        "hash": "0x3b4c536fb2aae3ae60d5f207e7d30c7cd0255bf9a23c6f18838ce68a254d91bf",
-        "timestamp": "1795885132"
+        "number": "9840377",
+        "hash": "0x328dcfa4898043ff6d6652412e1ac7a7b49599d4178510e142ee78663cd116ea",
+        "timestamp": "1796286073"
       }
     },
     "chains": [
       {
         "chainId": 1301,
         "currency": "ETH",
-        "deployFeeWei": "697853530212",
-        "closingBlock": 69031107,
+        "deployFeeWei": "272359547407",
+        "closingBlock": "69431958",
         "netServiceWei": "0"
       },
       {
         "chainId": 84532,
         "currency": "ETH",
-        "deployFeeWei": "102853354216355",
-        "closingBlock": 64809840,
-        "netServiceWei": "23209263000000"
+        "deployFeeWei": "109244760940352",
+        "closingBlock": "66814500",
+        "netServiceWei": "40270025400000"
       },
       {
         "chainId": 5318007,
         "currency": "lREACT",
-        "deployFeeWei": "739447500000000000",
-        "closingBlock": 9470961,
-        "netServiceWei": "1670308400000000000"
+        "deployFeeWei": "766310800007663108",
+        "closingBlock": "9840377",
+        "netServiceWei": "2478279300000000000"
       }
     ]
   },
   "terminal": {
     "payers": [
       {
-        "payer": "0x71F83556b969cac3fD7092cA847dc389E2391B72",
+        "payer": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
         "chainId": 84532,
         "debt": "0",
-        "blockNumber": "64809840"
+        "blockNumber": "66811129"
       },
       {
-        "payer": "0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5",
+        "payer": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
         "chainId": 5318007,
         "debt": "0",
-        "blockNumber": "9470946"
+        "blockNumber": "9838646"
       },
       {
-        "payer": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
+        "payer": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
         "chainId": 5318007,
         "debt": "0",
-        "blockNumber": "9470946"
+        "blockNumber": "9838646"
       }
     ],
     "dynamicFilters": 8,
     "clearedFilters": 8,
     "controlActive": true,
-    "filterBlock": "9470946"
+    "filterBlock": "9838517"
   },
   "accounting": [
-    "链 84532 · 0x476F44b11F5C942c58f4c8E3d0300E5710743585 / 0x71F83556b969cac3fD7092cA847dc389E2391B72 · debt == 0 @ 64809840",
-    "链 5318007 · 0x8888888888888888888888888888888888888888 / 0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5 · debt == 0 @ 9470946",
-    "链 5318007 · 0x8888888888888888888888888888888888888888 / 0xAe1E00AC039a96727682f7829B1f4087017469E7 · debt == 0 @ 9470946",
-    "动态过滤器已清零 8/8 @ 9470946",
+    "链 84532 · 0x476F44b11F5C942c58f4c8E3d0300E5710743585 / 0x02672F6226225BdD88F6c6764f319115cbF6c4a6 · debt == 0 @ 66811129",
+    "链 5318007 · 0x8888888888888888888888888888888888888888 / 0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e · debt == 0 @ 9838646",
+    "链 5318007 · 0x8888888888888888888888888888888888888888 / 0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3 · debt == 0 @ 9838646",
+    "动态过滤器已清零 8/8 @ 9838517",
     "永久 Control 监听保留",
-    "Branch C Owner 收盘 nonce 5",
-    "链 1301 · 0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330 · 期初 22000000000000000 → 期末 21999257032849973 · 手续费 742967150027 wei",
-    "链 84532 · 0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330 · 期初 56949333900925531 → 期末 41629616062556126 · 手续费 119717838369405 wei",
-    "链 84532 · 0x24D71F623f70ab27a064BdefC578FbA2B2d08106 · 期初 0 → 期末 2993341724854449 · 手续费 6658275145551 wei",
-    "链 5318007 · 0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330 · 期初 1997391919994973919 → 期末 221014719992008188 · 手续费 1046377200002965731 wei",
-    "0x71F83556b969cac3fD7092cA847dc389E2391B72 · 押金本金 200000000000000 · 留存净额度 176790737000000 wei",
-    "0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5 · 押金本金 1600000000000000000 · 留存净额度 167696900000000000 wei",
-    "0xAe1E00AC039a96727682f7829B1f4087017469E7 · 押金本金 330000000000000000 · 留存净额度 91994700000000000 wei",
-    "drain-01 · 三跳边际成本 · 链 1301 · 45113619815 wei",
+    "链 1301 · 0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330 · 期初 21999257032849973 → 期末 21998969287771680 · 手续费 287745078293 wei",
+    "链 84532 · 0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330 · 期初 61629490062555980 → 期末 61096262212437078 · 手续费 126569574973351 wei",
+    "链 5318007 · 0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330 · 期初 13368914719991987188 → 期末 6710984819981327729 · 手续费 1065945900010659459 wei",
+    "链 84532 · 0x24D71F623f70ab27a064BdefC578FbA2B2d08106 · 期初 2993341724854449 → 期末 2993174435984300 · 手续费 6825564015700 wei",
+    "0x02672F6226225BdD88F6c6764f319115cbF6c4a6 · 押金本金 400000000000000 · 留存净额度 359729974600000 wei",
+    "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3 · 押金本金 1850000000000000000 · 留存净额度 1613704700000000000 wei",
+    "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e · 押金本金 3741984000000000000 · 留存净额度 1500000000000000000 wei",
+    "drain-01 · 三跳边际成本 · 链 1301 · 15385530886 wei",
     "drain-01 · 三跳边际成本 · 链 84532 · 1970410200000 wei",
-    "drain-01 · 三跳边际成本 · 链 5318007 · 21317700000000000 wei",
-    "recall-01 · 尝试成本 · 链 1301 · 0 wei",
-    "recall-01 · 尝试成本 · 链 84532 · 7457401706934 wei",
-    "recall-01 · 尝试成本 · 链 5318007 · 96641900000000000 wei",
-    "recover-01 · 尝试成本 · 链 1301 · 0 wei",
-    "recover-01 · 尝试成本 · 链 84532 · 11862304942935 wei",
-    "recover-01 · 尝试成本 · 链 5318007 · 131635000000061774 wei"
+    "drain-01 · 三跳边际成本 · 链 5318007 · 71866700000000000 wei",
+    "recall-01 · 三跳边际成本 · 链 1301 · 0 wei",
+    "recall-01 · 三跳边际成本 · 链 84532 · 8961673800080 wei",
+    "recall-01 · 三跳边际成本 · 链 5318007 · 636244200000000000 wei",
+    "recover-01 · 三跳边际成本 · 链 1301 · 0 wei",
+    "recover-01 · 三跳边际成本 · 链 84532 · 22593572420015 wei",
+    "recover-01 · 三跳边际成本 · 链 5318007 · 1232919700000000000 wei"
   ],
-  "sentinel": "0xAe1E00AC039a96727682f7829B1f4087017469E7",
-  "status": "PARTIAL_LIVE",
-  "vault": "0xcc3A84D51125617aDA7e9683a22e29aA9c69513B",
-  "router": "0x71F83556b969cac3fD7092cA847dc389E2391B72",
-  "primaryGuardian": "0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5",
+  "sentinel": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+  "status": "FINALIZED_LIVE",
+  "vault": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341",
+  "router": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+  "primaryGuardian": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
   "rounds": [
     {
       "strategyId": "1",
       "beforeState": "ACTIVE",
-      "hotBeforeRaw": "120000000",
-      "hotAfterRaw": "120000000",
+      "hotBeforeRaw": "110000000",
+      "hotAfterRaw": "110000000",
       "reserveDropBps": "2200",
       "label": "drain-01",
       "branch": "A",
@@ -151,85 +223,68 @@
       "hops": [
         {
           "chainId": 1301,
-          "txHash": "0x49dc9cc3db46db5980826dca957a492390da3eefff8bbe481f835cad5a708049",
-          "block": "69024036",
+          "txHash": "0xa788ecdf86b50d090ac99b56dc17cc0adee7b40eb5ad542a77a03e0986393f1c",
+          "block": "69420830",
           "logIndex": 0,
-          "url": "https://unichain-sepolia.blockscout.com/tx/0x49dc9cc3db46db5980826dca957a492390da3eefff8bbe481f835cad5a708049"
+          "url": "https://unichain-sepolia.blockscout.com/tx/0xa788ecdf86b50d090ac99b56dc17cc0adee7b40eb5ad542a77a03e0986393f1c"
         },
         {
           "chainId": 5318007,
-          "txHash": "0xa4e6ca563fbb95a3db6f4da4872ca34c7356166cd11d7edac6f3306573d423ce",
-          "block": "9462970",
+          "txHash": "0xf156b59bd86211b8452eb02d141b816934700be17de8b5304a5f025dcd08d135",
+          "block": "9828580",
           "logIndex": 3,
-          "url": "https://lasna.reactscan.net/tx/0xa4e6ca563fbb95a3db6f4da4872ca34c7356166cd11d7edac6f3306573d423ce"
+          "url": "https://lasna.reactscan.net/tx/0xf156b59bd86211b8452eb02d141b816934700be17de8b5304a5f025dcd08d135"
         },
         {
           "chainId": 84532,
-          "txHash": "0x952a1fdc81e942de63cf20cd6cd2746c711a82a3aac484a18eaa472798f8b37a",
-          "block": "64772984",
+          "txHash": "0x37fae5e5a049eedf041afd3fbef7d76517dbecf30a937c52934292ec765634c7",
+          "block": "66756954",
           "logIndex": 2,
-          "url": "https://sepolia.basescan.org/tx/0x952a1fdc81e942de63cf20cd6cd2746c711a82a3aac484a18eaa472798f8b37a"
+          "url": "https://sepolia.basescan.org/tx/0x37fae5e5a049eedf041afd3fbef7d76517dbecf30a937c52934292ec765634c7"
         }
       ],
       "state": "PAUSED_RISK",
       "spentDeltaRaw": "0",
       "failedTickets": [],
       "blockSeconds": 1,
-      "observerMs": -640
+      "observerMs": 25
     },
     {
       "strategyId": "2",
       "beforeState": "ACTIVE",
       "hotBeforeRaw": "20000000",
-      "hotAfterRaw": "120000000",
+      "hotAfterRaw": "110000000",
       "label": "recall-01",
       "branch": "B",
-      "complete": false,
+      "complete": true,
       "hops": [
         {
           "chainId": 84532,
-          "txHash": "0x83c0f75f321d4e654a9ba4a9ccf163e21ee69c2d6212886ffaba123f7435fe14",
-          "block": "64774249",
-          "logIndex": 4,
-          "timestamp": 1795876718,
-          "url": "https://sepolia.basescan.org/tx/0x83c0f75f321d4e654a9ba4a9ccf163e21ee69c2d6212886ffaba123f7435fe14"
+          "txHash": "0x5817424c53fcef0f43b7c9bb67ea2c5a13dda11900a5bf85b1be93c364565e71",
+          "block": "66758600",
+          "logIndex": 5,
+          "url": "https://sepolia.basescan.org/tx/0x5817424c53fcef0f43b7c9bb67ea2c5a13dda11900a5bf85b1be93c364565e71"
         },
         {
           "chainId": 5318007,
-          "txHash": "0x54678f407cd23a67fde1ee460d5378826af4dfed0c16224f65092342045e9ef6",
-          "block": "9463207",
-          "logIndex": 8,
-          "timestamp": 1795876718,
-          "url": "https://lasna.reactscan.net/tx/0x54678f407cd23a67fde1ee460d5378826af4dfed0c16224f65092342045e9ef6"
+          "txHash": "0x8d830e2246f636162dff33c68cd814969b0e84f9a888096fa8d58ed76bd79f1e",
+          "block": "9828880",
+          "logIndex": 9,
+          "url": "https://lasna.reactscan.net/tx/0x8d830e2246f636162dff33c68cd814969b0e84f9a888096fa8d58ed76bd79f1e"
         },
         {
           "chainId": 84532,
-          "txHash": "0x1673fb63afb7b3b21d8b1242f48955bf464c76f2b994850c636514762774c195",
-          "block": "64774256",
+          "txHash": "0x05f5db876486e0ed02e0d6f0c7d8c681708f0924a949a20dfdaa44d9139623c4",
+          "block": "66758606",
           "logIndex": 11,
-          "timestamp": 1795876720,
-          "url": "https://sepolia.basescan.org/tx/0x1673fb63afb7b3b21d8b1242f48955bf464c76f2b994850c636514762774c195"
+          "url": "https://sepolia.basescan.org/tx/0x05f5db876486e0ed02e0d6f0c7d8c681708f0924a949a20dfdaa44d9139623c4"
         }
       ],
       "state": "ACTIVE",
+      "spentDeltaRaw": "10000000",
       "netRedeemedRaw": "100000000",
-      "sameVersionFillObserved": false,
-      "failedTickets": [
-        {
-          "cycle": 34,
-          "txHash": "0xd6cf6722cb0bf277267881240b8182410111c56b6da76c6ed9821e6e0132c876",
-          "block": 64790570,
-          "gasUsed": 385999,
-          "url": "https://sepolia.basescan.org/tx/0xd6cf6722cb0bf277267881240b8182410111c56b6da76c6ed9821e6e0132c876"
-        },
-        {
-          "cycle": 66,
-          "txHash": "0xc38a5842998be22497c7b53d4e7bc9c42c2159ea1b8e60f8f7243fc314058051",
-          "block": 64807919,
-          "gasUsed": 385999,
-          "url": "https://sepolia.basescan.org/tx/0xc38a5842998be22497c7b53d4e7bc9c42c2159ea1b8e60f8f7243fc314058051"
-        }
-      ],
+      "sameVersionFillObserved": true,
+      "failedTickets": [],
       "blockSeconds": 2,
       "observerMs": 0
     },
@@ -237,67 +292,57 @@
       "strategyId": "3",
       "beforeState": "ACTIVE",
       "hotBeforeRaw": "120000000",
-      "hotAfterRaw": "120000000",
+      "hotAfterRaw": "110000000",
       "label": "recover-01",
       "branch": "C",
-      "complete": false,
+      "complete": true,
       "hops": [
         {
           "chainId": 84532,
-          "txHash": "0x278c745d1fa5332c33990e91b961d40b842b877ae399fe37a40ef6c6513a1612",
-          "block": "64792304",
-          "logIndex": 5,
-          "timestamp": 1795880329,
-          "url": "https://sepolia.basescan.org/tx/0x278c745d1fa5332c33990e91b961d40b842b877ae399fe37a40ef6c6513a1612"
+          "txHash": "0xd80a08f74d5baeae0b500b56f50980ba7f2204f87b71980432412fce1357ec49",
+          "block": "66776737",
+          "logIndex": 22,
+          "url": "https://sepolia.basescan.org/tx/0xd80a08f74d5baeae0b500b56f50980ba7f2204f87b71980432412fce1357ec49"
         },
         {
           "chainId": 5318007,
-          "txHash": "0xefe0b647ee2978a6236e7e6316a51f277b5a5e31df0a54b2e2e4b509a2bc107f",
-          "block": "9466525",
+          "txHash": "0xcaf62e61429866d86efee462599d0b19e2f4318422087a40172bbfcb19a912ac",
+          "block": "9832211",
           "logIndex": 2,
-          "timestamp": 1795880329,
-          "url": "https://lasna.reactscan.net/tx/0xefe0b647ee2978a6236e7e6316a51f277b5a5e31df0a54b2e2e4b509a2bc107f"
+          "url": "https://lasna.reactscan.net/tx/0xcaf62e61429866d86efee462599d0b19e2f4318422087a40172bbfcb19a912ac"
         },
         {
           "chainId": 84532,
-          "txHash": "0xa2d3ebd9e9496803dbeaf115d90425ec5e9da6f3b7900c9c8e0bdd880f61a662",
-          "block": "64792310",
-          "logIndex": 0,
-          "timestamp": 1795880330,
-          "url": "https://sepolia.basescan.org/tx/0xa2d3ebd9e9496803dbeaf115d90425ec5e9da6f3b7900c9c8e0bdd880f61a662"
+          "txHash": "0xcf415a6f22ecb0f27e97a9b20f7929e3438e7dae8179426aca0b76a2845dfa0d",
+          "block": "66776746",
+          "logIndex": 18,
+          "url": "https://sepolia.basescan.org/tx/0xcf415a6f22ecb0f27e97a9b20f7929e3438e7dae8179426aca0b76a2845dfa0d"
         }
       ],
       "state": "ACTIVE",
-      "softSkipBudgetReached": false,
-      "failedTickets": [
-        {
-          "cycle": 67,
-          "txHash": "0x1a660f50a034fe0929df3091269f27389d037a84c21f94f4fd96909b537a8e12",
-          "block": 64808469,
-          "gasUsed": 385999,
-          "url": "https://sepolia.basescan.org/tx/0x1a660f50a034fe0929df3091269f27389d037a84c21f94f4fd96909b537a8e12"
-        }
-      ],
+      "spentDeltaRaw": "10000000",
+      "softSkipBudgetReached": true,
+      "failedTickets": [],
       "events": [
         {
           "name": "LocalRiskCleared",
-          "url": "https://sepolia.basescan.org/tx/0xa2d3ebd9e9496803dbeaf115d90425ec5e9da6f3b7900c9c8e0bdd880f61a662"
+          "url": "https://sepolia.basescan.org/tx/0xcf415a6f22ecb0f27e97a9b20f7929e3438e7dae8179426aca0b76a2845dfa0d"
         },
         {
           "name": "ExternalTickSkipped",
-          "cycle": "35",
-          "url": "https://sepolia.basescan.org/tx/0x7883ad5b642a55cb76b38bd164e135c6d62f3a87bd3971cf955864e82ba44b41"
+          "cycle": "67",
+          "url": "https://sepolia.basescan.org/tx/0xcb21216b51a208c72b47a60eadc538ff39e9cd80dede6009b5105ec8489d90e0"
         }
       ],
       "nonce": [
-        3,
-        3
+        8,
+        8
       ],
       "refs": [
         "1",
         "1"
       ],
-      "blockSeconds": 1,
+      "blockSeconds": 2,
       "observerMs": 0
     }
   ],
@@ -312,41 +357,41 @@
         1
       ],
       "observerMs": [
-        -640,
-        -640,
-        -640
+        25,
+        25,
+        25
       ]
     },
     {
       "branch": "B",
       "attempted": 1,
-      "completed": 0,
+      "completed": 1,
       "blockSeconds": [
-        null,
-        null,
-        null
+        2,
+        2,
+        2
       ],
       "observerMs": [
-        null,
-        null,
-        null
+        0,
+        0,
+        0
       ]
     },
     {
       "branch": "C",
       "attempted": 1,
-      "completed": 0,
+      "completed": 1,
       "blockSeconds": [
-        null,
-        null,
-        null
+        2,
+        2,
+        2
       ],
       "observerMs": [
-        null,
-        null,
-        null
+        0,
+        0,
+        0
       ]
     }
   ],
-  "runId": "run-004"
+  "runId": "run-004b"
 }

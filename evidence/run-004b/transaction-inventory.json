@@ -1,0 +1,275 @@
+{
+  "runId": "run-004b",
+  "dataSource": "ONCHAIN_LIVE",
+  "sentinel": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+  "primaryGuardian": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+  "vault": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341",
+  "router": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+  "transactions": [
+    {
+      "chainId": 1301,
+      "txHash": "0x2431b70337aea2f75b34faaadfb882d2f15f411ee29167fa33a23a989fadae17",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 1301,
+      "txHash": "0x12b7b06bf7a34331614ff534260fe377048abc69e9b25da7b432835641234275",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0xf24d3a2c6587efffb737fae3244334762e2e54fa246ad6ccb4ad64e32406d749",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x61d61d911c1ff6c58c5df63987dc96e69ffec866420a38f31918119653cc3893",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x1b5959f9b0004e3858c1674a07d6b53592cee45058dd33e1d739e04dc08b996b",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x46f7e3c040a3e9a02eddc0a23b6a463633f379e62d6d4a7a8eece3c4cd4c2be8",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x707d672d827285ec975804ba2afafa955a17b4dee5641f021591700f9da2df48",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x97ce4a58848d6f3b4bd3b11046100b8a62c122a8f473baab3d8e9ce6c618e28c",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xc334516a182122fd7c70f10ca5e0a0b02ea9ec7fa91e4b85e1af4b01b41fdf0f",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xeabe2dcc6701467437c469154b4e672f6534e670247b1692aea125ce8b283595",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xb44d8f16c26e1dfc5663d8659a83487e1271b8f995bb23c3a99a116ff0723706",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x43f7595f579e4023e1119b07d8018fdaa15fe624275699aae18c1d85f4f28cc4",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xc996c5391ca54a021016376e2a513c896b7d5176cc9737cc526aef6ce2e8f889",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x9adeee54be635256988788c83dda9f275aa5eec3e0de5bfbd09b46df914639e9",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x50ec1737f83c6f25f11fddaceee70b6097f79bfe996356809dd578871ad5f2d5",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xe60c85f669aba8d162bbfa8ddb9941b02e76f30f4240235eb9126e2255113820",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x573e1c4a422386d84cdac741528a883951eb9a06a9455f9161c41ffdf1df577e",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xc1ae383e8a44c42885cb020812724fa0ab4089865ebb0afcc71ce420d7f9f719",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x8c402a109280e117fe381189251fd0d4be1d753aa78e52cd78df3424c00164d1",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x6bbb5dfa01956e26c4b002f05fc6c077807c81bbcdb2f277d348388f7c54daed",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xc6266ccf40a938ad62fd77eb177685b36bd5e7ba8c0006a3529aa0ac902d50a3",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x484437618717c1cdd4fa0189b9e062680e5116e4d16f7749063474cb6ef2772b",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x52e320eaf1ee2dd7f8666159937cf1e78a2e9570369f8a39b5ac8a62c4bc64b9",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x939f5b5781e68e957788e9d337ef60e06791e3ae9205fff0cd8e5690aece0652",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xf4ff434627c3df56f030dca58be191c1051c3ddb0b0fdb297151093f5a7cd311",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xedec3f937a4f9595c6d92bb2eff18f45a7726a4d694a30b3f991ed9fd9176502",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xde2c4946173cca9cb19feffa23c34db6aeb1804284d48f10c60a903e55c66cb9",
+      "stage": "funding"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x6e4739100de712af3c9d98f380b95f631add93e4ec447093d8f85e45ce72ef31",
+      "stage": "funding"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0xae9b8f070653054bd776c607c1051dd8cd5c2fdcd582da10ec8898dcecdd6e38",
+      "stage": "funding"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x25422bdab4a008ccc7d3112f500ce3e26184453460364140a8a5a29eed5ac8cf",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x3ba386c524344f421cb2c559d16b3ce6cc984f59eae314ec2fc044dfdf3d9df0",
+      "stage": "deploy"
+    },
+    {
+      "chainId": 5318007,
+      "stage": "cleanup",
+      "txHash": "0x9358cf101bcda2e81a66697b39366cee0660b4cc94af9f811719ade30fc09b0f"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x77b9d2a96e8b90b9821dbf3bdd7647686741838852216aeac28e9791342df473",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9828401"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x61bb58fdc8273640ffd6325a93647a17c6731d1c316473dafb02d2270fa06037",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9828402"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x0a557805c698e388ab97e77480779e5029301348dee8ed96a2e34075863e1bf8",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9828402"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x937ea4d685715ef15a0afe333a33738a05222817cccac38f6eaa44718d43e0f8",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9828501"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0xfd39d307d09788b076d65932588f6fc0ba4df011e3c219efe1a82a72ac5f89b9",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9828701"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0xb6aaa91571335706a341589e896e5b83242a87241d796ef54a92b2fae0573ff4",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9828801"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x83f065352a16e60fbc0d031504fa30a78af47f90c5304d0dac132710107097dd",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9831901"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x29481db28b103ffc0a387d730cb24d85a2ed436082219e43a23b051b7a97ccad",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9832001"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x66392278026d3c79acd25060ab2a2abfd6f0c9419c1e84d77dc7ba288402bc3d",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9832101"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x5010432ff967ea891ddb3309089cbb8947d339bebe8e853709cf9e1c5d56e33c",
+      "stage": "cleanup",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9838401"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x5accc17b7294b259983b0f013b0891020c57110160ddf0b6d715ad73a923e7c4",
+      "stage": "cleanup",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9838501"
+    },
+    {
+      "chainId": 5318007,
+      "txHash": "0x70e2214cd7e24bb50815b3c2f159f8518ce2cd1b82513f9766e7d3b8358902d6",
+      "stage": "cleanup",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "9838513"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xe465692559109185be81d01ae34fa8711ab489e886e5bb706d01d3ed3895511e",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "66755994"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0x254fe1284ed08cc9c00b0f3fea68c7ffae1944f287c49492ce2676a4035d77c8",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "66755999"
+    },
+    {
+      "chainId": 84532,
+      "txHash": "0xe0038ea2a0204ef85e40098bc6c5ed9b6ea1c9b045dd43d60075ec876030ee8b",
+      "stage": "funding",
+      "attribution": "protocol log from this deployment within recorded operating window",
+      "block": "66756000"
+    }
+  ]
+}

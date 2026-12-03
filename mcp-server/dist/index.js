@@ -21,11 +21,22 @@ var deployments_default = {
     testPair: "0x86a484b2cf895e7e7ab9a0bbeb52551ac75d135e",
     mockUSDC: "0x39817778c761021C5FFeaC3BEd8c5FECB43Ce77f",
     mockWETH: "0x08aA546Db7C206061f430426a5c08B0a99dD03Dd",
-    strategyVault: "0xd9a4a9826384b8366c5599fecf2bada30b98bdbe"
+    strategyVault: "0xd9a4a9826384b8366c5599fecf2bada30b98bdbe",
+    sentinelVault: "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341",
+    sentinelSignalRouter: "0x02672F6226225BdD88F6c6764f319115cbF6c4a6"
   },
   reactiveLasna: {
     reactive: "0xdae6d3b4cff63d448f6f0eef34b2741ef351e3e0",
-    strategyGuardian: "0x08aa546db7c206061f430426a5c08b0a99dd03dd"
+    strategyGuardian: "0x08aa546db7c206061f430426a5c08b0a99dd03dd",
+    crossChainSentinelReactive: "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+    primaryGuardian: "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e"
+  },
+  unichainSepolia: {
+    rehearsalPool: "0xdAE6d3b4CfF63d448F6f0EEf34B2741EF351E3E0",
+    rehearsalVesting: "0xCf5F0D77E0d6631A96b81d44517FAfA77ae4d140"
+  },
+  v22Release: {
+    runId: "run-004b"
   }
 };
 

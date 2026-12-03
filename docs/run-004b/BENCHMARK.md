@@ -1,22 +1,48 @@
-# Run 004B benchmark
+# run-004b benchmark
 
-**Public benchmark stopped before signing on 30 November 2026.** All three finalized balance checks passed. The authorized Lasna cap is 3.10 lREACT. The serial benchmark quote including one additional slot rotation is 3.1814932 lREACT before further retries or unused closing deposits. Public attempts and transactions are both zero. There are no Run 004B payers, claims, public latency samples or close receipts. V2.2 signing remains locked.
+Percentiles use nearest rank across completed rounds of the same branch. Completion counts include every armed attempt. Signed block-time deltas include cross-chain clock skew. Observer deltas use first-seen logs on one monotonic clock and include polling and RPC delay.
 
-| Lasna quote component | lREACT | Basis |
-|---|---:|---|
-| Direct signer fees | 1.0463772 | Historical Run 004 direct transaction fees across deployment, funding, operations and cleanup |
-| Service on the ideal schedule | 1.6292056 | 63 Run 004B Anvil deliveries, 9,992,056 receipt gas, priced using the observed Lasna tariff at block 9,572,487 |
-| Waiting for one more rotation | 0.5059104 | 32 ticks at 0.0158097 each, measured by the historical Primary Guardian’s reserve changes at blocks 9,466,801, 9,466,901 and 9,467,001 |
-| **Serial run estimate** | **3.1814932** | **0.0814932 above the approved cap** |
+| Branch | Completed / attempted | Completion | Block seconds p50 / p90 / p95 | Observer ms p50 / p90 / p95 |
+|---|---:|---:|---|---|
+| A | 1/1 | 100.0% | 1 / 1 / 1 | 25 / 25 / 25 |
+| B | 1/1 | 100.0% | 2 / 2 / 2 | 0 / 0 / 0 |
+| C | 1/1 | 100.0% | 2 / 2 / 2 | 0 / 0 / 0 |
 
-The local sequence reaches B’s fill at cycle 2 and C’s first skip at cycle 3. In the public sequence C binds on Base after B fills, and Lasna attachment waits for the Base binding to become safe. The sampled Base safe head trailed latest by 238 seconds. The last two measured 32-tick windows took 3,476 and 3,490 seconds, about 109 seconds per tick. Missing the adjacent slot is therefore a material budget exposure. The extra rotation is a planning scenario. Actual safe lag, phase alignment and billed gas vary. Service consumption is counted once even when prepaid. Each additional retry or unused deposit requires additional budget.
+## drain-01 · Branch A
 
-[Finalized balance checks, tariff, block samples and quote in wei](../../evidence/run-004b/preflight-budget.json)
+Matched all branch conditions.
 
-| Scenario | Local Anvil result | Public finalized result |
-|---|---|---|
-| A · hard liquidity stop | Three matched hops, paused, zero installment spend | Pending |
-| B · yield recall | Net redemption of 100 mUSDC and a subsequent same-version purchase | Pending |
-| C · transient shock | Local clearance, soft skip, budget event, unchanged watch reference and owner nonce | Pending |
+- [Hop 1 · chain 1301 · block 69420830 · log 0](https://unichain-sepolia.blockscout.com/tx/0xa788ecdf86b50d090ac99b56dc17cc0adee7b40eb5ad542a77a03e0986393f1c)
+- [Hop 2 · chain 5318007 · block 9828580 · log 3](https://lasna.reactscan.net/tx/0xf156b59bd86211b8452eb02d141b816934700be17de8b5304a5f025dcd08d135)
+- [Hop 3 · chain 84532 · block 66756954 · log 2](https://sepolia.basescan.org/tx/0x37fae5e5a049eedf041afd3fbef7d76517dbecf30a937c52934292ec765634c7)
 
-[Local-only three-hop traces and benchmark](../../evidence/run-004b/SIMULATED/BENCHMARK.md) · [Local settlement and reconciliation](../../evidence/run-004b/SIMULATED/cost-ledger.json) · [Deployment and publication checklist](README.md) · [Historical Run 004 public benchmark](../run-004/BENCHMARK.md)
+Simulated 8 s poller, slice 3.5 s after drain. Net input 9990000, pre-drain quote 908759373833830746, drained quote 723352113541582286, difference 185407260292248460 output base units. Guard observed ahead of modeled slice: true. Modeled bad fills avoided: 1. Actual Base gross spend change across the armed window: 0 input base units. The comparison prices a hypothetical trade in the origin reserve curve. Real Base execution and origin liquidity are independent.
+
+## recall-01 · Branch B
+
+Matched all branch conditions.
+
+- [Hop 1 · chain 84532 · block 66758600 · log 5](https://sepolia.basescan.org/tx/0x5817424c53fcef0f43b7c9bb67ea2c5a13dda11900a5bf85b1be93c364565e71)
+- [Hop 2 · chain 5318007 · block 9828880 · log 9](https://lasna.reactscan.net/tx/0x8d830e2246f636162dff33c68cd814969b0e84f9a888096fa8d58ed76bd79f1e)
+- [Hop 3 · chain 84532 · block 66758606 · log 11](https://sepolia.basescan.org/tx/0x05f5db876486e0ed02e0d6f0c7d8c681708f0924a949a20dfdaa44d9139623c4)
+- Observer interrupted (round driver exited 1). Read-only collection resumed at 2026-12-03T05:17:46.593Z within the original window. [Interrupted sample](../../evidence/run-004b/observer-interruptions/recall-01.json).
+- Net redeemed to hot bucket: 100000000 input base units. [Subsequent fill, cycle 34](https://sepolia.basescan.org/tx/0xf68b9d91245025cfd6646b4dc1c1d4f86ad3bd360b0d53c53ec77909a5f06c60).
+
+## recover-01 · Branch C
+
+Matched all branch conditions.
+
+- [Hop 1 · chain 84532 · block 66776737 · log 22](https://sepolia.basescan.org/tx/0xd80a08f74d5baeae0b500b56f50980ba7f2204f87b71980432412fce1357ec49)
+- [Hop 2 · chain 5318007 · block 9832211 · log 2](https://lasna.reactscan.net/tx/0xcaf62e61429866d86efee462599d0b19e2f4318422087a40172bbfcb19a912ac)
+- [Hop 3 · chain 84532 · block 66776746 · log 18](https://sepolia.basescan.org/tx/0xcf415a6f22ecb0f27e97a9b20f7929e3438e7dae8179426aca0b76a2845dfa0d)
+- Soft skips consumed in cycles 67. [Budget reached](https://sepolia.basescan.org/tx/0x6b8f41af6e7f0aaddf50f31781d855645f59325d107f6e5ea5c5b68220114f5b). Watch refs 1 → 1. Base owner nonce 8 → 8.
+
+## On-chain cost and settlement
+
+| Chain | Deployment fee (wei) | Service consumption (wei) |
+|---|---:|---:|
+| 1301 | 272359547407 | 0 |
+| 84532 | 109244760940352 | 40270025400000 |
+| 5318007 | 766310800007663108 | 2478279300000000000 |
+
+204 receipts reconciled. See [per-token claims and realized fills](../../evidence/run-004b/cost-ledger.json).

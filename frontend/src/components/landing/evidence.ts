@@ -1,8 +1,10 @@
 import { formatUnits } from "viem";
 import run from "../../frozen/evidence/run-004/summary.json";
+import current from "../../frozen/evidence/current.json";
 import inspector from "../../frozen/evidence/run-004/inspector.json";
 import { receipt } from "../../lib/archive";
 import { networks } from "../../lib/network";
+import { DEPLOYED_CONTRACTS } from "../../lib/workstation-deployment";
 
 // Project the frozen receipts on the server. Only the display fields cross the client boundary.
 function round(branch: string) {
@@ -55,6 +57,12 @@ function baseReceipt(name: string) {
 }
 const balances = run.settlement.residualsWei;
 export const landingEvidence = {
+  finalized004b: current.runId === "run-004b" && DEPLOYED_CONTRACTS.ready
+    ? {
+        completed: current.branches.reduce((n, b) => n + b.completed, 0),
+        attempted: current.branches.reduce((n, b) => n + b.attempted, 0),
+      }
+    : null,
   drain: {
     seconds: drain.blockSeconds,
     drop: Number(drain.reserveDropBps) / 100,

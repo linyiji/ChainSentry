@@ -66,7 +66,7 @@ export function slowControl(before, afterReserves, netInput, guardMs) {
     outputShortfallRaw: clean - drained,
     outputShortfallBpsNumerator: (clean - drained) * 10000n,
     outputShortfallBpsDenominator: clean,
-    guardObservedBeforeModeledSlice: guardMs >= 0 && guardMs < 3500,
+    guardObservedBeforeModeledSlice: Number.isFinite(guardMs) && guardMs >= 0 && guardMs < 3500,
   };
 }
 
@@ -301,7 +301,9 @@ export function assess(cfg, r, events) {
       })),
       originTimestamp: origin.timestamp,
       chainDeltaSeconds: destination.timestamp - origin.timestamp,
-      observedDeltaMs: destination.seenMs - origin.seenMs,
+      observedDeltaMs: Number.isFinite(destination.seenMs) && Number.isFinite(origin.seenMs)
+        ? destination.seenMs - origin.seenMs
+        : null,
     };
   }
   return answer;
@@ -577,6 +579,10 @@ export function render(rows, id = "run-004") {
     for (const [i, h] of (r.hops ?? []).entries())
       lines.push(
         `- [Hop ${i + 1} · chain ${h.chain} · block ${h.block} · log ${h.index}](${h.url})`,
+      );
+    for (const interruption of r.captureInterruptions ?? [])
+      lines.push(
+        `- Observer interrupted (${interruption.failure}). Read-only collection resumed at ${interruption.resumedAt} within the original window. [Interrupted sample](../../evidence/${id}/${interruption.interruptedRecord}).`,
       );
     for (const url of r.retries ?? []) lines.push(`- [Observed retry](${url})`);
     if (r.fallback)

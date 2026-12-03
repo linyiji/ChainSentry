@@ -1,0 +1,16 @@
+{
+  "runId": "run-004b",
+  "dataSource": "ONCHAIN_LIVE",
+  "actions": [
+    {
+      "chainId": 5318007,
+      "payer": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "valueWei": "391984000000000000",
+      "txHash": "0x9358cf101bcda2e81a66697b39366cee0660b4cc94af9f811719ade30fc09b0f",
+      "stage": "cleanup",
+      "block": "9838637",
+      "blockHash": "0xe352c8b405adf46edad9af8cf5c533c8751b161162c572f7d1f50dbaab692da6"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "runId": "run-004b",
+  "dataSource": "ONCHAIN_LIVE",
+  "chainId": 5318007,
+  "block": "9827772",
+  "blockHash": "0x4c9feed4eb5249696d3f75d231370f286a2b0b68255020c22e9b9a337c087110",
+  "blockTimestamp": "1796272381",
+  "observed": "post-deployment, before benchmark",
+  "readings": [
+    {
+      "role": "primaryGuardian",
+      "payer": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+      "owner": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+      "attachOperator": "0xf518FBA99E65fF21cb3400917dc8678d5EeD7aeD",
+      "callbackGas": "750000",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "reservesWei": "3350000000000000000",
+      "debtWei": "0"
+    },
+    {
+      "role": "sentinel",
+      "payer": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "owner": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+      "attachOperator": "0xf518FBA99E65fF21cb3400917dc8678d5EeD7aeD",
+      "callbackGas": "500000",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "reservesWei": "1850000000000000000",
+      "debtWei": "0"
+    }
+  ]
+}

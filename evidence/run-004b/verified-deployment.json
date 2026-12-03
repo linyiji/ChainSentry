@@ -1,0 +1,175 @@
+{
+  "runId": "run-004b",
+  "dataSource": "ONCHAIN_LIVE",
+  "vault": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341",
+  "router": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+  "sentinel": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+  "primaryGuardian": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+  "runtime": [
+    {
+      "chainId": 84532,
+      "label": "vault",
+      "address": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341",
+      "block": "66749078",
+      "blockHash": "0x0e0b66d4de4c767fe2e1e1d914ede375fb22eef76b587b7c180c61b09c168086",
+      "codeHash": "0xc7af52454eb6f5a4b3795c1546e25b621362e2edaaf1c9f2817897036e4a2e48",
+      "byteSize": 24534
+    },
+    {
+      "chainId": 84532,
+      "label": "router",
+      "address": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+      "block": "66749078",
+      "blockHash": "0x0e0b66d4de4c767fe2e1e1d914ede375fb22eef76b587b7c180c61b09c168086",
+      "codeHash": "0x248fb8a9d7fd51f7a92c9806ac05b0923c5e2d5ecdbfd5cd6f447505fe743d76",
+      "byteSize": 22313
+    },
+    {
+      "chainId": 5318007,
+      "label": "sentinel",
+      "address": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "block": "9828344",
+      "blockHash": "0x32ae750a8ade408eb7d252c4881b31b341f86f08a511bef2e88a94f48f29aed5",
+      "codeHash": "0x63a86269b9afdac4c6f590a4672be8adb3cfc1f6481c56fc04e1b967dbe744c8",
+      "byteSize": 12787
+    },
+    {
+      "chainId": 5318007,
+      "label": "primaryGuardian",
+      "address": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+      "block": "9828344",
+      "blockHash": "0x32ae750a8ade408eb7d252c4881b31b341f86f08a511bef2e88a94f48f29aed5",
+      "codeHash": "0x33e2a31100d4bad5176b8fb16d271c8d75aa92bad66caf7a266a936910d0fa0c",
+      "byteSize": 19359
+    },
+    {
+      "chainId": 84532,
+      "label": "cash",
+      "address": "0x179501fE6e1D038c3db4D64a941355AB5c4d2378",
+      "block": "66749078",
+      "blockHash": "0x0e0b66d4de4c767fe2e1e1d914ede375fb22eef76b587b7c180c61b09c168086",
+      "codeHash": "0x997bac99095a76dcb524659f0d6d3a4594d3ff23572eb1a3a4f3822717eff690",
+      "byteSize": 1896
+    },
+    {
+      "chainId": 84532,
+      "label": "asset",
+      "address": "0x88e6B1765eA5C6CFE57f893211B2fB5236F1c51d",
+      "block": "66749078",
+      "blockHash": "0x0e0b66d4de4c767fe2e1e1d914ede375fb22eef76b587b7c180c61b09c168086",
+      "codeHash": "0xa09043add5997710ff685d184f132d54691ace88f4a1578d7a7dd6b6fab784a8",
+      "byteSize": 1896
+    },
+    {
+      "chainId": 84532,
+      "label": "pair",
+      "address": "0xb9fb547CE80655C295644362C6e12e491Da8A2c2",
+      "block": "66749078",
+      "blockHash": "0x0e0b66d4de4c767fe2e1e1d914ede375fb22eef76b587b7c180c61b09c168086",
+      "codeHash": "0xe6d99eecff6e26e1681cb65ce95832a5eaa35be9054954f6b92666d5882ef084",
+      "byteSize": 5297
+    },
+    {
+      "chainId": 84532,
+      "label": "dex",
+      "address": "0x6fa9b895c80A820a5B05678025b33Bdad5fE27bc",
+      "block": "66749078",
+      "blockHash": "0x0e0b66d4de4c767fe2e1e1d914ede375fb22eef76b587b7c180c61b09c168086",
+      "codeHash": "0x57a8325b030588d072bb17e5b2546e0bff5ac1d9551392209289aa87dde419d0",
+      "byteSize": 1947
+    },
+    {
+      "chainId": 84532,
+      "label": "yieldPool",
+      "address": "0x0A7C2220b0B3Aa313833D1eaF62e2CBf3dF32692",
+      "block": "66749078",
+      "blockHash": "0x0e0b66d4de4c767fe2e1e1d914ede375fb22eef76b587b7c180c61b09c168086",
+      "codeHash": "0x5beef0d6bb700c5948e748af706a4c7c39ab4474f55db1c2d107f15b4f9afef5",
+      "byteSize": 5217
+    },
+    {
+      "chainId": 84532,
+      "label": "softSource",
+      "address": "0x6A1D426a83b88C59D986D3085c283De9dec23EDC",
+      "block": "66749078",
+      "blockHash": "0x0e0b66d4de4c767fe2e1e1d914ede375fb22eef76b587b7c180c61b09c168086",
+      "codeHash": "0x3be6412bdeb02bdd1f0cacab69d18378ac0b8bc25837adee027cd9fbf1c2093d",
+      "byteSize": 550
+    },
+    {
+      "chainId": 1301,
+      "label": "originPool",
+      "address": "0xdAE6d3b4CfF63d448F6f0EEf34B2741EF351E3E0",
+      "block": "69419178",
+      "blockHash": "0x9aa8d3887614944010ceedf909e8b9564c3e763f651f22b4aa1e82c407f668bc",
+      "codeHash": "0x99507823e868080bfdb26f77927f00985f21a26b98564151e0ea8e971f619987",
+      "byteSize": 1133
+    },
+    {
+      "chainId": 1301,
+      "label": "originVesting",
+      "address": "0xCf5F0D77E0d6631A96b81d44517FAfA77ae4d140",
+      "block": "69419178",
+      "blockHash": "0x9aa8d3887614944010ceedf909e8b9564c3e763f651f22b4aa1e82c407f668bc",
+      "codeHash": "0x3be6412bdeb02bdd1f0cacab69d18378ac0b8bc25837adee027cd9fbf1c2093d",
+      "byteSize": 550
+    }
+  ],
+  "bindings": [
+    {
+      "address": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341",
+      "method": "registry",
+      "observed": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6"
+    },
+    {
+      "address": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+      "method": "vault",
+      "observed": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341"
+    },
+    {
+      "address": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+      "method": "_CALLBACK_SENDER",
+      "observed": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e"
+    },
+    {
+      "address": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+      "method": "_SERVICE_PROVIDER",
+      "observed": "0x476F44b11F5C942c58f4c8E3d0300E5710743585"
+    },
+    {
+      "address": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+      "method": "sentinel",
+      "observed": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3"
+    },
+    {
+      "address": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+      "method": "vault",
+      "observed": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341"
+    },
+    {
+      "address": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+      "method": "registry",
+      "observed": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6"
+    },
+    {
+      "address": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "method": "router",
+      "observed": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6"
+    },
+    {
+      "address": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "method": "vault",
+      "observed": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341"
+    },
+    {
+      "address": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "method": "callbackGas",
+      "observed": "500000"
+    },
+    {
+      "address": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+      "method": "callbackGas",
+      "observed": "750000"
+    }
+  ]
+}

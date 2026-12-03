@@ -1,0 +1,83 @@
+{
+  "runId": "run-004b",
+  "dataSource": "ONCHAIN_LIVE",
+  "strategyId": "1",
+  "version": 1,
+  "armedAt": "2026-12-03T04:47:29.067Z",
+  "armedBase": {
+    "block": "66756890",
+    "status": 1,
+    "version": 1,
+    "seq": "1",
+    "hot": "110000000",
+    "spent": "10000000",
+    "owner": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330"
+  },
+  "fill": {
+    "chainId": 84532,
+    "event": "DcaExecuted",
+    "tx": "0xe465692559109185be81d01ae34fa8711ab489e886e5bb706d01d3ed3895511e",
+    "index": 8,
+    "block": "66755994",
+    "blockHash": "0x04b48b912f2bb50d9793a6796e6d104e404f9c16e310a6c2e8e2aa4d47d83834",
+    "timestamp": "1796273067",
+    "args": {
+      "meta": {
+        "strategyId": "1",
+        "configVersion": 1,
+        "controlSeq": "1",
+        "riskEpoch": "0",
+        "cycleId": "1",
+        "reasonCode": 0,
+        "grossRaw": "10000000",
+        "netRaw": "9990000",
+        "feeRaw": "10000",
+        "assetOutRaw": "4979519038409918"
+      },
+      "partnerFee": "0"
+    }
+  },
+  "binding": {
+    "chainId": 84532,
+    "event": "SourcesBound",
+    "tx": "0xee72c1e51cbdc6c57f70cf7e707e839bb1edf68abdbb814ac59d71b3c3000037",
+    "index": 0,
+    "block": "66755992",
+    "blockHash": "0x665879d257341c651ecb81b9b92badbe582bacc60bc70bfda0e93f0514ebac3f",
+    "timestamp": "1796273067",
+    "args": {
+      "id": "1",
+      "version": 1,
+      "core": "0x1c02c8428d1c024ab5bfb2729774fed0f33c8319f0386439135e4ec3b92b3794",
+      "bundle": "0xef3357fcfbd47e564c75d301c367c03e43a2e48d4f62a08aab9791cc121e19e0",
+      "commitment": "0x58e3ede44b456513b62a3ae08323190598d792d1729b28eae99dc7d52f0581aa",
+      "sources": [
+        {
+          "originChainId": "1301",
+          "sourceContract": "0xdAE6d3b4CfF63d448F6f0EEf34B2741EF351E3E0",
+          "sourceKind": 0,
+          "guardAction": 2,
+          "threshold": "2000",
+          "reference0": "1000000",
+          "reference1": "1000000000000000000",
+          "vesting": false,
+          "startAfterBlock": "69419178"
+        }
+      ]
+    }
+  },
+  "attached": {
+    "chainId": 5318007,
+    "event": "Attached",
+    "tx": "0xdc0fe4b343ac561d42be18b9d8bd4a70b2852839dc8a34282822acca823c4ebb",
+    "index": 2,
+    "block": "9828555",
+    "blockHash": "0xb2f15dd9f425297e4183fb0f57bf05a72655bfbe78c14b275207e6f89a8fadef",
+    "timestamp": "1796273231",
+    "args": {
+      "id": "1",
+      "version": 1,
+      "commitment": "0x58e3ede44b456513b62a3ae08323190598d792d1729b28eae99dc7d52f0581aa"
+    }
+  }
+}

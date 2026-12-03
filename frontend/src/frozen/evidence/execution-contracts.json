@@ -1,82 +1,62 @@
 [
   {
-    "label": "ExecutionControlLib",
+    "label": "vault",
     "chainId": 84532,
-    "address": "0x7812b477ab4818426f5a26d91C7d87e51fA0AF65"
-  },
-  {
-    "label": "PolicyStore",
-    "chainId": 84532,
-    "address": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3"
-  },
-  {
-    "label": "BucketAccounting",
-    "chainId": 84532,
-    "address": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e"
+    "address": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341"
   },
   {
     "label": "router",
     "chainId": 84532,
-    "address": "0x71F83556b969cac3fD7092cA847dc389E2391B72"
-  },
-  {
-    "label": "vault",
-    "chainId": 84532,
-    "address": "0xcc3A84D51125617aDA7e9683a22e29aA9c69513B"
-  },
-  {
-    "label": "cash",
-    "chainId": 84532,
-    "address": "0xC53F47d06790Db7Fae345f8F742F8bC5cabABc5a"
-  },
-  {
-    "label": "asset",
-    "chainId": 84532,
-    "address": "0xAf5E064807c0091Ee776135d1E20F235E97F0293"
-  },
-  {
-    "label": "pair",
-    "chainId": 84532,
-    "address": "0xA505dA533353cEE8675E11A36d390D6ce335a337"
-  },
-  {
-    "label": "dex",
-    "chainId": 84532,
-    "address": "0xEF6e84CeEEc976Dfc0Ccfcc5aCA1159c17Af5508"
-  },
-  {
-    "label": "yieldPool",
-    "chainId": 84532,
-    "address": "0x2344DD4A55d8Feb5e50D57E719a87bb7B81C1B1A"
-  },
-  {
-    "label": "recoveryPool",
-    "chainId": 84532,
-    "address": "0xa1a627ef306F96cf812dE5B00e1bb2Bfd6D1AeD2"
-  },
-  {
-    "label": "softSource",
-    "chainId": 84532,
-    "address": "0x575746A3cE36a90eD6bB7f4BFB82458cacB022B3"
+    "address": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6"
   },
   {
     "label": "sentinel",
     "chainId": 5318007,
-    "address": "0xAe1E00AC039a96727682f7829B1f4087017469E7"
+    "address": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3"
   },
   {
     "label": "primaryGuardian",
     "chainId": 5318007,
-    "address": "0xCF00b0d411EA1AAD5aDE2f99F24C8470AC14B6c5"
+    "address": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e"
+  },
+  {
+    "label": "cash",
+    "chainId": 84532,
+    "address": "0x179501fE6e1D038c3db4D64a941355AB5c4d2378"
+  },
+  {
+    "label": "asset",
+    "chainId": 84532,
+    "address": "0x88e6B1765eA5C6CFE57f893211B2fB5236F1c51d"
+  },
+  {
+    "label": "pair",
+    "chainId": 84532,
+    "address": "0xb9fb547CE80655C295644362C6e12e491Da8A2c2"
+  },
+  {
+    "label": "dex",
+    "chainId": 84532,
+    "address": "0x6fa9b895c80A820a5B05678025b33Bdad5fE27bc"
+  },
+  {
+    "label": "yieldPool",
+    "chainId": 84532,
+    "address": "0x0A7C2220b0B3Aa313833D1eaF62e2CBf3dF32692"
+  },
+  {
+    "label": "softSource",
+    "chainId": 84532,
+    "address": "0x6A1D426a83b88C59D986D3085c283De9dec23EDC"
   },
   {
     "label": "RehearsalPool",
     "chainId": 1301,
-    "address": "0x68Ccf9636d3E88fe25084A62BaD47C3F6Fc1B918"
+    "address": "0xdAE6d3b4CfF63d448F6f0EEf34B2741EF351E3E0"
   },
   {
-    "label": "RehearsalVesting",
+    "label": "originVesting",
     "chainId": 1301,
-    "address": "0x3C120b65E5CD6cDBeB9dDcB0741665F0b6a1fEa6"
+    "address": "0xCf5F0D77E0d6631A96b81d44517FAfA77ae4d140"
   }
 ]

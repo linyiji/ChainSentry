@@ -1,0 +1,137 @@
+{
+  "runId": "run-004b",
+  "sentinel": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+  "primaryGuardian": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+  "dataSource": "ONCHAIN_LIVE",
+  "router": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+  "vault": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341",
+  "strategies": [
+    {
+      "id": "1",
+      "version": 1,
+      "status": 6,
+      "claimTx": "0xe798389ef9dd8b8850456cce47f12f74ce98683e573b27e497be91d7b453765f",
+      "claimedInputRaw": "110000000",
+      "claimedOutputRaw": "4979519038409918",
+      "idleShares": "0",
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0"
+    },
+    {
+      "id": "2",
+      "version": 1,
+      "status": 6,
+      "claimTx": "0xfd265cd48fb8ec5e9f8c2340c8469c16aaa92bc72838ff04c33d5386fbf8321e",
+      "claimedInputRaw": "100000000",
+      "claimedOutputRaw": "9956058721915866",
+      "idleShares": "0",
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0"
+    },
+    {
+      "id": "3",
+      "version": 1,
+      "status": 6,
+      "claimTx": "0x09a8f2fa050f7852a816478a2a743d9d4d6d5466368de73b53ddbfba8f690f3b",
+      "claimedInputRaw": "110000000",
+      "claimedOutputRaw": "4976540277948451",
+      "idleShares": "0",
+      "claimableInRaw": "0",
+      "claimableOutRaw": "0"
+    }
+  ],
+  "filters": [
+    {
+      "target": "0xb9fb547CE80655C295644362C6e12e491Da8A2c2",
+      "kind": 0,
+      "active": false
+    },
+    {
+      "target": "0xb9fb547CE80655C295644362C6e12e491Da8A2c2",
+      "kind": 1,
+      "active": false
+    },
+    {
+      "target": "0xb9fb547CE80655C295644362C6e12e491Da8A2c2",
+      "kind": 2,
+      "active": false
+    },
+    {
+      "target": "0xb9fb547CE80655C295644362C6e12e491Da8A2c2",
+      "kind": 4,
+      "active": true
+    },
+    {
+      "shard": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "topic": "12779816039653418130147443943508909043197515211396019578577781669352630368977",
+      "chain": 1301,
+      "target": "0xdAE6d3b4CfF63d448F6f0EEf34B2741EF351E3E0",
+      "count": "0"
+    },
+    {
+      "target": "0x0A7C2220b0B3Aa313833D1eaF62e2CBf3dF32692",
+      "kind": 3,
+      "active": false
+    },
+    {
+      "shard": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "topic": "51206324771424355583515410327260531549166003787500767541859106906481956992358",
+      "chain": 84532,
+      "target": "0x0A7C2220b0B3Aa313833D1eaF62e2CBf3dF32692",
+      "count": "0"
+    },
+    {
+      "shard": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "topic": "33851862328158374749942246081062571496148345427151087970514972892715329330717",
+      "chain": 84532,
+      "target": "0x6A1D426a83b88C59D986D3085c283De9dec23EDC",
+      "count": "0"
+    },
+    {
+      "shard": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "topic": "12779816039653418130147443943508909043197515211396019578577781669352630368977",
+      "chain": 84532,
+      "target": "0xCed2e791Cb0C41Bd6112f53e326B991E4044dABb",
+      "count": "0"
+    }
+  ],
+  "filterBlock": "9838517",
+  "payers": [
+    {
+      "chainId": 84532,
+      "blockNumber": "66811129",
+      "payer": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+      "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "nativeBalance": "0",
+      "reserves": "359729974600000",
+      "debt": "0",
+      "target": "100000000000000",
+      "value": "0",
+      "command": null
+    },
+    {
+      "chainId": 5318007,
+      "blockNumber": "9838646",
+      "payer": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "nativeBalance": "0",
+      "reserves": "1500000000000000000",
+      "debt": "0",
+      "target": "1500000000000000000",
+      "value": "0",
+      "command": null
+    },
+    {
+      "chainId": 5318007,
+      "blockNumber": "9838646",
+      "payer": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "nativeBalance": "0",
+      "reserves": "1613704700000000000",
+      "debt": "0",
+      "target": "1500000000000000000",
+      "value": "0",
+      "command": null
+    }
+  ]
+}

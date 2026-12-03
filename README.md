@@ -75,10 +75,30 @@ Integration references · [Reactive](https://dev.reactive.network/reactive-contr
 | A 25% drain went unforwarded | In Run 003 a later Cron callback reached Base. The vault checked local depth and refused the order, spending zero principal and charging zero new protocol fees. | [Source drain](https://sepolia.basescan.org/tx/0x0ee9f5dc8240880e43913bc28f1edb4385bf206285a7f0adb8bcbbc2f32e9425) · [Base refusal](https://sepolia.basescan.org/tx/0x8af2862a9549fa553f6dbfc2937c7cb35b7aac4c48962775b360027aceb4d6bc) · [Relay trace](evidence/runs/run-003-full-mvp/drain-reactive-trace.json) |
 
 <!-- run004-status-start -->
-Run 004 closed **1/3 full rounds** on public testnets. All three strategies closed and owners claimed **360 mUSDC**. **155 transactions** reconciled with **0 wei unexplained** for four accounts. All three service payers recorded **zero debt** at their respective closing blocks. [Benchmark](docs/run-004/BENCHMARK.md) · [Pinned closing reads](evidence/run-004/finalized-close.json) · [Cost ledger](evidence/run-004/cost-ledger.json)
+**Live testnet verified.** 3 required rounds passed. [Raw receipts](evidence/run-004b/benchmark-raw.json) · [Latency and polling control](docs/run-004b/BENCHMARK.md).
 <!-- run004-status-end -->
 
-The public samples used controlled Uniswap V2-compatible test fixtures on Base Sepolia and Unichain Sepolia with dispatch on Reactive Lasna. Seconds measure the sampled source and destination block timestamps. Run 004B passed all three scenarios **locally**, with a 750k Primary and 500k Sentinel callback allowance. Public V2.2 signing awaits finalized evidence and matching deployment identities. [Runtime health](https://chain-sentry-azure.vercel.app/api/health/onchain) · [004B verification](docs/run-004b/README.md) · [Run 003 archive](evidence/runs/run-003-full-mvp/README.md)
+The public samples used controlled Uniswap V2-compatible test fixtures on Base Sepolia and Unichain Sepolia with dispatch on Reactive Lasna. Seconds measure the sampled source and destination block timestamps. The original Run 004 closed 1/3 with 155 transactions and 360 mUSDC claimed. Its 500k callback failures remain in the [historical benchmark](docs/run-004/BENCHMARK.md).
+
+## Run 004B public testnet release
+
+The release verifier checked the four deployed identities, replayed all three receipt chains and accepted the finalized close. The Primary allows 750,000 gas per ticket and the Sentinel allows 500,000. Public wallet access also requires a healthy operator and funded service payers. [Current signing health](https://chain-sentry-azure.vercel.app/api/health/onchain)
+
+| Strategy and measured result | Source → Lasna → Base |
+|---|---|
+| A · A 22% reserve drain paused strategy 1 in 1 s of block time. The armed shock window opened with 110 mUSDC and spent 0 mUSDC. | [Source](https://unichain-sepolia.blockscout.com/tx/0xa788ecdf86b50d090ac99b56dc17cc0adee7b40eb5ad542a77a03e0986393f1c) → [Lasna dispatch](https://lasna.reactscan.net/tx/0xf156b59bd86211b8452eb02d141b816934700be17de8b5304a5f025dcd08d135) → [Base protection](https://sepolia.basescan.org/tx/0x37fae5e5a049eedf041afd3fbef7d76517dbecf30a937c52934292ec765634c7) |
+| B · A 92% utilization signal returned 100 mUSDC in 2 s. The active strategy then [filled in cycle 34](https://sepolia.basescan.org/tx/0xf68b9d91245025cfd6646b4dc1c1d4f86ad3bd360b0d53c53ec77909a5f06c60) at version 1. | [Source](https://sepolia.basescan.org/tx/0x5817424c53fcef0f43b7c9bb67ea2c5a13dda11900a5bf85b1be93c364565e71) → [Lasna dispatch](https://lasna.reactscan.net/tx/0x8d830e2246f636162dff33c68cd814969b0e84f9a888096fa8d58ed76bd79f1e) → [Base protection](https://sepolia.basescan.org/tx/0x05f5db876486e0ed02e0d6f0c7d8c681708f0924a949a20dfdaa44d9139623c4) |
+| C · Base cleared the alert in 2 s. With a cap of 1 skip per rolling hour it skipped cycle 67 and emitted [SoftSkipBudgetReached](https://sepolia.basescan.org/tx/0x6b8f41af6e7f0aaddf50f31781d855645f59325d107f6e5ea5c5b68220114f5b). Owner nonce 8 → 8, reference count 1 → 1. | [Source](https://sepolia.basescan.org/tx/0xd80a08f74d5baeae0b500b56f50980ba7f2204f87b71980432412fce1357ec49) → [Lasna dispatch](https://lasna.reactscan.net/tx/0xcaf62e61429866d86efee462599d0b19e2f4318422087a40172bbfcb19a912ac) → [Base protection](https://sepolia.basescan.org/tx/0xcf415a6f22ecb0f27e97a9b20f7929e3438e7dae8179426aca0b76a2845dfa0d) |
+
+During activation, Base executed the [first 10 mUSDC installment](https://sepolia.basescan.org/tx/0xe465692559109185be81d01ae34fa8711ab489e886e5bb706d01d3ed3895511e) after Base binding and before the [Lasna attachment receipt](https://lasna.reactscan.net/tx/0xdc0fe4b343ac561d42be18b9d8bd4a70b2852839dc8a34282822acca823c4ebb). The zero debit in A measures the later, armed drain window. [Activation coordinates](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004b/branch-a-activation-order.json)
+
+Owners claimed 320 mUSDC and 0.019912118038274235 mWETH. The 204-transaction ledger reconciled all four accounts to zero unexplained wei. Three service payers had zero debt at the recorded closing blocks. [Final balances](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004b/finalized-close.json) · [Per-token claims and fees](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004b/cost-ledger.json)
+
+- [Base Vault 0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341](https://sepolia.basescan.org/address/0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341)
+- [Base Router 0x02672F6226225BdD88F6c6764f319115cbF6c4a6](https://sepolia.basescan.org/address/0x02672F6226225BdD88F6c6764f319115cbF6c4a6)
+- [Lasna Primary 0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e](https://lasna.reactscan.net/address/0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e)
+- [Lasna Sentinel 0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3](https://lasna.reactscan.net/address/0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3)
+
 
 **LegacyGuard DCA · local V3 rehearsal.** A 5% rise buys one installment, a 3% drop sells half, and a 5% drop uses the emergency gas cap to exit and redeem idle yield. After 180 days without a fill or funder heartbeat, a 14-day veto window precedes six installments to the beneficiary. The rehearsal offers 39 contract snapshots and used zero public transactions. [Try LegacyGuard](https://chain-sentry-azure.vercel.app/terminal?workspace=legacy)
 
@@ -105,7 +125,7 @@ Connect a stdio client to that entry point. The sequence is `guardian_scan_pool 
 
 ### Reproduce the four regression suites
 
-Local verification of this workstation revision passed 158 Foundry and 86 frontend/core tests, including the homepage’s receipt and navigation checks.
+The release passed 274 local regression tests (158 Foundry, 87 frontend/core, 10 MCP stdio and 19 operator, RPC and finalizer tests).
 
 Initialize the pinned submodules and install the Foundry toolchain and configured Solidity compiler. Once dependencies and the compiler are cached:
 

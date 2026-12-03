@@ -14,7 +14,27 @@ The owner funds a strategy on Base. A hot buffer holds capital for upcoming trad
 
 In Run 004, a remote reserve drain **paused** strategy 1 before it spent anything. High utilization **recalled** strategy 2's yield allocation while leaving it active. A transient alert prompted Base to **recheck** strategy 3 and keep its watch attached. These actions have costs: pausing can miss a buying opportunity, recalling capital gives up potential yield, and monitoring consumes service credit. The run used 1.6703084 lREACT of Lasna service credit and 0.000023209263 ETH of Base service credit. [Cost ledger](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004/cost-ledger.json)
 
-**Public acceptance is PARTIAL_LIVE, 1/3.** Only the hard-pause branch met every criterion. Two later execution paths encountered the deployed Primary Guardian's fixed 500,000-gas allowance. V2.2 product signing remains locked. [Public benchmark](https://github.com/linyiji/ChainSentry/blob/main/docs/run-004/BENCHMARK.md)
+The archived Run 004 qualified one of three full scenarios. The fixed 500,000-gas Primary produced two follow-up failures. [Archived public benchmark](https://github.com/linyiji/ChainSentry/blob/main/docs/run-004/BENCHMARK.md)
+
+## Run 004B public testnet release
+
+The release verifier checked the four deployed identities, replayed all three receipt chains and accepted the finalized close. The Primary allows 750,000 gas per ticket and the Sentinel allows 500,000. Public wallet access also requires a healthy operator and funded service payers. [Current signing health](https://chain-sentry-azure.vercel.app/api/health/onchain)
+
+| Strategy and measured result | Source → Lasna → Base |
+|---|---|
+| A · A 22% reserve drain paused strategy 1 in 1 s of block time. The armed shock window opened with 110 mUSDC and spent 0 mUSDC. | [Source](https://unichain-sepolia.blockscout.com/tx/0xa788ecdf86b50d090ac99b56dc17cc0adee7b40eb5ad542a77a03e0986393f1c) → [Lasna dispatch](https://lasna.reactscan.net/tx/0xf156b59bd86211b8452eb02d141b816934700be17de8b5304a5f025dcd08d135) → [Base protection](https://sepolia.basescan.org/tx/0x37fae5e5a049eedf041afd3fbef7d76517dbecf30a937c52934292ec765634c7) |
+| B · A 92% utilization signal returned 100 mUSDC in 2 s. The active strategy then [filled in cycle 34](https://sepolia.basescan.org/tx/0xf68b9d91245025cfd6646b4dc1c1d4f86ad3bd360b0d53c53ec77909a5f06c60) at version 1. | [Source](https://sepolia.basescan.org/tx/0x5817424c53fcef0f43b7c9bb67ea2c5a13dda11900a5bf85b1be93c364565e71) → [Lasna dispatch](https://lasna.reactscan.net/tx/0x8d830e2246f636162dff33c68cd814969b0e84f9a888096fa8d58ed76bd79f1e) → [Base protection](https://sepolia.basescan.org/tx/0x05f5db876486e0ed02e0d6f0c7d8c681708f0924a949a20dfdaa44d9139623c4) |
+| C · Base cleared the alert in 2 s. With a cap of 1 skip per rolling hour it skipped cycle 67 and emitted [SoftSkipBudgetReached](https://sepolia.basescan.org/tx/0x6b8f41af6e7f0aaddf50f31781d855645f59325d107f6e5ea5c5b68220114f5b). Owner nonce 8 → 8, reference count 1 → 1. | [Source](https://sepolia.basescan.org/tx/0xd80a08f74d5baeae0b500b56f50980ba7f2204f87b71980432412fce1357ec49) → [Lasna dispatch](https://lasna.reactscan.net/tx/0xcaf62e61429866d86efee462599d0b19e2f4318422087a40172bbfcb19a912ac) → [Base protection](https://sepolia.basescan.org/tx/0xcf415a6f22ecb0f27e97a9b20f7929e3438e7dae8179426aca0b76a2845dfa0d) |
+
+During activation, Base executed the [first 10 mUSDC installment](https://sepolia.basescan.org/tx/0xe465692559109185be81d01ae34fa8711ab489e886e5bb706d01d3ed3895511e) after Base binding and before the [Lasna attachment receipt](https://lasna.reactscan.net/tx/0xdc0fe4b343ac561d42be18b9d8bd4a70b2852839dc8a34282822acca823c4ebb). The zero debit in A measures the later, armed drain window. [Activation coordinates](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004b/branch-a-activation-order.json)
+
+Owners claimed 320 mUSDC and 0.019912118038274235 mWETH. The 204-transaction ledger reconciled all four accounts to zero unexplained wei. Three service payers had zero debt at the recorded closing blocks. [Final balances](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004b/finalized-close.json) · [Per-token claims and fees](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004b/cost-ledger.json)
+
+- [Base Vault 0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341](https://sepolia.basescan.org/address/0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341)
+- [Base Router 0x02672F6226225BdD88F6c6764f319115cbF6c4a6](https://sepolia.basescan.org/address/0x02672F6226225BdD88F6c6764f319115cbF6c4a6)
+- [Lasna Primary 0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e](https://lasna.reactscan.net/address/0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e)
+- [Lasna Sentinel 0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3](https://lasna.reactscan.net/address/0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3)
+
 
 ## How It Uses Reactive
 
@@ -38,7 +58,7 @@ Trading agents can use the same domain core through the bundled MCP stdio server
 - Base requires the configured Callback Proxy plus the authorized Primary sender or an allowlisted Sentinel shard. Version and replay checks bind a callback to the intended strategy and event.
 - Before a swap, Base checks reserve depth again against the strategy's anchor. This local check can protect an installment while the remote alert is still in transit.
 - The client prepares an exact deposit allowance. The vault accounts by strategy ID. The owner can cancel and claim eligible balances directly through the verified Base contract if the frontend is unavailable. [Custody and self-rescue](https://github.com/linyiji/ChainSentry/blob/main/docs/PRODUCT_OVERVIEW.md)
-- **Run 004B baseline · 233 local regression tests passed**: 144 Foundry including V3, 62 frontend/core, 10 MCP stdio and 17 operator/finalizer. The separate public ledger reconciles 155 transactions with zero unexplained wei for each of four accounts. [Reproduction commands](https://github.com/linyiji/ChainSentry/blob/main/README.md#reproduce-the-four-regression-suites) · [Finalized payer checks](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004/finalized-close.json)
+- The release passed 274 local regression tests (158 Foundry, 87 frontend/core, 10 MCP stdio and 19 operator, RPC and finalizer tests). The Run 004B public ledger reconciles 204 transactions across four accounts to zero unexplained wei. [Reproduction commands](https://github.com/linyiji/ChainSentry/blob/main/README.md#reproduce-the-four-regression-suites) · [Finalized payer checks](https://github.com/linyiji/ChainSentry/blob/main/evidence/run-004b/finalized-close.json)
 
 ## Tech Stack
 
@@ -80,7 +100,7 @@ LegacyGuard DCA buys at +5% and sells half the position at −3% under its routi
 
 The V3 vault measures **17,738 runtime bytes** and has passed local protocol tests. It has no public deployment. The next milestones are:
 
-1. **Qualify the execution budget publicly.** Run 004B completed A/B/C locally with a 750k Primary and a 500k Sentinel. Public preflight stopped before signing: the estimate with one additional slot rotation was **3.1814932 lREACT** against a **3.10** cap. Public transactions: **0**. Release requires the complete finalized evidence and all four matching deployment identities. [004B benchmark](https://github.com/linyiji/ChainSentry/blob/main/docs/run-004b/BENCHMARK.md)
+1. **Expand public coverage.** The 750k Primary and 500k Sentinel deployment qualified A, B and C in Run 004B. Add more market conditions and longer-lived cohorts. [Recorded latency and costs](https://github.com/linyiji/ChainSentry/blob/main/docs/run-004b/BENCHMARK.md)
 2. **Pilot single-chain onboarding and role separation.** After the initial ERC-20 approval to Permit2, one signed witness binds the exact deposit and policy. Funding, creation and Base binding are atomic. Lasna attachment is acknowledged asynchronously. Author, Funder, Executor and Recipient can be distinct, so a DAO can separate policy design, spending authority and receipt of assets.
 3. **Validate recovery and service funding.** On an active strategy, `tryRecoverFromDeRisk` can redeposit eligible idle principal after fresh utilization, share-price, redeemability and buffer checks. A hard pause still requires the funder. Each `SharedFeePoolV3` refuels its local payer. More monitoring creates demand for Lasna service credit. Converting execution or realized-yield fees into native gas remains a treasury operation. [Local V3 tests and boundaries](https://github.com/linyiji/ChainSentry/blob/main/docs/v3-local.md)
 4. **Extend custody options.** Pilot an allowlisted wallet-resident Safe Guard/Module and an integration for existing vaults. Both require integration testing and security review before handling public funds.

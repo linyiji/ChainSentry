@@ -1,0 +1,27 @@
+{
+  "runId": "run-004b",
+  "dataSource": "ONCHAIN_LIVE",
+  "payers": [
+    {
+      "payer": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+      "block": "66749078",
+      "hash": "0x0e0b66d4de4c767fe2e1e1d914ede375fb22eef76b587b7c180c61b09c168086",
+      "reserves": "400000000000000",
+      "debt": "0"
+    },
+    {
+      "payer": "0x2EF8a2E28f5618cdF22D6905c9E37dcB49Dd2B4e",
+      "block": "9828377",
+      "hash": "0x63fa41a75d5dfa4559620efa48579cc0954bd061616b6746b756a304dbe9fcbe",
+      "reserves": "3350000000000000000",
+      "debt": "0"
+    },
+    {
+      "payer": "0xBcEF90cD479923D01B6B1C4a2C39d8796a1542B3",
+      "block": "9828377",
+      "hash": "0x63fa41a75d5dfa4559620efa48579cc0954bd061616b6746b756a304dbe9fcbe",
+      "reserves": "1850000000000000000",
+      "debt": "0"
+    }
+  ]
+}

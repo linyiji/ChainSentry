@@ -1,0 +1,93 @@
+{
+  "runId": "run-004b",
+  "observations": {
+    "dataSource": "ONCHAIN_LIVE",
+    "roles": [
+      {
+        "chainId": 1301,
+        "finalizedBlock": "69417308",
+        "blockHash": "0x32c47c4458defdab6d0780a250d225b3ec324f7daa63f95a9da8fdab125a1cef",
+        "blockTimestamp": "1796269736",
+        "provider": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+        "providerCodeBytes": 218,
+        "historicalCallOk": true,
+        "main": {
+          "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+          "balanceWei": "21999257032849973",
+          "targetWei": "20000000000000000",
+          "shortfallWei": "0"
+        },
+        "delegate": {
+          "address": "0xf518FBA99E65fF21cb3400917dc8678d5EeD7aeD",
+          "wei": "0",
+          "nonce": 0
+        }
+      },
+      {
+        "chainId": 84532,
+        "finalizedBlock": "66739342",
+        "blockHash": "0xb23d5adf326ebdf893b0419a0ccaeb1d52fa9c551679ffee93267c0c3a203ccf",
+        "blockTimestamp": "1796269737",
+        "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+        "providerCodeBytes": 218,
+        "historicalCallOk": true,
+        "main": {
+          "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+          "balanceWei": "61629490062555980",
+          "targetWei": "50000000000000000",
+          "shortfallWei": "0"
+        },
+        "delegate": {
+          "address": "0xf518FBA99E65fF21cb3400917dc8678d5EeD7aeD",
+          "wei": "10000000000000000",
+          "nonce": 0
+        }
+      },
+      {
+        "chainId": 5318007,
+        "finalizedBlock": "9826580",
+        "blockHash": "0x136d0e2b1ac376ce826c84c05f1b150e600008113749f77b0a3d7a098f329354",
+        "blockTimestamp": "1796271090",
+        "provider": "0x8888888888888888888888888888888888888888",
+        "providerCodeBytes": 239,
+        "historicalCallOk": true,
+        "main": {
+          "account": "0x5bF39BD507E8a3c5f6514A4f660C5a7De6FcD330",
+          "balanceWei": "13368914719991987188",
+          "targetWei": "500000000000000000",
+          "shortfallWei": "0"
+        },
+        "delegate": {
+          "address": "0xf518FBA99E65fF21cb3400917dc8678d5EeD7aeD",
+          "wei": "500000000000000000",
+          "nonce": 0
+        }
+      }
+    ],
+    "lasnaTariff": {
+      "block": 9826671,
+      "gasPriceWei": "112000000000",
+      "extraGas": 100000,
+      "coefficientPer1000": 1000
+    }
+  },
+  "budget": {
+    "dataSource": "ESTIMATED",
+    "capsWei": {
+      "1301": "2000000000000000",
+      "84532": "35000000000000000",
+      "5318007": "8000000000000000000"
+    },
+    "lasnaClosingReservePerPayerWei": "1500000000000000000",
+    "historicalDirectGasRepricedWei": "1171942464003321618",
+    "modeledServiceWei": "1824710272000000000",
+    "extraIdleCronPerTickWei": "17706864000000000",
+    "scenarioGrossWei": {
+      "1": "6563272384003321618",
+      "2": "7129892032003321618",
+      "3": "7696511680003321618",
+      "4": "8263131328003321618"
+    },
+    "basis": "Prior Run 004 direct fees and idle Cron charges repriced at observed tariff, Run 004B simulated delivery gas, plus closing reserves. Counts are extra 32-tick rotations. These are planning estimates; actual costs are reconciled on close."
+  }
+}

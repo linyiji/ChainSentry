@@ -1,0 +1,25 @@
+{
+  "runId": "run-004b",
+  "round": "recall-01",
+  "category": "LOCAL_OBSERVER_TRANSPORT",
+  "recordedAtUtc": "2026-12-03T05:35:04.267Z",
+  "driverExit": 1,
+  "stage": "Waiting for a later same-version Base fill after a successful redemption",
+  "reportedRpcError": "eth_call transport failed",
+  "failedRead": {
+    "chainId": 84532,
+    "contract": "0xbF04F07C43555A19BDd74FccaA0623EAeB2A9341",
+    "method": "getVaultHealthSnapshot(uint256)",
+    "strategyId": "2",
+    "data": "0x4446f8470000000000000000000000000000000000000000000000000000000000000002"
+  },
+  "originalSourceTx": "0x5817424c53fcef0f43b7c9bb67ea2c5a13dda11900a5bf85b1be93c364565e71",
+  "originalRedeemTx": "0x05f5db876486e0ed02e0d6f0c7d8c681708f0924a949a20dfdaa44d9139623c4",
+  "originalRecord": "recall-01.json",
+  "observerLastPersistedBlocks": [
+    "69421142",
+    "66762678",
+    "9829631"
+  ],
+  "additionalPublicStimuliForRecovery": 0
+}

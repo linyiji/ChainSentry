@@ -427,12 +427,20 @@ function Scenarios({ e, t }: { e: LandingEvidence; t: Translate }) {
       </div>
       <p className="cs-footnote">
         {t(
-          `Public samples used controlled Uniswap V2-compatible fixtures on Unichain Sepolia and Base Sepolia with Reactive Lasna. Seconds compare source and destination block timestamps. Run 004 passed ${e.complete}/${e.attempted} full rounds. The 750k Primary / 500k Sentinel configuration passed all three scenarios locally in 004B. The local suites passed 158 contract and 86 frontend/core checks.`,
-          `实测使用 Unichain Sepolia 与 Base Sepolia 上受控的 Uniswap V2 兼容测试池，经 Reactive Lasna 派发。秒数取源链与目的链区块时间差。Run 004 整轮通过 ${e.complete}/${e.attempted}；004B 的 Primary 750k / Sentinel 500k 配置在本地三场景通过。合约 158 项、前端与内核 86 项本地回归通过。`,
+          `These archived Run 004 samples used controlled pools on Unichain Sepolia and Base Sepolia with Reactive Lasna. Seconds compare source and destination block timestamps. Run 004 passed ${e.complete}/${e.attempted} full rounds.`,
+          `以上为 Run 004 归档样本，使用 Unichain Sepolia 与 Base Sepolia 的受控池，经 Reactive Lasna 派发。耗时取源链与目的链区块时间差。Run 004 整轮通过 ${e.complete}/${e.attempted}。`,
         )}{" "}
         <a href={doc("docs/run-004/BENCHMARK.md")}>
-          {t("Benchmark", "基准报告")} ↗
+          {t("Run 004 benchmark", "Run 004 基准报告")} ↗
         </a>
+        {e.finalized004b && <>{" "}
+          <a href={doc("docs/run-004b/BENCHMARK.md")}>
+            {t(
+              `Run 004B · ${e.finalized004b.completed}/${e.finalized004b.attempted} finalized public rounds`,
+              `Run 004B · ${e.finalized004b.completed}/${e.finalized004b.attempted} 轮公网终局回执`,
+            )} ↗
+          </a>
+        </>}
       </p>
       <RuntimeHealth t={t} />
     </>

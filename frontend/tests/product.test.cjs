@@ -35,11 +35,11 @@ test("portfolio aggregates the closed run and exposes all three independent stra
   assert.match(archive, /\$10.00/);
   assert(!archive.includes("360.00 mUSDC"));
 });
-test("offline creation renders a normalized protected draft without an execution button", () => {
+test("offline creation renders a normalized protected draft without an execution button", (t) => {
   const verified =
     require("../src/frozen/evidence/run-004/verified-deployment.json").runtime;
   const addr = (n) => verified.find((r) => r.label === n).address;
-  const html = render(BuilderView, {
+  const props = {
     addresses: Object.fromEntries(
       [
         "pair",
@@ -52,16 +52,24 @@ test("offline creation renders a normalized protected draft without an execution
         "external",
       ].map((k) => [k, addr(k === "external" ? "RehearsalPool" : k)]),
     ),
-  });
-  for (const value of [
-    "Buy DCA",
-    "Sell",
-    "高级技术参数",
-    "V2.2 写入锁定",
-    "OFFLINE_DRAFT",
-    "预演这份草案",
-  ])
-    assert.ok(html.includes(value), value);
+  };
+  const { DEPLOYED_CONTRACTS } = require(root + "/lib/workstation-deployment");
+  const originalReady = DEPLOYED_CONTRACTS.ready;
+  t.after(() => { DEPLOYED_CONTRACTS.ready = originalReady; });
+  for (const ready of [false, true]) {
+    DEPLOYED_CONTRACTS.ready = ready;
+    const html = render(BuilderView, props);
+    for (const value of [
+      "Buy DCA",
+      "Sell",
+      "高级技术参数",
+      ready ? "注册表已登记" : "V2.2 写入锁定",
+      "OFFLINE_DRAFT",
+      "预演这份草案",
+    ])
+      assert.ok(html.includes(value), value);
+    assert.doesNotMatch(html, /高级钱包操作与历史领取/);
+  }
 });
 test("sentinel distinguishes shared infrastructure, sample windows and deployment vs service costs", () => {
   const html = render(Sentinel);

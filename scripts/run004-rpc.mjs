@@ -50,6 +50,55 @@ export function client(
       process.env[net.rpcEnv] ||
       fallback;
   const run = promisify(execFile);
+  async function requestPage(method, params) {
+    const body = JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method,
+      params,
+    });
+    let raw;
+    try {
+      raw = (
+        await run(
+          "curl",
+          [
+            "--silent",
+            "--show-error",
+            "--retry", "3",
+            "--retry-all-errors",
+            "--retry-max-time", "45",
+            "--max-time",
+            "15",
+            "-H",
+            "Content-Type: application/json",
+            "--data-binary",
+            body,
+            "--url",
+            url,
+          ],
+          { maxBuffer: 16 * 1024 * 1024 },
+        )
+      ).stdout;
+    } catch {
+      throw Error(method + " transport failed");
+    }
+    let r;
+    try {
+      r = JSON.parse(raw);
+    } catch {
+      throw Error(method + " invalid RPC response");
+    }
+    if (r.error)
+      throw Error(
+        method +
+          " RPC " +
+          r.error.code +
+          ": " +
+          String(r.error.message).slice(0, 180),
+      );
+    return r.result;
+  }
   return viem.createPublicClient({
     cacheTime: 0,
     transport: viem.custom(
@@ -70,50 +119,29 @@ export function client(
             ].includes(method)
           )
             throw Error("unsupported read method: " + method);
-          const body = JSON.stringify({
-            jsonrpc: "2.0",
-            id: 1,
-            method,
-            params,
-          });
-          let raw;
-          try {
-            raw = (
-              await run(
-                "curl",
-                [
-                  "--silent",
-                  "--show-error",
-                  "--max-time",
-                  "15",
-                  "-H",
-                  "Content-Type: application/json",
-                  "--data-binary",
-                  body,
-                  "--url",
-                  url,
-                ],
-                { maxBuffer: 16 * 1024 * 1024 },
-              )
-            ).stdout;
-          } catch {
-            throw Error(method + " transport failed");
+          const filter = params?.[0];
+          if (method === "eth_getLogs" && net.chainId === networks.baseSepolia.chainId &&
+              /^0x[0-9a-f]+$/i.test(filter?.fromBlock) && /^0x[0-9a-f]+$/i.test(filter?.toBlock)) {
+            const start = BigInt(filter.fromBlock);
+            const end = BigInt(filter.toBlock);
+            // Base's official public RPC allows at most 200 blocks per query.
+            // Read the entire pinned interval, including both endpoints.
+            if (end - start >= 200n) {
+              const logs = [];
+              for (let batch = start; batch <= end; batch += 800n) {
+                const pages = [];
+                for (let from = batch; from <= end && from < batch + 800n; from += 200n) {
+                  const to = from + 199n < end ? from + 199n : end;
+                  pages.push(requestPage(method, [{
+                    ...filter, fromBlock: viem.toHex(from), toBlock: viem.toHex(to),
+                  }]));
+                }
+                for (const page of await Promise.all(pages)) logs.push(...page);
+              }
+              return logs;
+            }
           }
-          let r;
-          try {
-            r = JSON.parse(raw);
-          } catch {
-            throw Error(method + " invalid RPC response");
-          }
-          if (r.error)
-            throw Error(
-              method +
-                " RPC " +
-                r.error.code +
-                ": " +
-                String(r.error.message).slice(0, 180),
-            );
-          return r.result;
+          return requestPage(method, params);
         },
       },
       { retryCount: 1 },

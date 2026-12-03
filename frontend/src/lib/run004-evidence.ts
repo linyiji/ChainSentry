@@ -19,7 +19,7 @@ export interface RunEvidence {
   };
   settlement?: {
     transactionCount?: number; walletCount: number; reconciledWallets: number; claimedMUSDC?: string;
-    chains: { chainId: number; currency: string; deployFeeWei: string; netServiceWei: string; closingBlock?: number }[];
+    chains: { chainId: number; currency: string; deployFeeWei: string; netServiceWei: string; closingBlock?: number | string }[];
   };
   accounting?: string[];
   vault?: string;

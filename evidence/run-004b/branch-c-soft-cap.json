@@ -1,0 +1,26 @@
+{
+  "runId": "run-004b",
+  "dataSource": "ONCHAIN_LIVE",
+  "chainId": 84532,
+  "router": "0x02672F6226225BdD88F6c6764f319115cbF6c4a6",
+  "strategyId": "3",
+  "label": "recover-01",
+  "preparationBaseline": {
+    "blockNumber": "66774521",
+    "blockHash": "0xa29e8e1ff5475e9ac830218ba36019f800a527bbdb174f29a28453c89547ed8a",
+    "timestamp": "1796276773",
+    "limit": 3
+  },
+  "armed": {
+    "blockNumber": "66776540",
+    "blockHash": "0x70ca95cc250aaae27a44b83db5c4af8fe78657643a2930ccd54af620c4366c1e",
+    "timestamp": "1796277176",
+    "limit": 1
+  },
+  "restored": {
+    "blockNumber": "66814500",
+    "blockHash": "0x2b127349c1d6b57cbe69ebe831347108f8cf55c1d3dc598aa2b0d01d4aed5fc1",
+    "timestamp": "1796284768",
+    "limit": 3
+  }
+}

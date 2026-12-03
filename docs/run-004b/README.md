@@ -1,6 +1,6 @@
 # Run 004B operator and evidence guide
 
-**Status: local rehearsal complete. Public release pending.** The public product currently displays Run 004, which passed one of three full scenarios. The new deployment needs its own finalized evidence. The registry and signing gate consume the release named in the registry.
+**Public testnet evidence finalized.** All three branches passed, the four deployment identities matched and the four wallet ledgers balanced. [Receipts and closing state](BENCHMARK.md) · [Current service health](https://chain-sentry-azure.vercel.app/api/health/onchain)
 
 ## Local reproduction
 
@@ -46,5 +46,9 @@ Three fills spent 30 mUSDC gross, including 0.03 mUSDC in execution fees. The fi
 5. Run `node scripts/run004-prepare.mjs "$OPS_CONFIG" cleanup`. Collect each token’s claim, remaining shares, active filters, persistent control listener, provider, payer and observation block. Record any service top-up or off-script transfer. Stop if any user entitlement remains.
 6. Under `evidence/run-004b/`, create `transaction-inventory.json` from this run’s receipts with the same runId, dataSource, vault, router, sentinel and primaryGuardian as the operator config. Its `transactions` array holds `{chainId, txHash, stage}` for deployment, external funding, direct transfers and any manually submitted transactions. Accepted stages are deploy, funding, branchA, branchB, branchC and cleanup. Normal operator submissions also append a run-tagged receipt journal. Reconcile any unclassified contract logs or missing nonces with an identified receipt. Run `node scripts/run004-accounting.mjs close "$OPS_CONFIG"`. It writes the ledger, per-token claims, fees, fixed block terminal state and cost report. External/internal native movements that cannot be attributed leave an explicit residual and block release.
 7. Run `node scripts/run004-finalize.mjs "$OPS_CONFIG"` for a read-only dry-run. The finalizer checks canonical receipts and state, all four identities, full branch coverage, the finalized close, settled ledger and prospective frontend projection. Following sign-off, `--apply` synchronizes the registry, README and selected snapshot under a release lock. A synchronization error restores the prior files. Confirm the live product gate and independently open historical Run 004 and the simulated prototype.
+
+### Resume a read-only observation after a client outage
+
+If the Branch B client exits while waiting for its eligible slot, first verify the original observer recorded utilization, dispatch, recall and redemption. While the original observation window is still open, run `node scripts/run004-resume-recall.mjs "$OPS_CONFIG" recall-01`. This resumes receipt collection for the same funded strategy, version and stimulus. It preserves the interrupted sample under `observer-interruptions/`. Later logs carry their collection time and the three-hop observer delta uses only timestamps recorded by the original observer. Acceptance still requires the subsequent public fill, an unchanged control sequence and canonical receipts.
 
 Public evidence belongs directly under `evidence/run-004b/`. Its report belongs under `docs/run-004b/`. The historical Lasna supplemental receipt and the 500k–900k gas replay remain exclusively under Run 004. The frontend publishes a per-run summary plus `evidence/current.json` for the product gate. [Historical callback diagnostic](../run-004/callback-gas-diagnostic.md)

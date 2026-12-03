@@ -72,3 +72,11 @@ test("receipt metrics follow the supplied observation without asserting a live s
   assert.match(html, /Checking deployment/);
   assert.doesNotMatch(html, /Wallet signing available/);
 });
+
+test("a qualified release links the new benchmark separately from the archived 1/3", () => {
+  const html = render({ ...landingEvidence, finalized004b: { completed: 3, attempted: 3 } });
+  assert.match(html, /3\/3 finalized public rounds/);
+  assert.match(html, /1\/3 full rounds/);
+  assert.match(html, /docs\/run-004b\/BENCHMARK\.md/);
+  assert.doesNotMatch(render({ ...landingEvidence, finalized004b: null }), /finalized public rounds/);
+});

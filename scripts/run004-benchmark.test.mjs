@@ -168,6 +168,16 @@ function raw(e) {
   };
 }
 
+test("receipt backfill preserves block time and leaves unobserved latency empty", () => {
+  const blockOnly = hard.map(e => ({ ...e, seenMs: null }));
+  const outcome = assess(cfg, r, blockOnly);
+  assert.equal(outcome.complete, true);
+  assert.equal(outcome.chainDeltaSeconds, 2);
+  assert.equal(outcome.observedDeltaMs, null);
+  assert.deepEqual(summary([{ ...r, ...outcome }]).A.observerMs, [null, null, null]);
+  assert.equal(slowControl([100n, 200n], [78n, 156n], 10n, null).guardObservedBeforeModeledSlice, false);
+});
+
 test("armed capture decodes wire logs, verifies receipts and reports a modeled slow quote", async () => {
   const wire = hard.map(raw);
   const clients = chains.map(([n]) => {
